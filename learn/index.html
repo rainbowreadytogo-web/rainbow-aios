@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-page-node-id="33uPBZJNA57G942xWZ6KtJ">
-<head data-page-node-id="LAFEXKeeCDmmrHvMlyIyse">
-<meta charset="utf-8" data-page-node-id="sEYriobHiTFNkhFx5rnm6P">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="hwYYoBoVGrDLn3XwmUMsTs">
-<meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="P9pH5rjmpRvOAs17YWoVeb">
-<meta name="apple-mobile-web-app-status-bar-style" content="default" data-page-node-id="DYooulloYJfSFIMD7ODwZY">
-<meta name="apple-mobile-web-app-title" content="Rainbow 学习库" data-page-node-id="wtXBB3HsgEC7hH2EG3Ackj">
-<meta name="theme-color" content="#c8623d" data-page-node-id="pmLu5xjYojTLn1MjIDpVgy">
-<link rel="apple-touch-icon" href="icon-180.png" data-page-node-id="67uBPmsA3fQNXNnmG3F2Wv">
-<link rel="manifest" href="manifest.json" data-page-node-id="pSdVigFwroijAu8Q1Wkqd8">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rainbow 学习库">
+<meta name="theme-color" content="#c8623d">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
 <title>Rainbow · 职场英语学习库</title>
 <style>
 button{cursor:pointer}
@@ -70,15 +70,6 @@ header .navburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-
   .headmeta .navwrap{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 14px}
   .headmeta .cred{display:none}
 }
-/* 学习台入口条（v1.8 新增） */
-.studybar{margin:14px 14px 0;display:flex;gap:12px;align-items:center;background:var(--card);
-  border:1px solid var(--line-l);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.studybar .st1{flex:1;min-width:0}
-.studybar b{display:block;font-size:14px;font-weight:700}
-.studybar span.d{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
-.studybar span.go{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:0 16px;
-  background:var(--soft);color:var(--brand-d);border-radius:16px;font-size:13px;font-weight:700}
-
 /* 页内所有小红书号：点击复制（无下划线，与页脚一致） */
 .xhscopy{color:var(--brand-d);cursor:pointer;font-weight:600}
 .xhscopy:active{opacity:.7}
@@ -88,7 +79,7 @@ header .navburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-
 @keyframes fpulse{0%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,.45)}70%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 14px rgba(169,78,46,0)}100%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,0)}}
 .fbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;
   display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:none;border-radius:50%;
-  background:#a94e2e;color:#fff;cursor:pointer;
+  background:var(--brand-d);color:#fff;cursor:pointer;
   box-shadow:0 3px 12px rgba(0,0,0,.2);animation:fpulse 2.6s 3}
 .fbtn:active{opacity:.85}
 .fbtn.open{background:#8a3f24}
@@ -182,16 +173,11 @@ body>.mod:first-of-type{margin-top:var(--s3)}
   .jstep{min-width:0}
 }
 
-.sec{margin:24px 14px 6px;font-size:15px;font-weight:700;color:var(--ink)}
-.sec em{font-style:normal;font-size:11px;color:var(--muted);font-weight:400;margin-left:8px}
-
 /* 板块卡 */
 .card{background:var(--card);border:1px solid var(--line-l);border-radius:var(--r-m);margin:0 14px;padding:var(--s2);
   box-shadow:0 1px 2px rgba(90,50,30,.04),0 4px 14px rgba(90,50,30,.05)}
-.card.locked{opacity:.92}
 .badge{display:inline-block;font-size:11px;color:var(--brand-d);background:var(--brand-l);
   border-radius:6px;padding:3px 8px;margin-bottom:8px}
-.badge.soon{background:var(--soft);color:var(--muted)}
 .card h2{margin:0;font-size:17px;font-weight:700;line-height:1.5}
 .card .desc{font-size:12px;color:var(--sub);line-height:1.7;margin:6px 0 0}
 .meta{font-size:11px;color:var(--muted);margin-top:8px}
@@ -239,16 +225,7 @@ body>.mod:first-of-type{margin-top:var(--s3)}
 .bundlebox .bdesc{margin-top:6px;font-size:12px;color:var(--sub);line-height:1.6}
 .bundlebox .bdesc b{color:var(--brand-d)}
 #pUnlock .step>b .lblkey{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
-.step .st{flex:0 0 auto;margin-left:auto;font-size:11px;color:var(--muted)}
-.step .st.doing{color:var(--brand-d)}
-/* 加到手机主屏折叠块：与全库统一——折叠 ›、展开 ⌄ */
-.hsbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
-font-size:13px;font-weight:700;color:var(--ink);min-height:44px}
-.hsbox summary::-webkit-details-marker{display:none}
-.hschev{display:inline-block;font-size:16px;color:var(--muted);transition:transform .15s}
-.hsbox[open] .hschev{transform:rotate(90deg)}
-
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#2a2a2a;color:#fff;
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:#fff;
   font-size:13px;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99}
 #toast.show{opacity:.95}
 footer{padding:20px 18px 8px;font-size:12px;color:var(--muted);line-height:1.8;text-align:center}
@@ -260,8 +237,8 @@ footer{padding:20px 18px 8px;font-size:12px;color:var(--muted);line-height:1.8;t
 
 /* 触控热区外补：视觉大小不变，只把可点范围撑到 44px（仅窄屏生效） */
 @media (max-width:768px){
-  .xhscopy,.chip,.seg button,.gbtn,.rbtn,.gtoggle,summary,.notice a{position:relative}
-  .xhscopy::after,.chip::after,.seg button::after,.gbtn::after,.rbtn::after,.gtoggle::after,summary::after,.notice a::after{
+  .xhscopy{position:relative}
+  .xhscopy::after{
     content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
     width:max(100%,44px);height:max(100%,44px);z-index:1
   }
@@ -290,7 +267,7 @@ footer{padding:20px 18px 8px;font-size:12px;color:var(--muted);line-height:1.8;t
 
 </style>
 </head>
-<body id="top" data-page-node-id="nMtI1MAT9VqeS6kFRVl3Kg">
+<body id="top">
 <header class="navbar">
   <div class="brandrule"></div>
   <div class="navwrap">
@@ -316,256 +293,256 @@ footer{padding:20px 18px 8px;font-size:12px;color:var(--muted);line-height:1.8;t
   </div>
 </header>
 
-<div class="mod" id="modStart" data-page-node-id="EGAwJqZHtAsbwttIzz7Ov5">
-<div class="modhead" data-page-node-id="sL8kXXmuslZji5THIZOyaB">开始使用<em data-page-node-id="PHRpI6WGnkHotGY3GHh2tw">解锁口令 · 使用指引 · 售后支持</em></div>
-<div class="tiles" data-page-node-id="zNEjxG5EXsDatXJoXQbmL6">
-  <button class="tile" type="button" data-panel="pStudy" aria-expanded="false" aria-controls="pStudy" data-page-node-id="jY53ZhyLHNXogbZuowgnFm">
-    <span class="tico" aria-hidden="true" data-page-node-id="KSXY2OaNttt2d4ozFLzGYc"><svg width="14" height="14" viewBox="0 0 14 14" data-page-node-id="QTryDNA5EmpgCgbDg81PJq"><path d="M2 3h10M2 7h10M2 11h6" stroke="#a94e2e" stroke-width="1.6" fill="none" stroke-linecap="round" data-page-node-id="WL1sSJgo7BYn42EkTZpL8j"/></svg></span>
-    <span class="tt" data-page-node-id="GWLplWYEWFEGmWIZV0G6jB"><b data-page-node-id="YvAZDW5NxeRLXW531aDXV7">我的学习台</b><em data-page-node-id="HlRlC7KyE2FBhumRFJEpRt">一站搜索 · 学习进度总览</em></span>
+<div class="mod" id="modStart">
+<div class="modhead">开始使用<em>解锁口令 · 使用指引 · 售后支持</em></div>
+<div class="tiles">
+  <button class="tile" type="button" data-panel="pStudy" aria-expanded="false" aria-controls="pStudy">
+    <span class="tico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 3h10M2 7h10M2 11h6" stroke="var(--brand-d)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="tt"><b>我的学习台</b><em>一站搜索 · 学习进度总览</em></span>
   </button>
 
-  <button class="tile" type="button" data-panel="pUnlock" aria-expanded="false" aria-controls="pUnlock" data-page-node-id="eJgwMyRf4iTiVQd8ITwoIy">
-    <span class="tico" aria-hidden="true" data-page-node-id="UVtpNJkhuCpXMk0xhLTEwq"><svg width="14" height="14" viewBox="0 0 14 14" data-page-node-id="9wRgDSZQHvDMLQUNUBxll5"><rect x="3" y="6" width="8" height="6" rx="1.4" stroke="#a94e2e" stroke-width="1.6" fill="none" data-page-node-id="AjIj6svL3F46W5JiaDqjit"/><path d="M5 6V4.6a2 2 0 0 1 4 0V6" stroke="#a94e2e" stroke-width="1.6" fill="none" data-page-node-id="0wn6DH0kV6Vxj2FJKbOztt"/></svg></span>
-    <span class="tt" data-page-node-id="CEgxPL9VHsBhkpQIra0ALT"><b data-page-node-id="Sq2iJolYYavhnYxETQLF7t">输口令解锁</b><em data-page-node-id="wd2EZwGQRx7ck0IMT4hwpL">三步解锁 · 一码通全库通用</em></span>
+  <button class="tile" type="button" data-panel="pUnlock" aria-expanded="false" aria-controls="pUnlock">
+    <span class="tico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6" rx="1.4" stroke="var(--brand-d)" stroke-width="1.6" fill="none"/><path d="M5 6V4.6a2 2 0 0 1 4 0V6" stroke="var(--brand-d)" stroke-width="1.6" fill="none"/></svg></span>
+    <span class="tt"><b>输口令解锁</b><em>三步解锁 · 一码通全库通用</em></span>
   </button>
 
-  <button class="tile" type="button" data-panel="pListen" aria-expanded="false" aria-controls="pListen" data-page-node-id="bBZZAuW2Lfl0tUFrIWh01A">
-    <span class="tico" aria-hidden="true" data-page-node-id="xmSLtlQf69BgjFRAw7Egsn"><svg width="14" height="14" viewBox="0 0 14 14" data-page-node-id="GaSJPLmMtakohhWfagEXbS"><path d="M5 3.4l5 3.6-5 3.6z" fill="#a94e2e" data-page-node-id="YuM46EtXBeNS5laWiEncur"/></svg></span>
-    <span class="tt" data-page-node-id="zuv3FnfPGWZ22X29bQ0gK6"><b data-page-node-id="XcWOpxiNJEksXZftpl8Izm">先听后买</b><em data-page-node-id="McLvK2zYgZD6czijdlhwtO"><span class="pcount" data-page-node-id="6EeUhHxFNh5BJMYqTWQVhT">8</span> 款产品 · 均可免费试听</em></span>
+  <button class="tile" type="button" data-panel="pListen" aria-expanded="false" aria-controls="pListen">
+    <span class="tico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 3.4l5 3.6-5 3.6z" fill="var(--brand-d)"/></svg></span>
+    <span class="tt"><b>先听后买</b><em><span class="pcount">8</span> 款产品 · 均可免费试听</em></span>
   </button>
-  <button class="tile" type="button" data-panel="pHome" aria-expanded="false" aria-controls="pHome" data-page-node-id="wqbEQ0c7UDxqSWgYtlnDfA">
-    <span class="tico" aria-hidden="true" data-page-node-id="ydFFiJvRchyKl7tWCMsN2L"><svg width="14" height="14" viewBox="0 0 14 14" data-page-node-id="doDUGA5M2lR56vgc9UwkEY"><rect x="4.2" y="1.6" width="5.6" height="10.8" rx="1.4" stroke="#a94e2e" stroke-width="1.6" fill="none" data-page-node-id="xtkcnm3cDyBu8zHYiHOnGr"/><path d="M6.2 11.4h1.6" stroke="#a94e2e" stroke-width="1.6" stroke-linecap="round" data-page-node-id="gS5pCIOBnELIuttk75xx1L"/></svg></span>
-    <span class="tt" data-page-node-id="ecPXGrdVB5yHTUG1TTgeWI"><b data-page-node-id="0ECPexryDA2rzs6izZ1ruH">加到手机主屏</b><em data-page-node-id="PzOWd2Bdd8fcOr6JDj6qIs">一次添加 · 长期快捷直达</em></span>
-  </button>
-
-  <button class="tile wide" type="button" data-panel="pTips" aria-expanded="false" aria-controls="pTips" data-page-node-id="VYe7lRCnneaxYoMEy1lPcA">
-    <span class="tico" aria-hidden="true" data-page-node-id="kFEjZmWp47iLtmiNmhY9vV"><svg width="14" height="14" viewBox="0 0 14 14" data-page-node-id="GJEeA04W2Ia6YO1v9LRAgS"><circle cx="7" cy="7" r="5.4" stroke="#a94e2e" stroke-width="1.6" fill="none" data-page-node-id="0TCFzodeHNPWW64IJSWNVW"/><path d="M7 6.2v3.8M7 4.1v1" stroke="#a94e2e" stroke-width="1.6" stroke-linecap="round" data-page-node-id="7zZDqWKbRRVbJXHAaf3djb"/></svg></span>
-    <span class="tt" data-page-node-id="ZH9wuzsKDcI5urgnBjnDS1"><b data-page-node-id="wdCqmkh0aeXre1mj3ZO0Ua">学习小贴士</b><em data-page-node-id="5qs5d4x54bVeHPjhtiIdgo">全库 8 款单品通用</em></span>
-    <span class="tar" aria-hidden="true" data-page-node-id="Jj1Jzr4CAJRAoNKQy6Muw3">›</span>
+  <button class="tile" type="button" data-panel="pHome" aria-expanded="false" aria-controls="pHome">
+    <span class="tico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="4.2" y="1.6" width="5.6" height="10.8" rx="1.4" stroke="var(--brand-d)" stroke-width="1.6" fill="none"/><path d="M6.2 11.4h1.6" stroke="var(--brand-d)" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+    <span class="tt"><b>加到手机主屏</b><em>一次添加 · 长期快捷直达</em></span>
   </button>
 
-  <div class="tpanel" id="pStudy" hidden data-page-node-id="LfaWmnOE1K8SmRIy1XlrMX">
-    <span class="badge" data-page-node-id="1tXFiAkMsy21DDgiwigXwS">我的学习台 · 全库内容 一个入口</span>
-    <div class="step" data-page-node-id="X7i9uEnGRRET3ODE8vMcHZ"><b data-page-node-id="HaJ2j4hlagJajQH1r8Ll9Q">搜句子</b><span data-page-node-id="GRnTifOSYNFLcW2RCnZiHV">全库句子一个搜索框直达，点开即听</span></div>
-    <div class="step" data-page-node-id="JGSS24CjSWxzVZDLFGz9Zg"><b data-page-node-id="azUrXnjrAokH5CsE7TL7ka">看进度</b><span data-page-node-id="2FuFtBiFPkpkhM5IIkGvaY">学习记录汇成一份总账，进度一目了然</span></div>
-    <div class="step" data-page-node-id="6UK3QNvsnXyF0ZfSkyFhte"><b data-page-node-id="wr31WSIeVU0CEy5KDLChn2">每日六句</b><span data-page-node-id="ygzbVYpPnzjn0QGkRLjWLU">从学过的内容里定向推 6 句，学过不再忘</span></div>
-    <div class="row" data-page-node-id="FxsfyQgwXKc9ugCdHXnCXq"><a class="btn primary" href="../study/" data-page-node-id="dZ0H5rAiM3XbFsQ4RFCfSS">进入我的学习台</a></div>
+  <button class="tile wide" type="button" data-panel="pTips" aria-expanded="false" aria-controls="pTips">
+    <span class="tico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.4" stroke="var(--brand-d)" stroke-width="1.6" fill="none"/><path d="M7 6.2v3.8M7 4.1v1" stroke="var(--brand-d)" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+    <span class="tt"><b>学习小贴士</b><em>全库 8 款单品通用</em></span>
+    <span class="tar" aria-hidden="true">›</span>
+  </button>
+
+  <div class="tpanel" id="pStudy" hidden>
+    <span class="badge">我的学习台 · 全库内容 一个入口</span>
+    <div class="step"><b>搜句子</b><span>全库句子一个搜索框直达，点开即听</span></div>
+    <div class="step"><b>看进度</b><span>学习记录汇成一份总账，进度一目了然</span></div>
+    <div class="step"><b>每日六句</b><span>从学过的内容里定向推 6 句，学过不再忘</span></div>
+    <div class="row"><a class="btn primary" href="../study/">进入我的学习台</a></div>
   </div>
 
-  <div class="tpanel" id="pUnlock" hidden data-page-node-id="8u3WVpIRDsKjA32zB9KIjH">
-    <span class="badge" data-page-node-id="0zus1EJ6lq3AugnKc8Tple">解锁只需三步 · 口令一次输入 长期有效</span>
-    <div id="howtoSteps" data-page-node-id="S1j9LX222t3Ga9A0kSjxcQ">
-      <div class="step" data-page-node-id="TzFz2jRZNBhHKaWUtxGFzV"><b data-page-node-id="OyUDuXHG4DI14VeBvjEQfq">① 买产品</b><span data-page-node-id="zNldTKxCkCqThw55NCJJHg">在小红书搜索 <span class="xhscopy" data-copy="rainbow_work" role="button" tabindex="0" data-page-node-id="eMEhqA8FBQ4v1hSEPBF2vT">rainbow_work</span>（点击复制），进入账号主页，点「服务」找到商品直接下单</span></div>
-      <div class="step" data-page-node-id="po5s6ibx7Qqi0jm6NXX0ol"><b data-page-node-id="Sl8qBFVm9n6UQKJ507uAGc">② 收口令</b><span data-page-node-id="i3Xn3cr0lmaCi5DqmAj45x">下单后系统自动发货，解锁口令即时送达，无需等待人工；已购内容不受后续产品更新影响</span></div>
-      <div class="step" data-page-node-id="oXjEl8Bj7tIdqvVVdVXOyx"><b data-page-node-id="xJkRWvHoupJcnDFGZLokXm">③ 输口令</b><span data-page-node-id="BrhMstWui9Q8ISfUqrz1eM">回到本页，在对应单品卡上点「进入完整版」输入口令，即可开始学习；内容直接在本页播放，无需网盘下载、无需注册登录</span></div>
+  <div class="tpanel" id="pUnlock" hidden>
+    <span class="badge">解锁只需三步 · 口令一次输入 长期有效</span>
+    <div id="howtoSteps">
+      <div class="step"><b>① 买产品</b><span>在小红书搜索 <span class="xhscopy" data-copy="rainbow_work" role="button" tabindex="0">rainbow_work</span>（点击复制），进入账号主页，点「服务」找到商品直接下单</span></div>
+      <div class="step"><b>② 收口令</b><span>下单后系统自动发货，解锁口令即时送达，无需等待人工；已购内容不受后续产品更新影响</span></div>
+      <div class="step"><b>③ 输口令</b><span>回到本页，在对应单品卡上点「进入完整版」输入口令，即可开始学习；内容直接在本页播放，无需网盘下载、无需注册登录</span></div>
     </div>
-    <div class="bundlebox" data-page-node-id="JQ8IAI0rEufKUyug1zaGSc">
-      <div class="bhead" data-page-node-id="qpUTfQjOJQ6dwCehc0P4xC"><svg class="lblkey" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" data-page-node-id="1f2dkwaNEiVNPSEb3HlB9C"><circle cx="5.4" cy="6.6" r="2.8" data-page-node-id="BeNWHg4YTDlC4KO4ZZtBKU"/><path d="M8.2 6.6h4.3M10.7 6.6v2.3" data-page-node-id="joP22dVjg6QTnh62uM2js9"/></svg>一码通 · 全套用户专享</div>
-      <div class="bdesc" id="bIntro" data-page-node-id="lLVG5ZEy6mvG63bsRrf33J">购买全套产品的用户，在此输入一次口令，即可解锁全部产品；后续上架的新品自动加入，无需再次输入。更换设备或浏览器后，首次打开时重新输入口令即可</div>
-      <div id="bForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px" data-page-node-id="vukw9C0tu1tAaBUFCBiAH9">
-        <input id="bInput" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="输入一码通" aria-label="一码通" style="flex:1 1 140px;min-width:120px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)" data-page-node-id="4baYCvPbarppTD1AtHEArO">
-        <button id="bBtn" type="button" style="min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--brand-a11y);color:#fff;font-size:15px;cursor:pointer" data-page-node-id="6KdHjxTm9jNSxXoyJRpbS9">解锁全部</button>
+    <div class="bundlebox">
+      <div class="bhead"><svg class="lblkey" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="5.4" cy="6.6" r="2.8"/><path d="M8.2 6.6h4.3M10.7 6.6v2.3"/></svg>一码通 · 全套用户专享</div>
+      <div class="bdesc" id="bIntro">购买全套产品的用户，在此输入一次口令，即可解锁全部产品；后续上架的新品自动加入，无需再次输入。更换设备或浏览器后，首次打开时重新输入口令即可</div>
+      <div id="bForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <input id="bInput" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="输入一码通" aria-label="一码通" style="flex:1 1 140px;min-width:120px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)">
+        <button id="bBtn" type="button" style="min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--brand-a11y);color:#fff;font-size:15px;cursor:pointer">解锁全部</button>
       </div>
     </div>
-    <div class="meta" id="bErr" style="margin-top:10px;color:#b23c3c;display:none" data-page-node-id="1v7NEdDjZ4CCnM3ADINWo2"></div>
-    <div id="bLinks" style="display:none;margin-top:12px" data-page-node-id="J3C1Et5oBipXpjAdXkzkFh"></div>
+    <div class="meta" id="bErr" style="margin-top:10px;color:#b23c3c;display:none"></div>
+    <div id="bLinks" style="display:none;margin-top:12px"></div>
   </div>
 
-  <div class="tpanel" id="pListen" hidden data-page-node-id="gSGGYiUjNmtk3GEmbnwQKQ">
-    <span class="badge" data-page-node-id="xpZheWkwJa4FdJKnKEc3BP">先听后买 · 每款都能先试听</span>
-    <div class="step" data-page-node-id="ZDhDH3GqcukhVCUMgTCuue"><b data-page-node-id="CfHDUqa5N13aGb4ZywDLDC">先试听</b><span data-page-node-id="PhMC2BKlrjePSINMQA4pu4">每款单品都提供免费试听，未解锁也能先听，听到满意再决定</span></div>
-    <div class="step" data-page-node-id="PhxwNQhWInbixzhCYoJsfe"><b data-page-node-id="M3xeADlvZkgiKl5L1l0fHP">再下单</b><span data-page-node-id="l1f4IhwXo5wdBxzVCr02CZ">在小红书对应产品笔记下单，系统自动发解锁口令</span></div>
-    <div class="step" data-page-node-id="EMeWKp3r66zTa6G8gPJuPc"><b data-page-node-id="na1e0fgDXEHFEkBEeYtMef">永久听</b><span data-page-node-id="2vdmSBV8GfpJLN95CKHkgN">解锁后全部内容长期可听，已购用户不受任何影响</span></div>
-    <div class="row" data-page-node-id="oewjBdImW9VRFU9SwU78Hx"><a class="btn primary" href="#shelf" data-page-node-id="VNkDDBB8u4sWyTxFS2dDGW">去单品区 · <span class="pcount" data-page-node-id="089sUTli8rZT2ptCgaY63o">8</span> 款</a></div>
+  <div class="tpanel" id="pListen" hidden>
+    <span class="badge">先听后买 · 每款都能先试听</span>
+    <div class="step"><b>先试听</b><span>每款单品都提供免费试听，未解锁也能先听，听到满意再决定</span></div>
+    <div class="step"><b>再下单</b><span>在小红书对应产品笔记下单，系统自动发解锁口令</span></div>
+    <div class="step"><b>永久听</b><span>解锁后全部内容长期可听，已购用户不受任何影响</span></div>
+    <div class="row"><a class="btn primary" href="#shelf">去单品区 · <span class="pcount">8</span> 款</a></div>
   </div>
 
-  <div class="tpanel" id="pTips" hidden data-page-node-id="Af0Sb1Az9weChGqGBnzTqv">
-    <span class="badge" data-page-node-id="OMYzOlQHmPmX93hBelz9Aq">学习小贴士 · 全库 8 款单品适用</span>
-    <div class="step" data-page-node-id="CMoNFPu8SCm2DXJXncSvxH"><b data-page-node-id="LVLGe2SxDlVqquvdSM2oXU">学习节奏</b><span data-page-node-id="Msnnk4CepXEEj2fwOLd4Th">每天练 1 课或 2–3 题，先用慢速听清结构，再用常速完整练一遍；坚持 2–4 周可完整过一轮</span></div>
-    <div class="step" data-page-node-id="iXHhKuNKRiz6E7bQdqYjZa"><b data-page-node-id="s5XikfKj6Y0Hh0YtzQZgeb">收藏与浮窗</b><span data-page-node-id="dNP8F7H3uvDvVWE38XZuG5">把链接收藏到浏览器书签，或在微信里用「浮窗」保存，随时点开接着学</span></div>
-    <div class="step" data-page-node-id="Hg0rud1pXvrB5FVTMAHKFA"><b data-page-node-id="CuH5thPBVplIruDBfiRDvy">音频加载</b><span data-page-node-id="ToAIDLgVWshocHpmb1zNgs">音频按需加载，首次进入会预热 1–2 秒，属正常现象</span></div>
-    <div class="step" data-page-node-id="7nobppxoakEnLDXXcuDOzQ"><b data-page-node-id="RUranUblWlGbiXAQP9ffQ4">售后支持</b><span data-page-node-id="DKMikZYsjCATxaJhURNczT">使用过程中遇到任何问题，联系卖家 Rainbow</span></div>
+  <div class="tpanel" id="pTips" hidden>
+    <span class="badge">学习小贴士 · 全库 8 款单品适用</span>
+    <div class="step"><b>学习节奏</b><span>每天练 1 课或 2–3 题，先用慢速听清结构，再用常速完整练一遍；坚持 2–4 周可完整过一轮</span></div>
+    <div class="step"><b>收藏与浮窗</b><span>把链接收藏到浏览器书签，或在微信里用「浮窗」保存，随时点开接着学</span></div>
+    <div class="step"><b>音频加载</b><span>音频按需加载，首次进入会预热 1–2 秒，属正常现象</span></div>
+    <div class="step"><b>售后支持</b><span>使用过程中遇到任何问题，联系卖家 Rainbow</span></div>
   </div>
 
-  <div class="tpanel" id="pHome" hidden data-page-node-id="sXzgzt1H5DMtMEAtqMHSyg">
-    <span class="badge" data-page-node-id="IfrGsfA2hgO7SpWP8lNdkF">添加到手机主屏 · 一次添加 长期直达</span>
-    <div class="step" data-page-node-id="mPeYHmGpA2mNKVrmo04Geg"><b data-page-node-id="AZkCUtOEFTELN4gdfecmMo">① iPhone</b><span data-page-node-id="LBuX5OxesBvfk4LTJ2jrgg">使用 Safari 打开本页，点击底部「分享」，选择「添加到主屏幕」</span></div>
-    <div class="step" data-page-node-id="oGBDZ0HAzZKcHsdaKmPVHt"><b data-page-node-id="YHGbflrkjG8C1Pmw4099vt">② 安卓</b><span data-page-node-id="MEa2PLODouPqlil9PwTQEo">使用 Chrome 打开本页，点击右上角菜单，选择「添加到主屏幕」或「安装应用」</span></div>
-    <div class="step" data-page-node-id="V67L7sQ9ei3UqPi63xCGA8"><b data-page-node-id="3yHyscW8ineRCqA46DXDhZ">③ 其他</b><span data-page-node-id="DM6a2icCDU07wK0Gvy6QbL">使用手机自带浏览器打开本页，在菜单中选择「添加到主屏幕」或「添加到桌面」</span></div>
-    <div class="meta" style="margin-top:10px" data-page-node-id="8HP2IRhLwCTt4rpbfAHQK1">添加后，主屏将生成「Rainbow 学习库」图标，点击即可直达本页；后续上架的新品自动收录，无需重复添加。<br data-page-node-id="azitQrPi0bXQlIvXoZAMXh">解锁状态与学习进度保存在本机，长期有效。</div>
+  <div class="tpanel" id="pHome" hidden>
+    <span class="badge">添加到手机主屏 · 一次添加 长期直达</span>
+    <div class="step"><b>① iPhone</b><span>使用 Safari 打开本页，点击底部「分享」，选择「添加到主屏幕」</span></div>
+    <div class="step"><b>② 安卓</b><span>使用 Chrome 打开本页，点击右上角菜单，选择「添加到主屏幕」或「安装应用」</span></div>
+    <div class="step"><b>③ 其他</b><span>使用手机自带浏览器打开本页，在菜单中选择「添加到主屏幕」或「添加到桌面」</span></div>
+    <div class="meta" style="margin-top:10px">添加后，主屏将生成「Rainbow 学习库」图标，点击即可直达本页；后续上架的新品自动收录，无需重复添加。<br>解锁状态与学习进度保存在本机，长期有效。</div>
   </div>
 </div>
 </div>
 
-<div class="mod" id="stage" data-page-node-id="IUuM4XlWlKtTX4tLV5kXFs">
-<div class="modhead" data-page-node-id="K37lRGdUPFcKyL6WGlLAr3">按职场阶段选购<em data-page-node-id="4453h0GAOm36aEJJBkpCkG">四个职场阶段 · 各配对应单品</em></div>
-<div class="journey" data-page-node-id="9eXfb8cuOCbfF46qbrEB7P">
-  <div class="jstep on" data-goto="#interview" data-page-node-id="hdH2goFyO5XiliDtsJFyaA"><b data-page-node-id="M9tFCyOQVAUBInvtXBnIjv">① 求职期</b>外企面试英语 · STAR<i class="jspec" data-page-node-id="Ww0ZkcWSV8LaLq7wbt5CGJ">40 题 · 200 句成品答案</i></div>
-  <div class="jstep on" data-goto="#shelf" data-page-node-id="2EcQxRJs0crIHG9BAxPLZQ"><b data-page-node-id="Ihz4GE1r0aZYpYP9CiY1bK">② 入职期</b>300 句 · 850 句<i class="jspec" data-page-node-id="siwjDvQe2DgUmvkMho1cpH">2 款 · 共 1150 句 · 双速音频</i></div>
-  <div class="jstep on" data-goto="#c-manual" data-page-node-id="11BEd05uTmvLU9EplOXg1N"><b data-page-node-id="pTnr7H7kLJSdXr2Jsj4rwK">③ 站稳期</b>生存手册<i class="jspec" data-page-node-id="wJzV4RdEP2OBlj1BW2dfjl">550 句 · 100 短语动词 · 6 章</i></div>
-  <div class="jstep on" data-goto="#c-mail" data-page-node-id="VHtENQKS4iqcPofz9sXqWl"><b data-page-node-id="4T0vxHRh0B1C3IbsM0E7NM">④ 进阶期</b>邮件库 · 接待 · 模型 · 外贸<i class="jspec" data-page-node-id="FxykfDxsfICM6YKbjFoWJg">4 款 · 逐词高亮 · 直接套用</i></div>
+<div class="mod" id="stage">
+<div class="modhead">按职场阶段选购<em>四个职场阶段 · 各配对应单品</em></div>
+<div class="journey">
+  <div class="jstep on" data-goto="#interview"><b>① 求职期</b>外企面试英语 · STAR<i class="jspec">40 题 · 200 句成品答案</i></div>
+  <div class="jstep on" data-goto="#shelf"><b>② 入职期</b>300 句 · 850 句<i class="jspec">2 款 · 共 1150 句 · 双速音频</i></div>
+  <div class="jstep on" data-goto="#c-manual"><b>③ 站稳期</b>生存手册<i class="jspec">550 句 · 100 短语动词 · 6 章</i></div>
+  <div class="jstep on" data-goto="#c-mail"><b>④ 进阶期</b>邮件库 · 接待 · 模型 · 外贸<i class="jspec">4 款 · 逐词高亮 · 直接套用</i></div>
 </div>
 </div>
 
-<div class="mod" data-page-node-id="ktdDSKrY3gNiaPT49qyfNX">
-<div class="modhead" id="shelf" data-page-node-id="DMg5WoERUSBhU6IzVt47Ey">已上线课程 · 每款都能先听再买<em data-page-node-id="3OoAzuN3CCotOAsZuc2VJ2">点 ▶ 直接听，无需解锁</em></div>
-<div class="speedrow" id="speedRow" data-page-node-id="xLJDHLACdAgQEvCbLAuaXW">
-  <button class="sbtn on" data-s="n" data-page-node-id="ZdTZ78RIGFanwCqf4pdDSh">常速</button>
-  <button class="sbtn" data-s="s" data-page-node-id="Ahvf2IR61ApBDhgn6nlLoN">慢速</button>
+<div class="mod">
+<div class="modhead" id="shelf">已上线课程 · 每款都能先听再买<em>点 ▶ 直接听，无需解锁</em></div>
+<div class="speedrow" id="speedRow">
+  <button class="sbtn on" data-s="n">常速</button>
+  <button class="sbtn" data-s="s">慢速</button>
 </div>
-<div class="card" id="interview" data-page-node-id="cKOGFIKX3GaUNH4MDxkEnm">
-  <span class="price" data-page-node-id="PCCmZhBk74dvmdQ5ebvG8t">¥19.98</span>
-  <span class="badge" data-page-node-id="CofIBVHlXk3abDblBJo0YN">求职期 · 40 题通关</span>
-  <h2 data-page-node-id="AJYKJLJ4YV9A6yMqfsilQA">外企面试英语 · STAR 40 题</h2>
-  <p class="desc" data-page-node-id="ICkBljNUvBZJds6P07Z04Z">40 道外企高频面试题，每题按 STAR 结构提供 5 句成品答案，常速与慢速双音频，播放时逐词同步高亮；适合跳槽求职与外企面试前的集中准备。</p>
-  <div class="meta" data-page-node-id="1M9IFgrSvNtE4NOFoLhdiZ">480 条音频 · 四步训练闭环（听题→开口→对照→标记）· 连读跟读 · 逐词高亮 · 试听：第 1 题「请介绍一下你自己」全部 5 句</div>
-  <div id="boxD" data-page-node-id="GVAtPsX4CBURC54dsulFxP"></div>
-  <div class="hintline" data-page-node-id="Sbg5AfWV8AgWsT0Xarj4hR">本卡试听支持逐词高亮 · 完整版同款体验</div>
-  <button class="more" data-box="D" data-open="0" data-page-node-id="gdV3OesotY3Pz956rjkTHq">展开全部 5 句试听 ›</button>
-  <div class="row" data-page-node-id="0EwdLQuanW8m8nSr6Ccxm8"><a class="btn primary" href="../interview/" data-page-node-id="9Mq7BXVi0QJ4ZpuaWEJSb0">查看完整版 · 40 题完整面试库</a></div>
+<div class="card" id="interview">
+  <span class="price">¥19.98</span>
+  <span class="badge">求职期 · 40 题通关</span>
+  <h2>外企面试英语 · STAR 40 题</h2>
+  <p class="desc">40 道外企高频面试题，每题按 STAR 结构提供 5 句成品答案，常速与慢速双音频，播放时逐词同步高亮；适合跳槽求职与外企面试前的集中准备。</p>
+  <div class="meta">480 条音频 · 四步训练闭环（听题→开口→对照→标记）· 连读跟读 · 逐词高亮 · 试听：第 1 题「请介绍一下你自己」全部 5 句</div>
+  <div id="boxD"></div>
+  <div class="hintline">本卡试听支持逐词高亮 · 完整版同款体验</div>
+  <button class="more" data-box="D" data-open="0">展开全部 5 句试听 ›</button>
+  <div class="row"><a class="btn primary" href="../interview/">查看完整版 · 40 题完整面试库</a></div>
 </div>
 
 
-<div class="card" data-page-node-id="80yhlF81t45AcBhrSR8210">
-  <span class="price" data-page-node-id="eMTmyRhpvGsySqMqWyIsgb">¥5.98</span>
-  <span class="badge" data-page-node-id="Q2JbqjPuGfmkaK84G6jbRA">入职期 · 每日开口</span>
-  <h2 data-page-node-id="wSIzR0RORmC7IHQ9ihQA0V">外企老外挂嘴边的 300 句职场口语</h2>
-  <p class="desc" data-page-node-id="MniI63NynWJuLP02P3MgDa">30 天 · 每天 10 句最常用的职场口语，场景从早晨打招呼到跨部门沟通，常速+慢速双音频。</p>
-  <div class="meta" data-page-node-id="Xcc7FAN9hPGHczx1iVjr3V">300 句 · 600 条音频 · 30 天打卡节奏 · 试听：Day 1 全部 10 句</div>
-  <div id="boxA" data-page-node-id="I3LqkKLUiBTeifjnuQOGln"></div>
-  <button class="more" data-box="A" data-open="0" data-page-node-id="0MZu8aeQvu6sHDyDLVdQCv">展开全部 10 句试听 ›</button>
-  <div class="toc" data-toc="a300" data-page-node-id="BDY4IO7TbA06GFmlgGl50F">
-    <div class="toc-head" role="button" tabindex="0" aria-expanded="false" data-page-node-id="8tcDdjcDzBXBmrgYeQ0es0"><div data-page-node-id="3qvvvZlQXoEgN4js6PdGkP"><span class="toc-t" data-page-node-id="RgcizIoN6feIVUYJzAOI3Z">看看这 30 天的主题 ›</span><span class="toc-h" data-page-node-id="84zFYyaBlaIktL4fFDn5RN">先看目录再决定</span></div><span class="toc-chev" data-page-node-id="7JQAtEZWY16OxNAliFlgG8">›</span></div>
-    <div class="toc-body" data-page-node-id="cRu1mENIsk76JgLowyxMiA"></div>
+<div class="card">
+  <span class="price">¥5.98</span>
+  <span class="badge">入职期 · 每日开口</span>
+  <h2>外企老外挂嘴边的 300 句职场口语</h2>
+  <p class="desc">30 天 · 每天 10 句最常用的职场口语，场景从早晨打招呼到跨部门沟通，常速+慢速双音频。</p>
+  <div class="meta">300 句 · 600 条音频 · 30 天打卡节奏 · 试听：Day 1 全部 10 句</div>
+  <div id="boxA"></div>
+  <button class="more" data-box="A" data-open="0">展开全部 10 句试听 ›</button>
+  <div class="toc" data-toc="a300">
+    <div class="toc-head" role="button" tabindex="0" aria-expanded="false"><div><span class="toc-t">看看这 30 天的主题 ›</span><span class="toc-h">先看目录再决定</span></div><span class="toc-chev">›</span></div>
+    <div class="toc-body"></div>
   </div>
 
-  <div class="row" data-page-node-id="Mr3ib9Fc4dU9zZvZugD54K"><a class="btn primary" href="../audio300/" data-page-node-id="zMNX6YwFm1zCAnIFgUi5cO">查看完整版 · 共 300 句</a></div>
+  <div class="row"><a class="btn primary" href="../audio300/">查看完整版 · 共 300 句</a></div>
 </div>
 
-<div class="card" data-page-node-id="7GHgan4Y3HSnyrSsbCz4eu">
-  <span class="price" data-page-node-id="fuPISdnWjeBFPVpgmdPhdz">¥12.98</span>
-  <span class="badge" data-page-node-id="zCYv2bbzwgwkwfDDdyQIlp">入职期 · 全场景覆盖</span>
-  <h2 data-page-node-id="OKbUumHN7gMEqZHf2TuNFE">职场全英交流 · 无非这 850 句</h2>
-  <p class="desc" data-page-node-id="itrTG2YWLkTMHkYpsk9hpR">43 个章节覆盖职场全场景：会议、邮件、汇报、闲聊……把「会考试」变成「能交流」。</p>
-  <div class="meta" data-page-node-id="DEw6XcY5ijbdzFQTlafGPf">850 句 · 1700 条音频 · 43 章节 · 试听：第 1 章「听懂与澄清」前 10 句</div>
-  <div id="boxB" data-page-node-id="sF2uODBZnwMkQnLELAVaRZ"></div>
-  <button class="more" data-box="B" data-open="0" data-page-node-id="v5jjkD2FAaeGCmXsGlcHQM">展开全部 10 句试听 ›</button>
-  <div class="toc" data-toc="a850" data-page-node-id="sQjrw6JHie9mXRi3UQ43WJ">
-    <div class="toc-head" role="button" tabindex="0" aria-expanded="false" data-page-node-id="gcABf86IpiNfATx4tNnEhB"><div data-page-node-id="XFnHqBeezjwmlHEuycA0BL"><span class="toc-t" data-page-node-id="utkNXKCmbmW0ounEvFNUPz">看看这 43 个章节 ›</span><span class="toc-h" data-page-node-id="nP4MjiwDDmb2Tuqq1CLQFp">先看目录再决定</span></div><span class="toc-chev" data-page-node-id="lMq8W1kXks9sMjuRVa3vIV">›</span></div>
-    <div class="toc-body" data-page-node-id="t984CzuzIJunVNq2d4zeND"></div>
+<div class="card">
+  <span class="price">¥12.98</span>
+  <span class="badge">入职期 · 全场景覆盖</span>
+  <h2>职场全英交流 · 无非这 850 句</h2>
+  <p class="desc">43 个章节覆盖职场全场景：会议、邮件、汇报、闲聊……把「会考试」变成「能交流」。</p>
+  <div class="meta">850 句 · 1700 条音频 · 43 章节 · 试听：第 1 章「听懂与澄清」前 10 句</div>
+  <div id="boxB"></div>
+  <button class="more" data-box="B" data-open="0">展开全部 10 句试听 ›</button>
+  <div class="toc" data-toc="a850">
+    <div class="toc-head" role="button" tabindex="0" aria-expanded="false"><div><span class="toc-t">看看这 43 个章节 ›</span><span class="toc-h">先看目录再决定</span></div><span class="toc-chev">›</span></div>
+    <div class="toc-body"></div>
   </div>
 
-  <div class="row" data-page-node-id="tGEZ3F31EbWFyG4m9PQTaj"><a class="btn primary" href="../audio850/" data-page-node-id="4s34BbgsQyHTURCCn0AqGl">查看完整版 · 共 850 句</a></div>
+  <div class="row"><a class="btn primary" href="../audio850/">查看完整版 · 共 850 句</a></div>
 </div>
 
-<div class="card" id="c-manual" data-page-node-id="U66h9UnWBbRvHL2ApLMOYA">
-  <span class="price" data-page-node-id="IVGvYe2mB96jmkPQawYo0W">¥19.98</span>
-  <span class="badge" data-page-node-id="cvBdPBkK2NrfMbapeK0mvi">站稳期 · 体系化生存</span>
-  <h2 data-page-node-id="CyltO1vRjOa1W0HRC0DBw2">外企生存手册</h2>
-  <p class="desc" data-page-node-id="qg73XsKL5hGDzu541iS3NX">6 章 55 节 550 句 + 100 高频短语动词，每句带场景讲解和 Why，外企翻译视角写成，适合想在外企长期站稳的你。</p>
-  <div class="meta" data-page-node-id="nky5wGxR6ryfTqQMQdNxCd">55 节 · 2500 条音频 · 试听：第 1 节「初次见面」前 10 句</div>
-  <div id="boxC" data-page-node-id="PyUhq9Wj9f6zwLvcHPH25A"></div>
-  <button class="more" data-box="C" data-open="0" data-page-node-id="vl3F8EIBPmCwEnnj4Sb1mt">展开全部 10 句试听 ›</button>
-  <div class="toc" data-toc="manual" data-page-node-id="MFEQ4pGGXoxQTR8ogD0JlP">
-    <div class="toc-head" role="button" tabindex="0" aria-expanded="false" data-page-node-id="gLhr9WxKcm45zdcqapA7v5"><div data-page-node-id="zCOE6mlk774LTODBlZPbaS"><span class="toc-t" data-page-node-id="QncuN8uhxhGGHAdXBh8yvL">看看 6 章 55 节 ›</span><span class="toc-h" data-page-node-id="S4jXq3PwoNtYtBV5ewIREU">先看目录再决定</span></div><span class="toc-chev" data-page-node-id="rmroAlAveqoZT7uZDyik6Z">›</span></div>
-    <div class="toc-body" data-page-node-id="LYeVV8RkdnBlu9KCInyzaN"></div>
+<div class="card" id="c-manual">
+  <span class="price">¥19.98</span>
+  <span class="badge">站稳期 · 体系化生存</span>
+  <h2>外企生存手册</h2>
+  <p class="desc">6 章 55 节 550 句 + 100 高频短语动词，每句带场景讲解和 Why，外企翻译视角写成，适合想在外企长期站稳的你。</p>
+  <div class="meta">55 节 · 2500 条音频 · 试听：第 1 节「初次见面」前 10 句</div>
+  <div id="boxC"></div>
+  <button class="more" data-box="C" data-open="0">展开全部 10 句试听 ›</button>
+  <div class="toc" data-toc="manual">
+    <div class="toc-head" role="button" tabindex="0" aria-expanded="false"><div><span class="toc-t">看看 6 章 55 节 ›</span><span class="toc-h">先看目录再决定</span></div><span class="toc-chev">›</span></div>
+    <div class="toc-body"></div>
   </div>
 
-  <div class="row" data-page-node-id="p7b3g9wWXI5lmPs57qwjm4"><a class="btn primary" href="../manual/" data-page-node-id="NItLCC8m0TibmN16Gs9Uth">查看完整版 · 6 章 55 节</a></div>
+  <div class="row"><a class="btn primary" href="../manual/">查看完整版 · 6 章 55 节</a></div>
 </div>
 
-<div class="card" id="c-mail" data-page-node-id="Ape0gW2gUbUmYVKBJ4hCCN">
-  <span class="price" data-page-node-id="FsDKNZnL0gNENUAgUX6YI8">¥19.98</span>
-  <span class="badge" data-page-node-id="bDiGKZoThOMn8GFiARekFf">进阶期 · 拿来就能发</span>
-  <h2 data-page-node-id="OHuWHCt0Qu6HGKqDYnnFuI">外企邮件写作库</h2>
-  <p class="desc" data-page-node-id="tWB7kEG7KlHV7Hbao2TCgH">50 个外企真实邮件场景，每个场景给三步写法指引 + 一封可直接复制的完整邮件 + 中英对照，写完就能发，不用再从零憋句子。</p>
-  <div class="meta" data-page-node-id="LnOGIUYjB7LUHrCf6Yu7t5">50 场景 · 300 条音频 · 50 篇完整邮件模板 · 一键复制 · 中英对照 · 试听：A1「首次联系陌生人」等 5 句</div>
-  <div id="boxE" data-page-node-id="reOACMhzZIC6obDJ8F1G5a"></div>
-  <button class="more" data-box="E" data-open="0" data-page-node-id="rJR49QV0mo9BMrCUOuDq9J">展开全部 5 句试听 ›</button>
-  <div class="toc" data-toc="mail" data-page-node-id="d0CqQKw11cIC2lanMPRnxk">
-    <div class="toc-head" role="button" tabindex="0" aria-expanded="false" data-page-node-id="GtHJM186r6agJoDSKz2jmE"><div data-page-node-id="scFZy2vhY6vaTy2aHnvCV9"><span class="toc-t" data-page-node-id="0iOLXfxOFD4QnAgCmpADPW">看看这 50 个场景 ›</span><span class="toc-h" data-page-node-id="72dSDFVxYAtvDutELkyODc">先看目录再决定</span></div><span class="toc-chev" data-page-node-id="oNbtu3YeigzILPMvj8XrhU">›</span></div>
-    <div class="toc-body" data-page-node-id="jR4Bb2hlf5500erNiOYXGQ"></div>
+<div class="card" id="c-mail">
+  <span class="price">¥19.98</span>
+  <span class="badge">进阶期 · 拿来就能发</span>
+  <h2>外企邮件写作库</h2>
+  <p class="desc">50 个外企真实邮件场景，每个场景给三步写法指引 + 一封可直接复制的完整邮件 + 中英对照，写完就能发，不用再从零憋句子。</p>
+  <div class="meta">50 场景 · 300 条音频 · 50 篇完整邮件模板 · 一键复制 · 中英对照 · 试听：A1「首次联系陌生人」等 5 句</div>
+  <div id="boxE"></div>
+  <button class="more" data-box="E" data-open="0">展开全部 5 句试听 ›</button>
+  <div class="toc" data-toc="mail">
+    <div class="toc-head" role="button" tabindex="0" aria-expanded="false"><div><span class="toc-t">看看这 50 个场景 ›</span><span class="toc-h">先看目录再决定</span></div><span class="toc-chev">›</span></div>
+    <div class="toc-body"></div>
   </div>
 
-  <div class="row" data-page-node-id="HuBkWMs9R0CCd9ixHiN7aT"><a class="btn primary" href="../mail/" data-page-node-id="ScubmDSeMGJvetO18nfdnq">查看完整版 · 50 个邮件场景</a></div>
+  <div class="row"><a class="btn primary" href="../mail/">查看完整版 · 50 个邮件场景</a></div>
 </div>
 
-<div class="card" id="c-reception" data-page-node-id="vTCvapsezCaSWCFhOuemlZ">
-  <span class="price" data-page-node-id="elcMrl2gcOBp6Vsgq8Sj1y">¥19.98</span>
-  <span class="badge" data-page-node-id="KyPkoFK83ICkWI6pQ32xF2">进阶期 · 接待全流程</span>
-  <h2 data-page-node-id="wmGFBgnRxnISzigRX0Tcb4">外企接待英语</h2>
-  <p class="desc" data-page-node-id="MEh3eR9kiRixTFZqHBmf1S">从接机、公司参观、商务洽谈、用餐到送别，30 个场景 180 句，每句配常速 + 慢速真人配音。客户来了从头到尾都有话说，不用临场憋句子。</p>
-  <div class="meta" data-page-node-id="gwCkWgHikURYA7cnFNh5T9">30 场景 · 180 句 · 360 条音频 · 场景连播 · 每条用法提示 · 试听：R01「机场接机」前 5 句</div>
-  <div id="boxF" data-page-node-id="xsAaKKhFyTJVsRDpXG8W5e"></div>
-  <button class="more" data-box="F" data-open="0" data-page-node-id="R8PbP3GbjptFx9aunUZA9z">展开全部 5 句试听 ›</button>
-  <div class="toc" data-toc="reception" data-page-node-id="AIDkKFZJAz9k9CY5CJesAv">
-    <div class="toc-head" role="button" tabindex="0" aria-expanded="false" data-page-node-id="Wd8BjIZubJqvwTEcbMzGCG"><div data-page-node-id="DBHUx0iwPA5EwYBkjp9jrM"><span class="toc-t" data-page-node-id="fnB8F4MPw5iXCDsliOPTb2">看看这 30 个接待场景 ›</span><span class="toc-h" data-page-node-id="bRezeVjobrQUfDkOxBDJAA">先看目录再决定</span></div><span class="toc-chev" data-page-node-id="GgQImanPSsYKemiFInRgDL">›</span></div>
-    <div class="toc-body" data-page-node-id="RxpJbFFzDxJjGKdF0khjab"></div>
+<div class="card" id="c-reception">
+  <span class="price">¥19.98</span>
+  <span class="badge">进阶期 · 接待全流程</span>
+  <h2>外企接待英语</h2>
+  <p class="desc">从接机、公司参观、商务洽谈、用餐到送别，30 个场景 180 句，每句配常速 + 慢速真人配音。客户来了从头到尾都有话说，不用临场憋句子。</p>
+  <div class="meta">30 场景 · 180 句 · 360 条音频 · 场景连播 · 每条用法提示 · 试听：R01「机场接机」前 5 句</div>
+  <div id="boxF"></div>
+  <button class="more" data-box="F" data-open="0">展开全部 5 句试听 ›</button>
+  <div class="toc" data-toc="reception">
+    <div class="toc-head" role="button" tabindex="0" aria-expanded="false"><div><span class="toc-t">看看这 30 个接待场景 ›</span><span class="toc-h">先看目录再决定</span></div><span class="toc-chev">›</span></div>
+    <div class="toc-body"></div>
   </div>
 
-  <div class="row" data-page-node-id="xlbL9JfEvNx4UpNr3o4n9x"><a class="btn primary" href="../reception/" data-page-node-id="fySVBGujZ7pb5EDMjjhyGl">查看完整版 · 30 个接待场景</a></div>
+  <div class="row"><a class="btn primary" href="../reception/">查看完整版 · 30 个接待场景</a></div>
 </div>
 
-<div class="card" id="c-models" data-page-node-id="xJHQguihCvwwrAzmQBHzBz">
-  <span class="price" data-page-node-id="dnQqt9DCba41MR0z4p5GwE">¥19.98</span>
-  <span class="badge" data-page-node-id="5QtajHXeNJ45KM42Ge1uWl">进阶期 · 说得有分量</span>
-  <h2 data-page-node-id="UT2YUd3RMwJmyWawZPOYl7">外企管理英语 · 管理模型篇</h2>
-  <p class="desc" data-page-node-id="wXHTJcJeh2okpLmeuLKydu">20 个外企真在用的管理模型（SCQA、BLUF、SBI、GROW 等），每个都给你什么时候用、外企为什么认它，以及能直接套用的英文句式。解决「知道该怎么说，但英文卡住」。</p>
-  <div class="meta" data-page-node-id="ke8dvgEuSvCAKUTprAN0cW">20 模型 · 4 大模块 · 180 句 · 360 条音频 · 三层结构（模板/示范/类似表达）· 常见误区对照 · 试听：M01「SCQA」前 5 句</div>
-  <div id="boxG" data-page-node-id="jePLyBsyKsRXLOA0HUQfP1"></div>
-  <button class="more" data-box="G" data-open="0" data-page-node-id="YZmiy6oU9eCmfsoROXioHk">展开全部 5 句试听 ›</button>
-  <div class="toc" data-toc="models" data-page-node-id="qrcjxm5dz1QV41VcTvE1rP">
-    <div class="toc-head" role="button" tabindex="0" aria-expanded="false" data-page-node-id="2u7UpUkFczlOgEAH2pykSV"><div data-page-node-id="60akFYEVgaF1lI3gIIc1KX"><span class="toc-t" data-page-node-id="8kxsF1LEWyKD1HnagA7Gye">看看这 20 个管理模型 ›</span><span class="toc-h" data-page-node-id="Vt8YQmxuPfelWCv7veKfy3">先看目录再决定</span></div><span class="toc-chev" data-page-node-id="tLEDRCFAUHTV0dGJuWiA5T">›</span></div>
-    <div class="toc-body" data-page-node-id="l749Y3qCuzbuDIKrs9VyVk"></div>
+<div class="card" id="c-models">
+  <span class="price">¥19.98</span>
+  <span class="badge">进阶期 · 说得有分量</span>
+  <h2>外企管理英语 · 管理模型篇</h2>
+  <p class="desc">20 个外企真在用的管理模型（SCQA、BLUF、SBI、GROW 等），每个都给你什么时候用、外企为什么认它，以及能直接套用的英文句式。解决「知道该怎么说，但英文卡住」。</p>
+  <div class="meta">20 模型 · 4 大模块 · 180 句 · 360 条音频 · 三层结构（模板/示范/类似表达）· 常见误区对照 · 试听：M01「SCQA」前 5 句</div>
+  <div id="boxG"></div>
+  <button class="more" data-box="G" data-open="0">展开全部 5 句试听 ›</button>
+  <div class="toc" data-toc="models">
+    <div class="toc-head" role="button" tabindex="0" aria-expanded="false"><div><span class="toc-t">看看这 20 个管理模型 ›</span><span class="toc-h">先看目录再决定</span></div><span class="toc-chev">›</span></div>
+    <div class="toc-body"></div>
   </div>
 
-  <div class="row" data-page-node-id="ULkIagBVdRCtnYGePF7Gzg"><a class="btn primary" href="../models/" data-page-node-id="lboNk3KAReyAwrJP2RFgVJ">查看完整版 · 20 个管理模型</a></div>
+  <div class="row"><a class="btn primary" href="../models/">查看完整版 · 20 个管理模型</a></div>
 </div>
 
-<div class="card" id="c-trade" data-page-node-id="tEddQsT4cc8DqMYWRiXlYP">
-  <span class="price" data-page-node-id="lCjFqkwuycF9ADUeTtYCTJ">¥19.98</span>
-  <span class="badge" data-page-node-id="sqySJDoeki6cJQzzDqoufJ">进阶期 · 外贸全流程</span>
-  <h2 data-page-node-id="C4waQFhxlVcV5zTRoBMvOc">外贸英语实战</h2>
-  <p class="desc" data-page-node-id="2fVGgG6jlLCGhegdJrFdNp">从询盘回复、报价议价、样品订单、付款物流到售后客诉，30 个场景 180 句，全是外贸一线真正在说的话。</p>
-  <div class="meta" data-page-node-id="lVLR98iz5AWA1ciVxpNB0G">30 场景 · 180 句 · 360 条音频 · 场景连播 · 每条用法提示 · 附外贸流程速查表 · 试听：T01「回复首次询盘」前 5 句</div>
-  <div id="boxH" data-page-node-id="JFwLYa4AXQNdXIMA1qWafD"></div>
-  <button class="more" data-box="H" data-open="0" data-page-node-id="UKgvhy9r7iGXNhltXbSGxE">展开全部 5 句试听 ›</button>
-  <div class="toc" data-toc="trade" data-page-node-id="oERZFea7IfJJl5cCVyx2aL">
-    <div class="toc-head" role="button" tabindex="0" aria-expanded="false" data-page-node-id="YlPH3TMimNdIhsQC8vZd8J"><div data-page-node-id="4O6iZGTHMD31ehqNVFy8mP"><span class="toc-t" data-page-node-id="KGTlRNwTEo4XHVmfc2hsQV">看看这 30 个外贸场景 ›</span><span class="toc-h" data-page-node-id="fNbu6WpIohQztevSKi2m6M">先看目录再决定</span></div><span class="toc-chev" data-page-node-id="a5Fjp8vJtlHLJvgN079fMY">›</span></div>
-    <div class="toc-body" data-page-node-id="6pRlmnuYoYXB1l58gIT38T"></div>
+<div class="card" id="c-trade">
+  <span class="price">¥19.98</span>
+  <span class="badge">进阶期 · 外贸全流程</span>
+  <h2>外贸英语实战</h2>
+  <p class="desc">从询盘回复、报价议价、样品订单、付款物流到售后客诉，30 个场景 180 句，全是外贸一线真正在说的话。</p>
+  <div class="meta">30 场景 · 180 句 · 360 条音频 · 场景连播 · 每条用法提示 · 附外贸流程速查表 · 试听：T01「回复首次询盘」前 5 句</div>
+  <div id="boxH"></div>
+  <button class="more" data-box="H" data-open="0">展开全部 5 句试听 ›</button>
+  <div class="toc" data-toc="trade">
+    <div class="toc-head" role="button" tabindex="0" aria-expanded="false"><div><span class="toc-t">看看这 30 个外贸场景 ›</span><span class="toc-h">先看目录再决定</span></div><span class="toc-chev">›</span></div>
+    <div class="toc-body"></div>
   </div>
 
-  <div class="row" data-page-node-id="qo8Q5ekzqMOcRdAnnTJiK6"><a class="btn primary" href="../trade/" data-page-node-id="1zBaC2re1sPtsUqbnUWhh4">查看完整版 · 30 个外贸场景</a></div>
+  <div class="row"><a class="btn primary" href="../trade/">查看完整版 · 30 个外贸场景</a></div>
 </div>
 
 
 
 </div>
 
-<div class="fbtn" id="fbtn" role="button" tabindex="0" aria-label="联系我，查看小红书与微信二维码" aria-expanded="false" data-page-node-id="83TRNOZNHP91wHPZOVPztA">
-  <svg viewBox="0 0 24 24" style="width:26px;height:26px" aria-hidden="true" data-page-node-id="KuMU9zjFM5LIL9aBHEWv9f"><path fill="#fff" d="M12 2C6.48 2 2 5.64 2 10.2c0 2.53 1.34 4.78 3.42 6.24-.13.9-.57 2.13-1.42 3.06 0 0 1.97-.12 3.79-1.28 1.03.33 2.12.5 3.21.5 5.52 0 10-3.64 10-8.2S17.52 2 12 2z" data-page-node-id="hqGT1IM7vg3R4DdQqPFdli"/><circle cx="7.6" cy="10.2" r="1.5" fill="#a94e2e" data-page-node-id="d1"/><circle cx="12" cy="10.2" r="1.5" fill="#a94e2e" data-page-node-id="d2"/><circle cx="16.4" cy="10.2" r="1.5" fill="#a94e2e" data-page-node-id="d3"/></svg>
+<div class="fbtn" id="fbtn" role="button" tabindex="0" aria-label="联系我，查看小红书与微信二维码" aria-expanded="false">
+  <svg viewBox="0 0 24 24" style="width:26px;height:26px" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 5.64 2 10.2c0 2.53 1.34 4.78 3.42 6.24-.13.9-.57 2.13-1.42 3.06 0 0 1.97-.12 3.79-1.28 1.03.33 2.12.5 3.21.5 5.52 0 10-3.64 10-8.2S17.52 2 12 2z"/><circle cx="7.6" cy="10.2" r="1.5" fill="var(--brand-d)"/><circle cx="12" cy="10.2" r="1.5" fill="var(--brand-d)"/><circle cx="16.4" cy="10.2" r="1.5" fill="var(--brand-d)"/></svg>
 </div>
-<div class="fpanel" id="fpanel" aria-hidden="true" data-page-node-id="yFEWM9p64mFbDF8tak5BeL">
-  <div class="fqrrow" data-page-node-id="DkhREe3suxjcThffuxaIqT">
-    <div class="fqrcol" data-page-node-id="Zushn4wCuww2A1fP05GKdN">
-      <img src="xhs-qr.png" alt="小红书二维码" data-page-node-id="FEVH3oYgWHcVoC6bzqNiYI">
-      <b data-page-node-id="paJZJpeITeAXszCFTmwzCz">小红书</b>
-      <span class="xhscopy cid" data-copy="rainbow_work" role="button" tabindex="0" aria-label="复制小红书号 rainbow_work" data-page-node-id="VUEdJFFA9VH7NbGelOtRNz">rainbow_work</span>
-      <span class="chint" data-page-node-id="Bu7B0y6hWfhGrpDCAPTj9X">点我复制</span>
+<div class="fpanel" id="fpanel" aria-hidden="true">
+  <div class="fqrrow">
+    <div class="fqrcol">
+      <img src="xhs-qr.png" alt="小红书二维码">
+      <b>小红书</b>
+      <span class="xhscopy cid" data-copy="rainbow_work" role="button" tabindex="0" aria-label="复制小红书号 rainbow_work">rainbow_work</span>
+      <span class="chint">点我复制</span>
     </div>
-    <div class="fqrcol" data-page-node-id="aFCuEMtcrUDNQYH72mcSvK">
-      <img src="wechat_qr.jpg" alt="微信二维码" data-page-node-id="bjnH3dIpl1JOmB0XyKCWYY">
-      <b data-page-node-id="ggtHqViyuuVnHCFgtrbT3f">微信</b>
-      <span class="wxcopy cid" data-copy="wyhhirainbow" role="button" tabindex="0" aria-label="复制微信号 wyhhirainbow" data-page-node-id="JBPVkkyRZMWywQpHivqSVs">wyhhirainbow</span>
-      <span class="chint" data-page-node-id="TredE89rRKp8lVJgoB4Fdb">点我复制</span>
+    <div class="fqrcol">
+      <img src="wechat_qr.jpg" alt="微信二维码">
+      <b>微信</b>
+      <span class="wxcopy cid" data-copy="wyhhirainbow" role="button" tabindex="0" aria-label="复制微信号 wyhhirainbow">wyhhirainbow</span>
+      <span class="chint">点我复制</span>
     </div>
   </div>
-  <p class="fnote" data-page-node-id="4C5xhWpvCdYr2bCcZEZVVi">扫码找到我 · 看笔记、买资料、答疑都可以</p>
+  <p class="fnote">扫码找到我 · 看笔记、买资料、答疑都可以</p>
 </div>
-<div id="toast" data-page-node-id="7JuC2uQktH9Ar51ZIb7Dve"></div>
+<div id="toast"></div>
 
-<footer data-page-node-id="tyfiWTXfoxmpGxNdiYySuf">
-  职场英语学习库<br data-page-node-id="D501mLbWpC2KT8NsOqvNP1">
+<footer>
+  职场英语学习库<br>
   内容与音频均为 Rainbow 原创 · 版权所有 · v1.68
 </footer>
 
@@ -723,7 +700,7 @@ function stop(){
 function play(k){                              /* k = 'a1n' 或 'a1s' */
   if(curRow===k && cur && !cur.paused){ stop(); return; }
   stop();
-  var a=new Audio((typeof EMBED!=='undefined'&&EMBED[k])||SRC[k]);
+  var a=new Audio(SRC[k]);
   a.playbackRate=RATE[k.slice(-1)];
   cur=a; curRow=k;
   var pb=document.querySelector('.pbtn[data-row="'+k.slice(0,-1)+'"]');
@@ -826,12 +803,13 @@ var refreshOwned;
   });
 })();
 
-/* ---------- 小红书号点击复制（顶栏名片 / 预告卡 / 购买指引 / 页脚 统一） ---------- */
+/* ---------- 点击复制（小红书号 / 微信号通用，行为与文案逐字保持） ---------- */
 (function(){
-  var els=document.querySelectorAll('.xhscopy'); if(!els.length) return;
+  var els=document.querySelectorAll('.xhscopy,.wxcopy'); if(!els.length) return;
   function copy(el){
+    var label=el.classList.contains('wxcopy')?'微信号':'小红书号';
     var txt=(el.getAttribute('data-copy')||el.textContent.trim());
-    var done=function(){ toast('小红书号已复制：'+txt); };
+    var done=function(){ toast(label+'已复制：'+txt); };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done, fallback);
     } else { fallback(); }
@@ -839,30 +817,7 @@ var refreshOwned;
       var ta=document.createElement('textarea'); ta.value=txt;
       ta.style.position='fixed'; ta.style.opacity='0';
       document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); done(); }catch(e){ toast('小红书号：'+txt); }
-      document.body.removeChild(ta);
-    }
-  }
-  els.forEach(function(el){
-    el.onclick=function(){ copy(el); };
-    el.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); copy(el); } };
-  });
-})();
-
-/* ---------- 微信号点击复制（顶部名片微信行，独立提示） ---------- */
-(function(){
-  var els=document.querySelectorAll('.wxcopy'); if(!els.length) return;
-  function copy(el){
-    var txt=el.getAttribute('data-copy')||el.textContent.trim();
-    var done=function(){ toast('微信号已复制：'+txt); };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(done, fallback);
-    } else { fallback(); }
-    function fallback(){
-      var ta=document.createElement('textarea'); ta.value=txt;
-      ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); done(); }catch(e){ toast('微信号：'+txt); }
+      try{ document.execCommand('copy'); done(); }catch(e){ toast(label+'：'+txt); }
       document.body.removeChild(ta);
     }
   }
@@ -1011,26 +966,8 @@ function h256(s){
   });
 })();
 
-/* ---------- 页眉 v2：联系我入口 / 汉堡导航 / 导航当前项高亮 ---------- */
+/* ---------- 页眉 v2：汉堡导航 / 导航当前项高亮 ---------- */
 (function(){
-  var panel=document.getElementById('fpanel'), fbtn=document.getElementById('fbtn');
-  function openPanel(){
-    if(!panel) return;
-    panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
-    if(fbtn) fbtn.setAttribute('aria-expanded','true');
-  }
-  /* 页眉「联系我」调起/收起同一个双码面板 */
-  var openers=document.querySelectorAll('[data-open-contact]');
-  function closePanel(){
-    panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
-    if(fbtn) fbtn.setAttribute('aria-expanded','false');
-  }
-  for(var i=0;i<openers.length;i++){
-    openers[i].addEventListener('click',function(e){
-      e.preventDefault(); e.stopPropagation();
-      if(panel.classList.contains('open')) closePanel(); else openPanel();
-    });
-  }
   /* 移动端汉堡 */
   var burger=document.getElementById('navburger'), nav=document.getElementById('navlinks');
   if(burger&&nav){
@@ -1043,7 +980,7 @@ function h256(s){
     });
     nav.addEventListener('click',function(e){
       var a=e.target.closest?e.target.closest('a'):null;
-      if(a&&!a.hasAttribute('data-open-contact')) shutNav();
+      if(a) shutNav();
     });
     document.addEventListener('click',function(e){
       if(nav.classList.contains('open')&&!nav.contains(e.target)&&!burger.contains(e.target)) shutNav();
