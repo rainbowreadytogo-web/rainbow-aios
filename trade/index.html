@@ -29,6 +29,10 @@ header p{margin:0;color:#9c7d6d;font-size:12px;line-height:1.6}
 .search{width:100%;box-sizing:border-box;margin-top:10px;padding:9px 12px;border:1px solid #ead9c9;border-radius:20px;background:#fff;font-size:14px;outline:none}
 .entry-row{margin-top:12px;text-align:right}
 .entry-row a{display:inline-flex;align-items:center;min-height:44px;padding:12px 16px;background:#f9ede2;color:#a94e2e;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none}
+/* 顶部控制行：常速/慢速在左、学习库总入口在右，同一行 */
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.hdr-row .gspd{margin-top:0}
+.hdr-row .entry-row{margin-top:0}
 
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 2px}
 .tab{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
@@ -214,11 +218,13 @@ mark.qhl{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
   <h1>外贸英语实战</h1>
   <p>30 个场景 · 180 句 · 360 条音频 · 从询盘、报价到客诉全流程</p>
   <input class="search" id="q" placeholder="搜索场景或句子，如：报价、交期、理赔">
-  <div class="gspd">
-    <button class="gbtn sel" id="spdN" aria-pressed="true">常速</button>
-    <button class="gbtn" id="spdS" aria-pressed="false">慢速</button>
+  <div class="hdr-row">
+    <div class="gspd">
+      <button class="gbtn sel" id="spdN" aria-pressed="true">常速</button>
+      <button class="gbtn" id="spdS" aria-pressed="false">慢速</button>
+    </div>
+    <div class="entry-row"><a href="../learn/">学习库总入口 ›</a></div>
   </div>
-  <div class="entry-row"><a href="../learn/">学习库总入口 ›</a></div>
 </header>
 
 <div class="howto closed" id="howto">
