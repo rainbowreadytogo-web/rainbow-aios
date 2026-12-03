@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<title>逃出惊魂夜 · 追捕者大作战</title>
+<style>
+:root{--green:#1F4D3D;--gold:#C9A227;--wine:#8C2F39;--ink:#213A32;--ink2:#63756D;--line:#E8E3D6;--bg:#F7F4EC;--night:#141B2E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;padding:0;background:#0d1424;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:960px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(135deg,#2A2140,#1F4D3D);color:#fff;gap:10px}
+.topbar .tt{display:flex;align-items:center;gap:9px;font-weight:900;font-size:16px;letter-spacing:.5px}
+.topbar .tt .em{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.topbar .tt .em svg{width:20px;height:20px}
+.topbar .meta{font-size:11.5px;opacity:.9;text-align:right;line-height:1.5}
+.stagebar{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;background:#2E6B52;color:#fff;font-size:12px}
+.stagebar b{font-size:13.5px}
+.stagebar .lv{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-weight:700}
+.wrap{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:10px 12px;pointer-events:none;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.hud .hc{display:flex;gap:6px;flex-wrap:wrap}
+.hud .chip{background:rgba(20,27,46,.7);border-radius:999px;padding:5px 10px;font-size:11.5px;display:flex;align-items:center;gap:4px;backdrop-filter:blur(3px)}
+.hud .chip b{font-size:14px;font-variant-numeric:tabular-nums}
+.hud .chip.warn{background:rgba(140,47,57,.8)}
+.pad{position:absolute;right:12px;bottom:14px;display:flex;gap:8px;align-items:flex-end;z-index:4}
+.pad .pb{width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:linear-gradient(180deg,rgba(201,162,39,.92),rgba(158,124,23,.92));color:#fff;font-weight:900;font-size:12px;line-height:1.25;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:4px;cursor:pointer;position:relative;overflow:hidden}
+.pad .pb small{display:block;font-size:9.5px;opacity:.9;font-weight:700}
+.pad .pb .sname{display:block;font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.pad .pb.s1{background:linear-gradient(180deg,rgba(123,107,214,.94),rgba(90,76,170,.94))}
+.pad .pb.s2{background:linear-gradient(180deg,rgba(46,107,82,.94),rgba(31,77,61,.94))}
+.pad .pb:active{transform:scale(.94)}
+.pad .pb .cd{position:absolute;inset:0;background:rgba(10,16,30,.72);display:grid;place-items:center;font-size:18px;font-variant-numeric:tabular-nums}
+.pad .pb .cd.hide{display:none}
+.joy{position:absolute;width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.13);z-index:3;pointer-events:none;display:none}
+.joy i{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.42);left:29px;top:29px}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,18,34,.7);backdrop-filter:blur(4px);padding:16px;z-index:6}
+.overlay.hide{display:none}
+.panel{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.4)}
+.panel .big{font-size:24px;font-weight:900;color:var(--green);letter-spacing:1px}
+.panel .sub{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.6}
+.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.hero{border:2px solid var(--line);border-radius:14px;padding:9px 5px;background:var(--bg);cursor:pointer;transition:.15s;position:relative}
+.hero.sel{border-color:var(--gold);background:#FFF9E8;box-shadow:0 3px 0 #E8C65A}
+.hero canvas{width:56px;height:56px;margin:0 auto}
+.hero .hn{font-size:11.5px;font-weight:800;color:var(--ink);margin-top:2px}
+.hero .hr{font-size:9.5px;color:var(--ink2)}
+.hero .tag{position:absolute;top:4px;right:5px;font-size:8.5px;background:var(--wine);color:#fff;border-radius:6px;padding:1px 5px}
+.hero .tag.skin{top:auto;bottom:38px;right:auto;left:5px;background:#6B4FB5}
+.skillbox{text-align:left;background:#F2F7F2;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:11.5px;color:var(--ink2);line-height:1.7}
+.skillbox b{color:var(--green)}
+.skillbox .sk{display:flex;gap:8px;margin-top:5px}
+.skillbox .sk span{background:#fff;border-radius:8px;padding:4px 8px;border:1px solid var(--line)}
+.stats{display:flex;gap:8px;margin:12px 0}
+.stats div{flex:1;background:var(--bg);border-radius:12px;padding:9px 4px}
+.stats b{display:block;font-size:18px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{font-size:10.5px;color:var(--ink2)}
+.btn{min-height:46px;border:none;border-radius:14px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn.gold{background:linear-gradient(180deg,#E8C65A,#C9A227);color:#fff;box-shadow:0 5px 0 #9E7C17}
+.btn.gold:active{transform:translateY(2px);box-shadow:0 3px 0 #9E7C17}
+.btn.ghost{background:#EEF2EC;color:var(--green)}
+.btn.wine{background:linear-gradient(180deg,#A8424D,#8C2F39);color:#fff;box-shadow:0 5px 0 #6D222B}
+.btn.wide{width:100%}
+.btn:disabled{filter:grayscale(1);opacity:.6;cursor:not-allowed;box-shadow:none}
+.btnrow{display:flex;gap:8px;margin-top:8px}
+.help{margin:10px 0 0;font-size:11px;color:var(--ink2);line-height:1.65;text-align:left;background:#F7F4EC;border-radius:12px;padding:9px 11px}
+.help b{color:var(--green)}
+.bar{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:9px;font-size:11px;color:var(--ink2)}
+.bar .dots{display:flex;gap:4px}
+.bar .dot{width:9px;height:9px;border-radius:50%;background:#D9DFD8}
+.bar .dot.on{background:var(--gold)}
+.bottom{padding:12px 16px 24px;text-align:center;color:var(--ink2);font-size:11px;line-height:1.8}
+.bottom a{color:var(--green);font-weight:800;text-decoration:none;border-bottom:1px solid var(--green)}
+.toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);background:rgba(20,27,46,.9);color:#fff;border-radius:14px;padding:8px 16px;font-size:13px;font-weight:800;z-index:7;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+.toast.show{opacity:1}
+@media(max-width:560px){.topbar .tt{font-size:14px}.panel{padding:16px 13px}.panel .big{font-size:21px}.pad .pb{width:60px;height:60px;font-size:11px}.hero canvas{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="tt">
+      <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C65A" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      逃出惊魂夜
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="stagebar">
+    <span>模式 <b>追捕者 1 对 4</b> · 抓光 4 个人机逃生者</span>
+    <span class="lv" id="lvText">Lv.1</span>
+  </div>
+
+  <div class="wrap" id="wrap">
+    <canvas id="cv" width="900" height="560"></canvas>
+    <div class="hud">
+      <div class="hc">
+        <span class="chip">剩余逃生者 <b id="hLeft">4</b></span>
+        <span class="chip">分数 <b id="hScore">0</b></span>
+      </div>
+      <div class="hc"><span class="chip" id="hTime">90 秒</span></div>
+    </div>
+    <div class="pad" id="pad">
+      <button class="pb s2" id="bS2"><span class="sname">技能2</span><small>技能2</small><div class="cd hide" id="cd2"></div></button>
+      <button class="pb s1" id="bS1"><span class="sname">技能1</span><small>技能1</small><div class="cd hide" id="cd1"></div></button>
+      <button class="pb" id="bAtk">普攻<small>抓击</small><div class="cd hide" id="cdA"></div></button>
+    </div>
+    <div class="joy" id="joy"><i></i></div>
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="ov"><div class="panel" id="panel"></div></div>
+  </div>
+
+  <div class="bottom" id="bottom"></div>
+</div>
+
+<script>
+/* ============ 存档（与跑酷共用每日局数池） ============ */
+var GKEY='egg-run-game.v1', HKEY='egg-hunt-game.v1', SKEY='egg-study-desk.v5';
+function gload(){try{var raw=localStorage.getItem(GKEY);if(raw){var d=JSON.parse(raw);return {best:d.best||0,totalCoins:d.totalCoins||0,totalRuns:d.totalRuns||0,plays:d.plays||{}};}}catch(e){}return {best:0,totalCoins:0,totalRuns:0,plays:{}};}
+function gsave(){try{localStorage.setItem(GKEY,JSON.stringify(G));}catch(e){}}
+var G=gload();
+function hload(){try{var raw=localStorage.getItem(HKEY);if(raw){var d=JSON.parse(raw);return {best:d.best||0,runs:d.runs||0,wins:d.wins||0};}}catch(e){}return {best:0,runs:0,wins:0};}
+function hsave(){try{localStorage.setItem(HKEY,JSON.stringify(HG));}catch(e){}}
+var HG=hload();
+function dkey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+var STAGES_N=['蛋仔岛入口','糖果草原','云朵阶梯','齿轮工坊','彩虹滑道','星星海湾','积木城堡','迷雾森林','星空竞技场','传说之巅','泡泡海底','甜甜糖果城','魔法花园','冰晶雪原','熔岩火山','天空之城','时光隧道','星辰大海','梦幻之境','蛋仔巅峰'];
+var STAGES_NEED=[0,200,500,900,1400,2000,2700,3500,4400,5500,6700,8000,9400,10900,12500,14200,16000,17900,19900,22000];
+var MILESTONES=[[3,5],[6,8],[9,12],[12,16],[15,20],[18,25]],BOSS_REWARDS=[0,15,25,40];
+function readStudy(){
+  var r={done:0,exp:0,stageIdx:0,childName:'小蛋仔',worn:{}};
+  try{
+    var d=JSON.parse(localStorage.getItem(SKEY)||'{}');
+    if(d.childName)r.childName=d.childName;
+    if(d.worn)r.worn=d.worn;
+    var k=dkey(),lg=d.log&&d.log[k];
+    if(lg&&lg.ids)r.done=lg.ids.length;
+    for(var day in (d.log||{})){
+      var dd=d.log[day],ids=dd.ids||[],pts=dd.pts||{},base=0;
+      for(var x in pts)base+=Number(pts[x])||0;
+      var mb=0;MILESTONES.forEach(function(m){if(ids.length>=m[0])mb+=m[1];});
+      var pre=base+mb,goal=Number(dd.goal)||160,tier=0;
+      [Math.round(goal*.5),goal,Math.round(goal*1.6)].forEach(function(th){if(pre>=th)tier++;});
+      var br=0;for(var i=0;i<tier;i++)br+=BOSS_REWARDS[i+1];
+      r.exp+=pre+br;
+    }
+    for(var i=0;i<STAGES_NEED.length;i++)if(r.exp>=STAGES_NEED[i])r.stageIdx=i;
+  }catch(e){}
+  return r;
+}
+function runsUnlocked(done){return done>=9?3:done>=6?2:done>=3?1:0;}
+function runsLeft(){var s=readStudy(),un=runsUnlocked(s.done),used=G.plays[dkey()]||0;return Math.max(0,un-used);}
+
+/* ============ 追捕者角色（技能按官方设定简化） ============ */
+var HUNTERS=[
+  {id:'stella',name:'哑女斯黛拉',role:'新手首选 · 拉回控制',color:'#8C6FD6',skin:'#C9B8F0',tag:'推荐',
+   s1:'幽冥之爪',s1short:'幽冥之爪',s1d:'朝最近逃生者发射幽冥之爪，命中后把逃生者拉到面前并眩晕 2 秒',cd1:7,
+   s2:'三维勾爪',s2short:'三维勾爪',s2d:'朝任意方向快速冲刺一段，迅速贴近逃生者',cd2:11},
+  {id:'heather',name:'丧心护士海瑟',role:'控场位移 · 分身降临',color:'#57B79C',skin:'#BFE8DA',
+   s1:'痛楚领域',s1short:'痛楚领域',s1d:'朝前方的逃生者抛射痛楚领域，落地后减速范围内逃生者，并留下一个痛楚幻影',cd1:8,
+   s2:'血清相位·降临',s2short:'降临',s2d:'本体瞬间移动到痛楚幻影的位置，实现突袭（须先放技能1）',cd2:2},
+  {id:'peggy',name:'冥蛇佩姬',role:'远程控场 · 忏悔叠加',color:'#4E4A78',skin:'#B7B2D8',
+   s1:'忏悔之火',s1short:'忏悔之火',s1d:'发射一道能穿越障碍的冥火，命中叠加 1 层忏悔，叠满 3 层造成伤害',cd1:3,
+   s2:'审判之眼',s2short:'审判之眼',s2d:'召唤审判之眼，透视全场逃生者并持续给附近逃生者叠加忏悔',cd2:10}
+];
+function hunter(id){for(var i=0;i<HUNTERS.length;i++)if(HUNTERS[i].id===id)return HUNTERS[i];return HUNTERS[0];}
+/* 三位追捕者的紫色典藏时装（与学习台奖池一致）；worn 里按 hunt_<角色> 键存已穿戴皮肤 id */
+var HUNT_SKINS=[
+  {id:'hs1',name:'缤纷夏日·斯黛拉',hero:'stella',color:'#F291AE',skin:'#FFE6EF',deco:'#F5D06F'},
+  {id:'hs2',name:'天鹅之羽·海瑟',hero:'heather',color:'#DCE6F5',skin:'#FFFFFF',deco:'#C9A227'},
+  {id:'hs3',name:'巫山之月·佩姬',hero:'peggy',color:'#5B4B86',skin:'#CBB4EC',deco:'#F5C451',mark:'月'},
+  {id:'hs4',name:'绮梦甜心·斯黛拉',hero:'stella',color:'#F49AB6',skin:'#FFE3ED',deco:'#FF7FA8'},
+  {id:'hs5',name:'惊魂学院·绿·斯黛拉',hero:'stella',color:'#6FA98A',skin:'#DDF0E4',deco:'#3E7B5C'},
+  {id:'hs6',name:'粉禾·海瑟',hero:'heather',color:'#F3A7BD',skin:'#FFE9EF',deco:'#E36F93'},
+  {id:'hs7',name:'绯梦·佩姬',hero:'peggy',color:'#E87FA8',skin:'#FBD6E3',deco:'#C94B7B',mark:'梦'}
+];
+function hunterSkin(hero){
+  var worn=readStudy().worn||{},id=worn['hunt_'+hero];
+  for(var i=0;i<HUNT_SKINS.length;i++)if(HUNT_SKINS[i].id===id&&HUNT_SKINS[i].hero===hero)return HUNT_SKINS[i];
+  return null;
+}
+var SURV_NAMES=['小黄蛋','粉粉蛋','蓝蓝蛋','绿绿蛋'],SURV_COLORS=['#F5D06F','#F2A0B5','#8FC7E8','#9ADCC4'];
+var WALLS=[
+  {x:150,y:120,w:150,h:26},{x:430,y:80,w:26,h:140},{x:650,y:150,w:150,h:26},
+  {x:250,y:330,w:26,h:130},{x:520,y:300,w:160,h:26},{x:730,y:380,w:26,h:120},
+  {x:90,y:450,w:120,h:26},{x:360,y:470,w:130,h:26}
+];
+
+/* ============ 状态 ============ */
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=900,H=560;
+var mode='menu',selHunter='stella',stage=0;
+var player,survivors=[],effects=[],parts=[],score=0,timeLeft=90,caught=0,atkCd=0,s1Cd=0,s2Cd=0,dashT=0,shake=0,winReason='';
+var keys={},joy={on:false,cx:0,cy:0,dx:0,dy:0},last=0;
+
+/* ============ 工具 ============ */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show');},1100);}
+function nearestSurvivor(){
+  var best=null,bd=1e9;
+  for(var i=0;i<survivors.length;i++){var s=survivors[i];if(s.caught)continue;var d=dist(player,s);if(d<bd){bd=d;best=s;}}
+  return {s:best,d:bd};
+}
+function collision(x,y,r){
+  if(x-r<10||x+r>W-10||y-r<10||y+r>H-10)return true;
+  for(var i=0;i<WALLS.length;i++){var w=WALLS[i];var nx=clamp(x,w.x,w.x+w.w),ny=clamp(y,w.y,w.y+w.h);if(Math.hypot(x-nx,y-ny)<r)return true;}
+  return false;
+}
+function moveWith(entity,dx,dy){
+  var nx=entity.x+dx,ny=entity.y+dy;
+  if(!collision(nx,entity.y,entity.r))entity.x=nx;
+  if(!collision(entity.x,ny,entity.r))entity.y=ny;
+  entity.x=clamp(entity.x,entity.r+10,W-entity.r-10);
+  entity.y=clamp(entity.y,entity.r+10,H-entity.r-10);
+}
+
+/* ============ 初始化 ============ */
+function resetRound(){
+  var hu=hunter(selHunter);
+  player={x:W/2,y:H/2+120,r:18,angle:-Math.PI/2,hu:hu,hp:3};
+  survivors=[];effects=[];parts=[];
+  var spots=[[130,90],[770,95],[130,480],[780,480]];
+  for(var i=0;i<4;i++){
+    survivors.push({x:spots[i][0],y:spots[i][1],r:14,hp:3,stun:0,slow:0,confess:0,caught:false,
+      name:SURV_NAMES[i],color:SURV_COLORS[i],tx:spots[i][0],ty:spots[i][1],think:0,wob:Math.random()*6});
+  }
+  score=0;timeLeft=90;caught=0;atkCd=0;s1Cd=0;s2Cd=0;dashT=0;shake=0;winReason='';
+  updateHud();
+}
+function startGame(){
+  if(mode==='playing')return;
+  if(runsLeft()<=0){showMenu();return;}
+  G.plays[dkey()]=(G.plays[dkey()]||0)+1;gsave();
+  HG.runs++;hsave();
+  resetRound();
+  mode='playing';
+  document.getElementById('ov').classList.add('hide');
+  toast('抓住全部 4 个逃生者！');
+}
+
+/* ============ 战斗 ============ */
+function hurtSurvivor(s,amount,source){
+  if(!s||s.caught)return;
+  s.hp-=amount;shake=6;
+  for(var i=0;i<8;i++)parts.push({x:s.x,y:s.y,vx:(Math.random()-.5)*140,vy:(Math.random()-.5)*140,life:.5,color:s.color});
+  if(s.hp<=0){
+    s.caught=true;caught++;score+=100;
+    toast('抓住 '+s.name+'！+100 分');
+  }else if(source){toast(source+' 命中 '+s.name);}
+  updateHud();
+}
+function attack(){
+  if(mode!=='playing'||atkCd>0)return;
+  atkCd=.55;
+  var ns=nearestSurvivor();
+  if(!ns.s)return;
+  var ang=Math.atan2(ns.s.y-player.y,ns.s.x-player.x),hit=false;
+  for(var i=0;i<survivors.length;i++){
+    var s=survivors[i];if(s.caught||dist(player,s)>72)continue;
+    var a=Math.atan2(s.y-player.y,s.x-player.x),diff=Math.abs(((a-ang+Math.PI*3)%(Math.PI*2))-Math.PI);
+    if(diff<1.1){hurtSurvivor(s,1,'普攻');hit=true;}
+  }
+  effects.push({type:'slash',x:player.x,y:player.y,ang:ang,life:.22,max:.22});
+  if(!hit)toast('普攻落空，再靠近一点');
+}
+function skill1(){
+  if(mode!=='playing'||s1Cd>0)return;
+  var hu=player.hu,ns=nearestSurvivor();
+  if(!ns.s){toast('附近没有逃生者');return;}
+  var ang=Math.atan2(ns.s.y-player.y,ns.s.x-player.x);
+  if(hu.id==='stella'){
+    s1Cd=hu.cd1;
+    if(ns.d>270){toast('超出钩爪范围');return;}
+    effects.push({type:'hook',x:player.x,y:player.y,tx:ns.s.x,ty:ns.s.y,life:.35,max:.35});
+    var nx=player.x+Math.cos(ang)*42,ny=player.y+Math.sin(ang)*42;
+    if(!collision(nx,ny,ns.s.r)){ns.s.x=nx;ns.s.y=ny;}
+    ns.s.stun=2;ns.s.confess=0;
+    hurtSurvivor(ns.s,1,'幽冥之爪');
+    toast('幽冥之爪！拉回并眩晕 2 秒');
+  }else if(hu.id==='heather'){
+    s1Cd=hu.cd1;
+    var tx=clamp(ns.s.x,60,W-60),ty=clamp(ns.s.y,60,H-60);
+    effects.push({type:'fieldFly',x:player.x,y:player.y,tx:tx,ty:ty,t:0,life:.5});
+    toast('痛楚领域已抛出，按技能2降临');
+  }else if(hu.id==='peggy'){
+    s1Cd=hu.cd1;
+    effects.push({type:'fire',x:player.x,y:player.y,ang:ang,life:1.0,max:1.0,hitMap:{}});
+    toast('忏悔之火！叠满 3 层造成伤害');
+  }
+}
+function skill2(){
+  if(mode!=='playing'||s2Cd>0)return;
+  var hu=player.hu;
+  if(hu.id==='stella'){
+    s2Cd=hu.cd2;dashT=1.4;toast('三维勾爪！加速冲刺 1.4 秒');
+  }else if(hu.id==='heather'){
+    var ghost=null;
+    for(var i=0;i<effects.length;i++)if(effects[i].type==='field'){ghost=effects[i];break;}
+    if(!ghost){toast('先放技能1生成痛楚幻影');return;}
+    s2Cd=hu.cd2;
+    for(var j=0;j<10;j++)parts.push({x:player.x,y:player.y,vx:(Math.random()-.5)*100,vy:(Math.random()-.5)*100,life:.5,color:'#BFE8DA'});
+    player.x=ghost.x;player.y=ghost.y;
+    shake=8;toast('血清相位·降临！本体瞬移到幻影位置');
+  }else if(hu.id==='peggy'){
+    s2Cd=hu.cd2;
+    effects.push({type:'eye',x:player.x,y:player.y,life:7,max:7,tick:0});
+    toast('审判之眼！透视全场并叠加忏悔');
+  }
+}
+
+/* ============ 循环 ============ */
+function update(dt){
+  atkCd=Math.max(0,atkCd-dt);s1Cd=Math.max(0,s1Cd-dt);s2Cd=Math.max(0,s2Cd-dt);
+  dashT=Math.max(0,dashT-dt);shake=Math.max(0,shake-dt*20);
+  timeLeft-=dt;if(timeLeft<=0){timeLeft=0;endGame(false,'时间到，逃生者逃跑了');return;}
+  var mx=0,my=0;
+  if(keys['a']||keys['arrowleft'])mx-=1;
+  if(keys['d']||keys['arrowright'])mx+=1;
+  if(keys['w']||keys['arrowup'])my-=1;
+  if(keys['s']||keys['arrowdown'])my+=1;
+  if(joy.on){mx+=joy.dx;my+=joy.dy;}
+  var len=Math.hypot(mx,my);if(len>1){mx/=len;my/=len;}
+  var spd=(dashT>0?330:185)*dt;
+  moveWith(player,mx*spd,my*spd);
+  var ns=nearestSurvivor();
+  if(ns.s)player.angle=Math.atan2(ns.s.y-player.y,ns.s.x-player.x);
+  for(var i=0;i<survivors.length;i++)updateSurvivor(survivors[i],dt);
+  for(var i=effects.length-1;i>=0;i--)updateEffect(effects[i],dt,i);
+  for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.life<=0)parts.splice(i,1);}
+  updateHud();
+}
+function updateSurvivor(s,dt){
+  if(s.caught)return;
+  s.wob+=dt*4;s.stun=Math.max(0,s.stun-dt);s.slow=Math.max(0,s.slow-dt);
+  if(s.stun>0)return;
+  var d=dist(s,player),flee=d<205;
+  var ang;
+  if(flee){ang=Math.atan2(s.y-player.y,s.x-player.x);}
+  else{
+    s.think-=dt;
+    if(s.think<=0||Math.hypot(s.x-s.tx,s.y-s.ty)<18){
+      s.tx=clamp(s.x+(Math.random()-.5)*260,40,W-40);s.ty=clamp(s.y+(Math.random()-.5)*200,40,H-40);s.think=1.4+Math.random()*1.6;
+    }
+    ang=Math.atan2(s.ty-s.y,s.tx-s.x);
+  }
+  var spd=(flee?150:88)*(s.slow>0?.45:1)*dt;
+  moveWith(s,Math.cos(ang)*spd,Math.sin(ang)*spd);
+  if(flee&&collision(s.x+Math.cos(ang)*8,s.y+Math.sin(ang)*8,s.r)){
+    var a2=ang+(Math.random()>.5?1:-1)*1.1;
+    moveWith(s,Math.cos(a2)*spd,Math.sin(a2)*spd);
+  }
+}
+function updateEffect(e,dt,idx){
+  e.life-=dt;
+  if(e.type==='fieldFly'){
+    e.t+=dt;var k=clamp(e.t/.5,0,1);
+    e.x=player.x+(e.tx-player.x)*k;e.y=player.y+(e.ty-player.y)*k;
+    if(k>=1){effects.splice(idx,1);effects.push({type:'field',x:e.tx,y:e.ty,life:5,max:5});return;}
+  }else if(e.type==='field'){
+    for(var i=0;i<survivors.length;i++){var s=survivors[i];if(!s.caught&&Math.hypot(s.x-e.x,s.y-e.y)<70){s.slow=.3;}}
+  }else if(e.type==='fire'){
+    var fx=e.x+Math.cos(e.ang)*420*dt,fy=e.y+Math.sin(e.ang)*420*dt;
+    e.x=clamp(fx,0,W);e.y=clamp(fy,0,H);
+    for(var i=0;i<survivors.length;i++){
+      var s=survivors[i];if(s.caught||e.hitMap[i])continue;
+      if(Math.hypot(s.x-e.x,s.y-e.y)<20){
+        e.hitMap[i]=1;s.confess++;e.life=Math.min(e.life,.06);
+        for(var ey=0;ey<effects.length;ey++)if(effects[ey].type==='eye'&&Math.hypot(s.x-effects[ey].x,s.y-effects[ey].y)<110){
+          s.confess++;effects[ey].life=Math.min(effects[ey].life,.06);toast('冥火引爆审判之眼！');
+        }
+        if(s.confess>=3){s.confess=0;hurtSurvivor(s,1,'忏悔之火叠满');}
+        else toast('忏悔 +1（'+s.confess+'/3）');
+      }
+    }
+  }else if(e.type==='eye'){
+    e.tick-=dt;
+    if(e.tick<=0){
+      e.tick=1.2;
+      for(var i=0;i<survivors.length;i++){var s=survivors[i];if(!s.caught&&Math.hypot(s.x-e.x,s.y-e.y)<110){
+        s.confess++;if(s.confess>=3){s.confess=0;hurtSurvivor(s,1,'审判之眼叠满');}
+      }}
+    }
+  }
+  if(e.life<=0)effects.splice(idx,1);
+}
+function endGame(win,reason){
+  if(mode!=='playing')return;
+  mode='over';winReason=reason||'';
+  if(win)score+=Math.ceil(timeLeft)*2+200;
+  HG.best=Math.max(HG.best,score);if(win)HG.wins++;hsave();
+  showOver(win);
+}
+
+/* ============ 绘制 ============ */
+function draw(){
+  ctx.save();
+  if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  drawScene();
+  for(var i=0;i<effects.length;i++)drawEffect(effects[i]);
+  for(var i=0;i<survivors.length;i++)drawSurvivor(survivors[i]);
+  if(mode!=='menu')drawHunter(player.x,player.y,player.hu,player.angle,1);
+  for(var i=0;i<parts.length;i++){var p=parts[i];ctx.globalAlpha=clamp(p.life*2,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill();}
+  ctx.globalAlpha=1;ctx.restore();
+}
+function drawScene(){
+  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1B2340');g.addColorStop(1,'#0E1526');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(120,150,190,.06)';ctx.lineWidth=1;
+  for(var x=0;x<W;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(var y=0;y<H;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.fillStyle='rgba(240,225,150,.5)';ctx.beginPath();ctx.arc(800,70,26,0,7);ctx.fill();
+  ctx.fillStyle='rgba(240,225,150,.08)';ctx.beginPath();ctx.arc(800,70,52,0,7);ctx.fill();
+  for(var i=0;i<WALLS.length;i++){
+    var w=WALLS[i];ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(w.x+4,w.y+5,w.w,w.h);
+    ctx.fillStyle='#3B4666';ctx.fillRect(w.x,w.y,w.w,w.h);
+    ctx.fillStyle='#4E5B80';ctx.fillRect(w.x,w.y,w.w,4);
+    ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1;ctx.strokeRect(w.x,w.y,w.w,w.h);
+  }
+}
+function drawHunter(x,y,hu,ang,scale){
+  var sk=hunterSkin(hu.id),body=sk?sk.color:hu.color,face=sk?sk.skin:hu.skin,deco=sk?sk.deco:'#E8C65A';
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.rotate(ang+Math.PI/2);
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,6,20,10,0,0,7);ctx.fill();
+  ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,18,20,0,0,7);ctx.fill();
+  ctx.fillStyle=face;ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fill();
+  ctx.fillStyle='#22303A';ctx.beginPath();ctx.arc(-5,-2,2.3,0,7);ctx.arc(5,-2,2.3,0,7);ctx.fill();
+  if(hu.id==='stella'){
+    ctx.fillStyle=sk?deco:'#5E459E';ctx.beginPath();ctx.ellipse(-13,-4,5,13,0,0,7);ctx.ellipse(13,-4,5,13,0,0,7);ctx.fill();
+    ctx.strokeStyle=deco;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,18);ctx.lineTo(0,30);ctx.stroke();
+    if(sk){ctx.fillStyle=deco;ctx.beginPath();ctx.arc(0,-14,5,0,7);ctx.fill();}
+  }else if(hu.id==='heather'){
+    ctx.fillStyle=sk?face:'#F5F7F2';ctx.beginPath();ctx.ellipse(0,-10,14,7,0,0,7);ctx.fill();
+    ctx.fillStyle=sk?deco:'#C9444F';ctx.fillRect(-2,-15,4,9);ctx.fillRect(-6,-12,12,4);
+    ctx.fillStyle=sk?deco:'#E8F4EF';ctx.beginPath();ctx.arc(12,12,5,0,7);ctx.fill();
+    if(sk){ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(-16,4,7,4,-.5,0,7);ctx.ellipse(16,4,7,4,.5,0,7);ctx.fill();}
+  }else if(hu.id==='peggy'){
+    ctx.fillStyle=sk?body:'#232038';ctx.beginPath();ctx.ellipse(0,-9,15,9,0,0,7);ctx.fill();
+    ctx.fillStyle=sk?face:'#2E7D5B';ctx.beginPath();ctx.ellipse(0,19,10,8,0,0,7);ctx.fill();
+    ctx.fillStyle=deco;ctx.beginPath();ctx.arc(13,11,4,0,7);ctx.fill();
+    if(sk){ctx.fillStyle=deco;ctx.font='700 9px sans-serif';ctx.textAlign='center';ctx.fillText(sk.mark||'月',0,-22);}
+  }
+  ctx.restore();
+}
+function drawSurvivor(s){
+  if(s.caught)return;
+  ctx.save();ctx.translate(s.x,s.y);
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,5,13,7,0,0,7);ctx.fill();
+  ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();
+  if(s.stun>0){ctx.fillStyle='#F5D06F';for(var i=0;i<3;i++){var a=s.wob*2+i*2.1;ctx.beginPath();ctx.arc(Math.cos(a)*12,-20+Math.sin(a)*4,2.5,0,7);ctx.fill();}}
+  if(s.slow>0){ctx.strokeStyle='rgba(180,120,220,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.stroke();}
+  ctx.fillStyle='#2A2A2A';ctx.beginPath();ctx.arc(-4,-1,2,0,7);ctx.arc(4,-1,2,0,7);ctx.fill();
+  ctx.strokeStyle='#2A2A2A';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,2,4,0.15,Math.PI-0.15);ctx.stroke();
+  ctx.fillStyle='rgba(10,16,30,.7)';ctx.fillRect(-15,-24,30,5);
+  ctx.fillStyle='#8FE0A8';ctx.fillRect(-14,-23,28*(s.hp/3),3);
+  if(s.confess>0){ctx.fillStyle='#C9A2F0';ctx.font='700 11px sans-serif';ctx.textAlign='center';ctx.fillText('忏悔 '+s.confess+'/3',0,-30);}
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 10px sans-serif';ctx.textAlign='center';ctx.fillText(s.name,0,28);
+  ctx.restore();
+}
+function drawEffect(e){
+  var k=clamp(e.life/e.max,0,1);
+  if(e.type==='field'||e.type==='fieldFly'){
+    var rr=e.type==='field'?70:14;
+    ctx.fillStyle='rgba(120,80,190,'+(e.type==='field'?.22*k:.5)+')';ctx.beginPath();ctx.arc(e.x,e.y,rr,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(200,170,255,'+(.8*k)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,rr,0,7);ctx.stroke();
+    if(e.type==='field'){
+      ctx.fillStyle='rgba(190,232,218,'+(.7*k)+')';ctx.beginPath();ctx.arc(e.x,e.y,10,0,7);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,'+(.7*k)+')';ctx.font='700 10px sans-serif';ctx.textAlign='center';ctx.fillText('痛楚幻影',e.x,e.y-16);
+    }
+  }else if(e.type==='fire'){
+    ctx.strokeStyle='rgba(90,60,150,.5)';ctx.lineWidth=16;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(e.x-Math.cos(e.ang)*45,e.y-Math.sin(e.ang)*45);ctx.lineTo(e.x,e.y);ctx.stroke();
+    ctx.strokeStyle='#B98FE8';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(e.x-Math.cos(e.ang)*30,e.y-Math.sin(e.ang)*30);ctx.lineTo(e.x,e.y);ctx.stroke();
+    ctx.fillStyle='#F0D0FF';ctx.beginPath();ctx.arc(e.x,e.y,7,0,7);ctx.fill();
+  }else if(e.type==='eye'){
+    ctx.strokeStyle='rgba(201,162,39,'+(.7*k)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,110,0,7);ctx.stroke();
+    ctx.fillStyle='rgba(201,162,39,'+(.85*k)+')';ctx.beginPath();ctx.ellipse(e.x,e.y,14,9,0,0,7);ctx.fill();
+    ctx.fillStyle='#1B2340';ctx.beginPath();ctx.arc(e.x,e.y,4,0,7);ctx.fill();
+  }else if(e.type==='hook'){
+    ctx.strokeStyle='rgba(230,200,120,'+k+')';ctx.lineWidth=3;ctx.setLineDash([6,4]);
+    ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.tx,e.ty);ctx.stroke();ctx.setLineDash([]);
+  }else if(e.type==='slash'){
+    ctx.strokeStyle='rgba(255,255,255,'+k+')';ctx.lineWidth=5;ctx.beginPath();
+    ctx.arc(e.x,e.y,52,e.ang-.9,e.ang+.9);ctx.stroke();
+  }
+}
+
+/* ============ 面板 ============ */
+function heroCanvas(hu){
+  var c=document.createElement('canvas');c.width=112;c.height=112;var x=c.getContext('2d');
+  x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(56,56,44,0,7);x.fill();
+  drawHunterCanvas(x,56,56,hu);
+  return c.toDataURL();
+}
+function drawHunterCanvas(x,cx,cy,hu){
+  var sk=hunterSkin(hu.id),body=sk?sk.color:hu.color,face=sk?sk.skin:hu.skin,deco=sk?sk.deco:'#F5C451';
+  x.save();x.translate(cx,cy);
+  x.fillStyle=body;x.beginPath();x.ellipse(0,0,30,33,0,0,7);x.fill();
+  x.fillStyle=face;x.beginPath();x.arc(0,0,22,0,7);x.fill();
+  x.fillStyle='#22303A';x.beginPath();x.arc(-8,-3,4,0,7);x.arc(8,-3,4,0,7);x.fill();
+  x.strokeStyle='#22303A';x.lineWidth=2.5;x.beginPath();x.arc(0,4,7,.2,Math.PI-.2);x.stroke();
+  if(hu.id==='stella'){x.fillStyle=sk?deco:'#5E459E';x.beginPath();x.ellipse(-21,-7,8,22,0,0,7);x.ellipse(21,-7,8,22,0,0,7);x.fill();if(sk){x.fillStyle=deco;x.beginPath();x.arc(0,-23,7,0,7);x.fill();}}
+  if(hu.id==='heather'){x.fillStyle=sk?face:'#F5F7F2';x.beginPath();x.ellipse(0,-17,23,11,0,0,7);x.fill();x.fillStyle=sk?deco:'#C9444F';x.fillRect(-3,-24,6,14);x.fillRect(-10,-20,20,6);if(sk){x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(-25,7,10,5,-.5,0,7);x.ellipse(25,7,10,5,.5,0,7);x.fill();}}
+  if(hu.id==='peggy'){x.fillStyle=sk?body:'#232038';x.beginPath();x.ellipse(0,-15,24,14,0,0,7);x.fill();x.fillStyle=deco;x.beginPath();x.arc(20,18,7,0,7);x.fill();if(sk){x.fillStyle=deco;x.font='700 12px sans-serif';x.textAlign='center';x.fillText(sk.mark||'月',0,-32);}}
+  x.restore();
+}
+function showMenu(){
+  mode='menu';document.getElementById('ov').classList.remove('hide');
+  var left=runsLeft(),un=runsUnlocked(readStudy().done),used=G.plays[dkey()]||0;
+  var need=Math.max(0,3-readStudy().done);
+  var hu=hunter(selHunter);
+  var h='<div class="big flash">逃出惊魂夜</div>'+
+    '<div class="sub">你来当追捕者，抓住 4 个逃跑的人机蛋仔！<br>先选一位追捕者：</div><div class="heroes">';
+  HUNTERS.forEach(function(x){
+    var wsk=hunterSkin(x.id);
+    h+='<div class="hero '+(x.id===selHunter?'sel':'')+'" data-h="'+x.id+'">'+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+
+      (wsk?'<span class="tag skin">典藏时装</span>':'')+
+      '<img src="'+heroCanvas(x)+'" style="width:56px;height:56px"><div class="hn">'+x.name+'</div><div class="hr">'+(wsk?esc(wsk.name):x.role)+'</div></div>';
+  });
+  h+='</div><div class="skillbox"><b>'+hu.name+' 的技能</b>'+
+     '<div class="sk"><span>技能1 · '+hu.s1+'：'+hu.s1d+'</span></div>'+
+     '<div class="sk"><span>技能2 · '+hu.s2+'：'+hu.s2d+'</span></div></div>'+
+     '<div class="stats"><div><b>'+HG.best+'</b><span>最高分</span></div><div><b>'+left+'</b><span>今日剩余局</span></div><div><b>'+HG.wins+'</b><span>获胜次数</span></div></div>';
+  if(left>0)h+='<button class="btn wine wide" id="goBtn">开始追捕（剩 '+left+' 局）</button>';
+  else if(un===0)h+='<button class="btn gold wide" id="goStudyBtn">去学习台做任务</button>'+
+    '<div class="help">今天还没有游戏次数。<b>先去学习台完成 3 关任务</b>，就能解锁第 1 局（完成 6 关得 2 局、9 关得 3 局）。跑酷和惊魂夜每天共用这 3 局。</div>';
+  else h+='<button class="btn gold wide" id="goStudyBtn">去学习台解锁更多</button>'+
+    '<div class="help">今天的 '+used+' 局已经玩完啦。想再玩，<b>先去学习台完成更多任务</b>，或者明天再来。</div>';
+  h+='<div class="bar"><span>今日进度</span><span class="dots">'+[0,1,2].map(function(i){return '<span class="dot '+(i<un?'on':'')+'"></span>';}).join('')+'</span><span>'+(un?('已解锁 '+un+' 局'):('再做 '+need+' 关解锁第 1 局'))+'</span></div>'+
+    '<div class="help"><b>怎么玩：</b>电脑用 WASD/方向键移动，手机在画面上拖动移动；点右下「普攻」抓击，点「技能1」「技能2」放招，会自动瞄准最近的逃生者。把 4 个全抓住就赢！每局限时 90 秒。</div>';
+  document.getElementById('panel').innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('.hero'),function(el){el.onclick=function(){selHunter=el.getAttribute('data-h');showMenu();};});
+  var gb=document.getElementById('goBtn');if(gb)gb.onclick=startGame;
+  var sb=document.getElementById('goStudyBtn');if(sb)sb.onclick=function(){location.href='index.html';};
+  updateHud();
+}
+function showOver(win){
+  var h='<div class="big">'+(win?'全部抓住！':'追捕失败')+'</div>'+
+    '<div class="sub">'+(win?'太棒了，4 个逃生者一个都没跑掉！':esc(winReason))+'</div>'+
+    '<div class="stats"><div><b>'+score+'</b><span>本局得分</span></div><div><b>'+caught+' / 4</b><span>抓住人数</span></div><div><b>'+HG.best+'</b><span>历史最高</span></div></div>';
+  h+='<button class="btn wine wide" id="againBtn">再玩一局（剩 '+runsLeft()+' 局）</button>'+
+    '<div class="btnrow"><button class="btn ghost" id="backBtn" style="flex:1">返回首页</button><button class="btn ghost" id="homeBtn" style="flex:1">回学习台</button></div>';
+  document.getElementById('panel').innerHTML=h;
+  document.getElementById('ov').classList.remove('hide');
+  var ab=document.getElementById('againBtn');if(ab)ab.onclick=function(){if(runsLeft()>0){startGame();}else{showMenu();}};
+  document.getElementById('backBtn').onclick=showMenu;
+  document.getElementById('homeBtn').onclick=function(){location.href='index.html';};
+  updateHud();
+}
+function updateHud(){
+  document.getElementById('hLeft').textContent=(4-caught);
+  document.getElementById('hScore').textContent=score;
+  var t=document.getElementById('hTime');t.textContent=Math.ceil(timeLeft)+' 秒';
+  if(timeLeft<=15)t.className='chip warn';else t.className='chip';
+  var s=readStudy();
+  document.getElementById('meta').innerHTML=esc(s.childName)+'<br>最高分 '+HG.best+' · 累计 '+HG.runs+' 局';
+  document.getElementById('lvText').textContent='Lv.'+(s.stageIdx+1)+' '+STAGES_N[s.stageIdx];
+  ['bAtk','bS1','bS2'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=mode==='playing'?'block':'none';});
+  var pad=document.getElementById('pad');pad.style.display=mode==='playing'?'flex':'none';
+  var cur=hunter(selHunter);
+  var s1n=document.querySelector('#bS1 .sname'),s2n=document.querySelector('#bS2 .sname');
+  if(s1n)s1n.textContent=cur.s1short||cur.s1;
+  if(s2n)s2n.textContent=cur.s2short||cur.s2;
+  setCd('cdA',atkCd,.55);setCd('cd1',s1Cd,cur.cd1);setCd('cd2',s2Cd,cur.cd2);
+}
+function setCd(id,cd,max){
+  var el=document.getElementById(id);if(!el)return;
+  if(cd>.05){el.classList.remove('hide');el.textContent=Math.ceil(cd);}else el.classList.add('hide');
+}
+
+/* ============ 输入 ============ */
+document.addEventListener('keydown',function(e){
+  var k=e.key.toLowerCase();keys[k]=true;
+  if(k===' '){e.preventDefault();attack();}
+  if(k==='j')skill1();
+  if(k==='k')skill2();
+});
+document.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
+document.getElementById('bAtk').onclick=attack;
+document.getElementById('bS1').onclick=skill1;
+document.getElementById('bS2').onclick=skill2;
+var jEl=document.getElementById('joy');
+cv.addEventListener('touchstart',function(e){
+  if(mode!=='playing')return;
+  var t=e.touches[0],r=cv.getBoundingClientRect();
+  joy.on=true;joy.cx=t.clientX;joy.cy=t.clientY;joy.dx=0;joy.dy=0;
+  jEl.style.display='block';jEl.style.left=(t.clientX-r.left-52)+'px';jEl.style.top=(t.clientY-r.top-52)+'px';
+  e.preventDefault();
+},{passive:false});
+cv.addEventListener('touchmove',function(e){
+  if(!joy.on)return;var t=e.touches[0],dx=t.clientX-joy.cx,dy=t.clientY-joy.cy,len=Math.hypot(dx,dy)||1;
+  joy.dx=clamp(dx/45,-1,1);joy.dy=clamp(dy/45,-1,1);
+  var r=cv.getBoundingClientRect(),ox=clamp(dx,-38,38),oy=clamp(dy,-38,38);
+  jEl.firstElementChild.style.left=(29+ox)+'px';jEl.firstElementChild.style.top=(29+oy)+'px';
+  e.preventDefault();
+},{passive:false});
+function endJoy(){joy.on=false;joy.dx=joy.dy=0;jEl.style.display='none';jEl.firstElementChild.style.left='29px';jEl.firstElementChild.style.top='29px';}
+cv.addEventListener('touchend',endJoy);cv.addEventListener('touchcancel',endJoy);
+
+/* ============ 启动 ============ */
+document.getElementById('bottom').innerHTML='装扮与追捕者来自「蛋仔学习台」· 三个追捕者都可体验<br><a href="game.html">去跑酷</a>　<a href="index.html">返回学习台</a>　每天 3 局，与跑酷共用';
+function loop(ts){var dt=Math.min(.04,(ts-last)/1000||0);last=ts;if(mode==='playing')update(dt);draw();requestAnimationFrame(loop);}
+resetRound();showMenu();requestAnimationFrame(loop);
+
+/* 测试钩子 */
+window.__hunt={dkey:dkey,readStudy:readStudy,runsUnlocked:runsUnlocked,runsLeft:runsLeft,HUNTERS:HUNTERS,HUNT_SKINS:HUNT_SKINS,hunterSkin:hunterSkin,
+  getState:function(){return {mode:mode,score:score,caught:caught,timeLeft:timeLeft,player:player,survivors:survivors,effects:effects,atkCd:atkCd,s1Cd:s1Cd,s2Cd:s2Cd,sel:selHunter};},
+  startGame:startGame,attack:attack,skill1:skill1,skill2:skill2,endGame:endGame,hurtSurvivor:hurtSurvivor,update:update,
+  getG:function(){return JSON.parse(JSON.stringify(G));},getH:function(){return JSON.parse(JSON.stringify(HG));},setHunter:function(id){selHunter=id;},
+  reset:function(){G=gload();HG=hload();mode='menu';resetRound();}};
+</script>
+</body>
+</html>

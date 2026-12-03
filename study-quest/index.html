@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EC">
+<title>蛋仔学习台 · 闯关成长记 V2</title>
+<style>
+:root{
+  --bg:#F7F4EC; --surface:#FFFFFF; --ink:#213A32; --ink2:#6B7C74; --ink3:#9AA8A0;
+  --green:#1F4D3D; --green2:#E4F0E9; --wine:#8C2F39; --gold:#C9A227; --gold2:#FFF3D6;
+  --line:#E8E3D6; --shadow:0 6px 20px rgba(31,77,61,.07);
+  --peach:#FFE9E0; --peachInk:#B4542F; --blue:#E3F0FF; --blueInk:#2F6BB4;
+  --mint:#DFF5EC; --mintInk:#227A5B; --purple:#EDE7FF; --purpleInk:#6B4FB5;
+  --pink:#FFE6F0; --pinkInk:#B23A6B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.ic{flex:none;display:block}
+.app{max-width:960px;margin:0 auto;padding:0 16px 108px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.5px}
+.brand .logo{width:34px;height:34px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center}
+.gear{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink2);background:var(--surface);box-shadow:var(--shadow)}
+.gear:active{transform:scale(.94)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#FFFFFF 0%,#F1F7F1 100%);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.hero-top{display:flex;align-items:center;gap:14px}
+.avatar{width:62px;height:62px;border-radius:22px;background:var(--gold2);display:grid;place-items:center;flex:none;border:2px solid #fff;box-shadow:0 3px 10px rgba(201,162,39,.18)}
+.hero-name{font-weight:800;font-size:18px;line-height:1.25}
+.hero-title{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:12px;font-weight:700;color:var(--green);background:var(--green2);padding:3px 9px;border-radius:999px}
+.expwrap{margin-top:12px}
+.expbar{height:10px;border-radius:999px;background:#E9EFE9;overflow:hidden}
+.expbar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2E7D5B,#7FC9A0);transition:width .5s ease}
+.exptext{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;min-height:70px}
+.stat .v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .l{font-size:11px;color:var(--ink2);margin-top:2px}
+.stat.gold .v{color:var(--gold)}
+.stat.wine .v{color:var(--wine)}
+.stat.green .v{color:var(--green)}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.wish{margin-top:10px;font-size:12px;color:var(--ink2);background:var(--gold2);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.wish span{min-width:0;overflow-wrap:anywhere}
+.wish b{color:var(--ink)}
+.combo{margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:9px 12px;border-radius:12px;background:#F2F7F2;font-size:11.5px;color:var(--ink2)}
+.combo b{color:var(--green)}
+.combo .cb{margin-left:auto;font-weight:800;color:var(--gold);white-space:nowrap}
+.shardbox{margin-top:8px;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,#FFF3D6,#FFF9EC);font-size:11.5px;color:var(--ink2)}
+.shardbox b{color:var(--gold)}
+.shardbox .sc{margin-left:auto}
+.playentry{margin-top:10px;width:100%;display:flex;align-items:center;gap:11px;background:linear-gradient(100deg,#1F4D3D,#2E6B52);color:#fff;border:none;border-radius:14px;padding:11px 13px;text-align:left;cursor:pointer;font-family:inherit;min-height:60px;box-shadow:0 4px 12px rgba(31,77,61,.2)}
+.playentry:active{transform:translateY(1px)}
+.huntentry{background:linear-gradient(100deg,#6D3040,#8C2F39);box-shadow:0 4px 12px rgba(140,47,57,.2)}
+.playentry .pe-ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#F5D06F;flex:none}
+.playentry .pe-tx{flex:1;min-width:0}
+.playentry .pe-tx b{display:block;font-size:14px;font-weight:900}
+.playentry .pe-tx small{display:block;font-size:10.5px;opacity:.82;margin-top:2px;line-height:1.4}
+.playentry .pe-go{font-size:12px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;flex:none}
+
+/* Sections */
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin:22px 4px 10px}
+.sec-title h2{font-size:16px;margin:0;font-weight:800}
+.sec-title span{font-size:12px;color:var(--ink2);min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.rule{font-size:11.5px;color:var(--ink2);line-height:1.75;padding:11px 14px;background:#F2F7F2;border-radius:12px;margin-top:10px}
+.rule .ic{display:inline-block;vertical-align:-2px;margin-right:3px}
+.rule b{color:var(--green)}
+
+/* Three-tier boss */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;min-height:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tier.now{border-color:#E8C65A;background:linear-gradient(160deg,#FFF9EC,#FFFFFF)}
+.tier.done{border-color:#CDE9D8;background:var(--green2)}
+.tier .tm{height:40px;display:grid;place-items:center}
+.tier .tn{font-size:12px;font-weight:800;line-height:1.2}
+.tier .tt{font-size:10.5px;color:var(--ink2)}
+.tierbar{height:6px;border-radius:99px;background:#EFECE0;width:100%;overflow:hidden;margin-top:5px}
+.tierbar>i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.tier.done .tierbar>i{background:#2E7D5B}
+
+/* Subject group */
+.group{margin-top:18px}
+.group-head{display:flex;align-items:center;gap:9px;margin:0 4px 9px}
+.chip{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.group-head .gn{font-weight:800;font-size:14px}
+.group-head .gp{margin-left:auto;font-size:12px;color:var(--ink2)}
+.tasks{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:.2s;text-align:left;width:100%}
+.task:active{transform:scale(.99)}
+.task.done{background:var(--green2);border-color:#CDE9D8}
+.task.bounty{border-color:#E8C65A;box-shadow:0 0 0 2px var(--gold2)}
+.task.bounty.done{border-color:#CDE9D8;box-shadow:none}
+.mob{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:#F4F1E8}
+.task.done .mob{background:#CFEBDA;color:var(--green)}
+.t-main{flex:1;min-width:0}
+.t-name{display:block;font-weight:700;font-size:14px}
+.task.done .t-name{text-decoration:line-through;color:var(--ink2)}
+.t-meta{display:block;font-size:11.5px;color:var(--ink3);margin-top:3px}
+.stars{display:inline-flex;gap:1px;color:var(--gold);vertical-align:middle;margin-right:4px}
+.stars .off{color:#DCD7C8}
+.btag{display:inline-block;font-size:10px;font-weight:800;color:#8A6B12;background:var(--gold2);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.t-btn{min-width:60px;min-height:44px;padding:0 10px;border-radius:13px;background:var(--gold2);color:#8A6B12;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.task.done .t-btn{background:#D6EDE0;color:var(--green);font-size:12px}
+
+/* Map */
+.stage{display:flex;gap:14px;padding:14px;margin-top:10px;align-items:center}
+.stage.locked{opacity:.55}
+.stage-node{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;flex:none;background:var(--gold2);color:var(--gold)}
+.stage.done .stage-node{background:var(--green2);color:var(--green)}
+.stage.now .stage-node{background:var(--green);color:#fff;box-shadow:0 0 0 4px var(--green2)}
+.stage-body{flex:1;min-width:0}
+.stage-body h4{margin:0;font-size:14px;font-weight:800}
+.stage-body p{margin:3px 0 0;font-size:12px;color:var(--ink2)}
+.stage-tag{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F2EFE6;color:var(--ink2);white-space:nowrap}
+.stage.done .stage-tag{background:var(--green2);color:var(--green)}
+.stage.now .stage-tag{background:var(--gold2);color:#8A6B12}
+
+/* Achievements */
+.achv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.achv{padding:14px 10px;text-align:center;min-height:158px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.achv.locked{filter:grayscale(1);opacity:.55}
+.achv .ai{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--gold2);color:var(--gold)}
+.achv.locked .ai{background:#EFEDE4;color:var(--ink3)}
+.achv h4{margin:0;font-size:13px;font-weight:800}
+.achv p{margin:0;font-size:11px;color:var(--ink2);line-height:1.4}
+.achv .got{font-size:10px;color:var(--green);font-weight:800}
+
+/* Shop & Bag */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.gift{padding:14px 12px;display:flex;flex-direction:column;gap:7px;min-height:160px}
+.gift-ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center}
+.gift h4{margin:0;font-size:14px;font-weight:800}
+.gift p{margin:0;font-size:11.5px;color:var(--ink2);flex:1;line-height:1.45}
+.gift .real{font-size:11px;background:var(--gold2);color:#8A6B12;border-radius:8px;padding:4px 8px;display:inline-block}
+.gift .price{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.gift .price b{color:var(--gold);font-size:15px;font-variant-numeric:tabular-nums}
+.curbank{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.curbank>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.curbank b{display:block;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2}
+.curbank span{font-size:11px;color:var(--ink2)}
+.poolbody{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.polic{width:66px;height:66px;border-radius:22px;background:linear-gradient(135deg,var(--gold2),var(--pink));color:var(--wine);display:grid;place-items:center;flex:none}
+.rarity{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;vertical-align:middle}
+.rarity.N{background:#F2EFE6;color:var(--ink2)}
+.rarity.R{background:var(--blue);color:var(--blueInk)}
+.rarity.SR{background:var(--gold2);color:#8A6B12}
+.rarity.SSR{background:var(--wine);color:#fff}
+.collect{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink2);margin-top:8px}
+.collect .cb{flex:1;height:8px;border-radius:99px;background:#EFECE0;overflow:hidden}
+.collect .cb>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--wine))}
+.collect b{color:var(--wine);font-variant-numeric:tabular-nums}
+/* 惊魂夜追捕者典藏奖池 */
+.huntpool{margin-top:14px}
+.hp-item{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#FFFFFF 0%,#F6F1FB 100%);margin-top:10px;flex-wrap:wrap}
+.hp-ic{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;flex:none;background:#EDE7FF;color:#6B4FB5}
+.hp-main{flex:1;min-width:150px}
+.hp-main h4{margin:0 0 3px;font-size:14px;font-weight:800}
+.hp-main p{margin:0;font-size:11px;color:var(--ink2)}
+.hp-bar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.hp-bar .cb{flex:1;height:8px;border-radius:99px;background:#EFECE0;overflow:hidden;min-width:70px}
+.hp-bar .cb>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#BCA6F0,#6B4FB5)}
+.hp-bar b{font-size:11.5px;color:#6B4FB5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp-act{display:flex;flex-direction:column;align-items:center;gap:5px}
+.hp-act button{white-space:nowrap}
+.hp-act small{font-size:10px;color:var(--ink2)}
+.hp-own{font-size:11px;color:#6B4FB5;font-weight:800;background:#EDE7FF;padding:3px 8px;border-radius:999px}
+.hp-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.hp-sub b{font-size:11px;color:var(--ink2);margin-right:2px}
+.hp-sub span{font-size:10.5px;background:#F4F1EA;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--ink2)}
+.hp-last{font-size:10.5px;color:var(--ink3);margin-top:5px}
+.hp-group{display:flex;align-items:center;gap:8px;margin:14px 2px -4px}
+.hp-group b{font-size:12px;color:var(--wine)}
+.hp-group span{font-size:10px;color:var(--ink3);background:#F4F1EA;border-radius:999px;padding:2px 7px}
+.cathead{display:flex;align-items:center;gap:8px;margin:20px 4px 10px}
+.cathead .ci{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:var(--green2);color:var(--green);flex:none}
+.cathead h3{margin:0;font-size:14px;font-weight:800}
+.cathead .cn{font-size:11px;color:var(--ink3);margin-left:auto}
+.wornline{font-size:11px;color:var(--wine);margin-top:5px;font-weight:700}
+.btn{min-height:44px;padding:0 14px;border-radius:13px;font-weight:800;font-size:13px;display:inline-grid;place-items:center;background:var(--green);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:40px;padding:0 12px;font-size:12px}
+.btn.ghost{background:var(--surface);color:var(--green);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.gray{background:#EFEDE4;color:var(--ink3);cursor:default}
+.btn.wine{background:var(--wine)}
+.btn[disabled]{opacity:.5;cursor:default}
+.bagitem{display:flex;align-items:center;gap:12px;padding:13px;margin-top:10px}
+.bagitem .bi-txt{flex:1;min-width:0}
+.bagitem h4{margin:0;font-size:14px;font-weight:800}
+.bagitem p{margin:3px 0 0;font-size:11.5px;color:var(--ink2)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;margin-top:7px}
+.pill.none{background:#EFEDE4;color:var(--ink2)}
+.pill.req{background:var(--gold2);color:#8A6B12}
+.pill.done{background:var(--green2);color:var(--green)}
+.empty{text-align:center;padding:38px 16px;color:var(--ink2);font-size:13px}
+.empty .em{width:60px;height:60px;margin:0 auto 12px;border-radius:22px;background:#F2EFE6;display:grid;place-items:center;color:var(--ink3)}
+
+/* Parent */
+.gate{text-align:center;padding:30px 18px;margin-top:14px}
+.gate h3{margin:12px 0 4px;font-size:16px}
+.gate p{margin:0 0 18px;font-size:12.5px;color:var(--ink2)}
+.pin{width:100%;max-width:220px;height:48px;text-align:center;letter-spacing:8px;font-size:18px;border:1px solid var(--line);border-radius:14px;background:#FBFAF5;outline:none}
+.pin:focus{border-color:var(--green)}
+.pblock{padding:16px;margin-top:14px}
+.pblock h3{margin:0 0 4px;font-size:15px;font-weight:800}
+.pblock .hint{font-size:11.5px;color:var(--ink2);margin:0 0 12px;line-height:1.7}
+.pblock textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#FBFAF5;resize:vertical;outline:none;font-size:13px;line-height:1.8}
+.pblock textarea:focus{border-color:var(--green)}
+.pblock label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px}
+.pblock input[type=text],.pblock input[type=number]{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#FBFAF5;outline:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.reqitem{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.reqitem:last-child{border-bottom:none}
+.reqitem .rt{flex:1;min-width:0;font-size:13px}
+.reqitem .rt b{display:block}
+.reqitem .rt span{font-size:11.5px;color:var(--ink2)}
+.danger{color:var(--wine);font-size:11.5px;margin-top:10px;line-height:1.6}
+.hist{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+.hist th,.hist td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}
+.hist th{color:var(--ink2);font-weight:700}
+
+/* Tabbar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:20}
+.tabbar .inner{width:100%;max-width:960px;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--ink3);border-radius:14px}
+.tab.active{color:var(--green)}
+.tab.active .tb{background:var(--green2)}
+.tb{width:44px;height:28px;border-radius:10px;display:grid;place-items:center;transition:.2s}
+
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:86vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;font-size:11px;color:var(--ink3);margin:26px 0 6px;line-height:1.7}
+
+@media (min-width:720px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:22px}
+  .tasks{display:grid;grid-template-columns:repeat(2,1fr)}
+  .achv-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:360px){
+  .grid{grid-template-columns:1fr}
+  .achv-grid{grid-template-columns:1fr}
+  .tier{padding:10px 4px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><div class="logo" id="brandLogo"></div><span>蛋仔学习台</span></div>
+    <button class="gear" data-act="tab" data-id="parent" aria-label="家长设置" id="gearBtn"></button>
+  </div>
+  <div class="hero" id="hero"></div>
+  <main>
+    <section class="view active" id="view-today"></section>
+    <section class="view" id="view-map"></section>
+    <section class="view" id="view-achv"></section>
+    <section class="view" id="view-shop"></section>
+    <section class="view" id="view-bag"></section>
+    <section class="view" id="view-parent"></section>
+  </main>
+  <div class="foot">每天一小关，攒够蛋币就能找妈妈兑现心愿 · 数据只保存在这台设备的浏览器里</div>
+</div>
+<nav class="tabbar"><div class="inner" id="tabbar"></div></nav>
+<div id="toast"></div>
+
+<script>
+/* ============ 统一图标（内联 SVG，不用 emoji） ============ */
+var ICONS={
+  egg:'<path d="M12 2c4 0 7 5.4 7 10.5 0 4.6-3.1 8.5-7 8.5s-7-3.9-7-8.5C5 7.4 8 2 12 2z"/><path d="M9 11h.01M15 11h.01"/>',
+  star:'<path d="M12 3l2.6 5.5 6 .9-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.9z"/>',
+  flame:'<path d="M12 2c1.5 3.5 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 1.5 0 1.5-4 1-7.5z"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.2 9.5h4.2a1.8 1.8 0 0 1 0 3.6H9.2m0 0h5.6"/>',
+  sword:'<path d="M14.5 3.5L20.5 3.5 20.5 9.5 10 20l-4-4z"/><path d="M4 20l3-3M8 8l8 8"/>',
+  map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  bag:'<path d="M4 8h16l-1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/>',
+  check:'<path d="M4.5 12.5l5 5 10-11"/>',
+  lock:'<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  frame:'<rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="2"/>',
+  badge:'<circle cx="12" cy="9" r="6"/><path d="M8 14l-1 7 5-2.5 5 2.5-1-7"/><path d="M12 6.5v5M9.5 9h5"/>',
+  box:'<path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9M7.5 6l9 4"/>',
+  ticket:'<path d="M3 8a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M12 5v2M12 11v2M12 17v2"/>',
+  gift:'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M12 9v11"/><path d="M12 9S9.5 3.5 7.5 5.2 10 9 12 9zM12 9s2.5-5.5 4.5-3.8S14 9 12 9z"/>',
+  crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 10H5z"/><path d="M5 18h14"/>',
+  gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M8 3l-2 6 6 12 6-12-2-6"/>',
+  rainbow:'<path d="M2 18a10 10 0 0 1 20 0M5.5 18a6.5 6.5 0 0 1 13 0M9 18a3 3 0 0 1 6 0"/>',
+  kite:'<path d="M12 2l8 8-8 12-8-12z"/><path d="M12 2v20M4 10h16"/>',
+  game:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 12h.01M18 14h.01"/>',
+  icecream:'<path d="M7 10a5 5 0 0 1 10 0z"/><path d="M7 10h10l-5 11z"/><path d="M9 13h6"/>',
+  book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  shield:'<path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+  sheep:'<path d="M8 12a3.5 3.5 0 0 1 4-3.4 3.5 3.5 0 0 1 4 3.4 3.5 3.5 0 0 1 4-3.4 3.5 3.5 0 0 1 3.5 3.5V17a4 4 0 0 1-4 4 4 4 0 0 1-3.5-2 4 4 0 0 1-3.5 2 4 4 0 0 1-4-4z"/><path d="M8 12a2.5 2.5 0 0 0-2.5 2.5A2.5 2.5 0 0 0 8 17M20 12a2.5 2.5 0 0 1 2.5 2.5A2.5 2.5 0 0 1 20 17"/><circle cx="11" cy="14" r="1" fill="currentColor"/><circle cx="17" cy="14" r="1" fill="currentColor"/>',
+  skin:'<path d="M12 2c4 0 7 5.4 7 10.5 0 4.6-3.1 8.5-7 8.5s-7-3.9-7-8.5C5 7.4 8 2 12 2z"/><path d="M7 10c2 2 8 2 10 0M8 15.5c2.2-1.2 5.8-1.2 8 0"/>',
+  acc:'<path d="M12 11L6 7c-2 3-1 8 3 8M12 11l6-4c2 3 1 8-3 8M12 11v9"/><circle cx="12" cy="10" r="2"/>',
+  hat:'<path d="M4 17h16M12 3c3 0 6 4 6 9H6c0-5 3-9 6-9z"/><path d="M8 12h8"/>',
+  glasses:'<circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3M3.5 12l1-4M20.5 12l-1-4"/>',
+  backpack:'<rect x="5" y="8" width="14" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6"/>',
+  belt:'<path d="M3 10h18v4H3z"/><rect x="10" y="9" width="4" height="6" rx="1"/>',
+  toy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 14c1.5 1.5 4.5 1.5 6 0"/>',
+  smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1.2 1.5 2.5 2 4 2s2.8-.5 4-2M9 9h.01M15 9h.01"/>',
+  dance:'<circle cx="12" cy="4" r="2"/><path d="M12 6v7M8 9l4 2 4-2M10 20l2-7 2 7"/>',
+  nametag:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h4M7 9h6M7 15h6"/>',
+  car:'<path d="M5 16h14M4 16v-4l2-4h12l2 4v4M7 16v2M17 16v2"/><path d="M6 12h12"/>'
+};
+function icon(n,s,cls){s=s||22;return '<svg class="ic '+(cls||'')+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.star)+'</svg>';}
+function monster(color,size){
+  size=size||40;
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 64 64" fill="none" aria-hidden="true">'+
+    '<path d="M17 21 L13 9 L25 16" fill="'+color+'" stroke="'+color+'" stroke-width="2" stroke-linejoin="round"/>'+
+    '<path d="M47 21 L51 9 L39 16" fill="'+color+'" stroke="'+color+'" stroke-width="2" stroke-linejoin="round"/>'+
+    '<path d="M10 32c0-11 9.8-18 22-18s22 7 22 18v10c0 8-9 12-22 12S10 50 10 42z" fill="'+color+'"/>'+
+    '<circle cx="24" cy="32" r="4.6" fill="#fff"/><circle cx="40" cy="32" r="4.6" fill="#fff"/>'+
+    '<circle cx="25" cy="33" r="2.1" fill="#213A32"/><circle cx="39" cy="33" r="2.1" fill="#213A32"/>'+
+    '<path d="M27 43q5 4 10 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+}
+function starStr(n){var s='';for(var i=1;i<=3;i++)s+='<span class="'+(i<=n?'':'off')+'">'+icon('star',11)+'</span>';return '<span class="stars">'+s+'</span>';}
+
+/* ============ 默认配置：她给的 19 项任务，分值不变，加难度星级 ============ */
+var KEY='egg-study-desk.v5';
+var LEVEL_STEP=200, BOSS_REWARDS=[0,15,25,40], MILESTONES=[[3,5],[6,8],[9,12],[12,16],[15,20],[18,25]];
+var TITLES=['蛋仔新手','蛋仔学徒','蛋仔勇士','蛋仔队长','蛋仔精英','蛋仔王者','蛋仔大师','蛋仔星耀','蛋仔传说','蛋仔至尊',
+  '蛋仔闪耀','蛋仔荣耀','蛋仔传奇','蛋仔梦幻','蛋仔星辰','蛋仔银河','蛋仔宇宙','蛋仔神话','蛋仔永恒','蛋仔之王'];
+var STAGES=[
+  {name:'蛋仔岛入口',need:0},{name:'糖果草原',need:200},{name:'云朵阶梯',need:500},
+  {name:'齿轮工坊',need:900},{name:'彩虹滑道',need:1400},{name:'星星海湾',need:2000},
+  {name:'积木城堡',need:2700},{name:'迷雾森林',need:3500},{name:'星空竞技场',need:4400},{name:'传说之巅',need:5500},
+  {name:'泡泡海底',need:6700},{name:'甜甜糖果城',need:8000},{name:'魔法花园',need:9400},
+  {name:'冰晶雪原',need:10900},{name:'熔岩火山',need:12500},{name:'天空之城',need:14200},
+  {name:'时光隧道',need:16000},{name:'星辰大海',need:17900},{name:'梦幻之境',need:19900},{name:'蛋仔巅峰',need:22000}
+];
+var COLORS={peach:{bg:'var(--peach)',ink:'var(--peachInk)',c:'#F2B79A'},blue:{bg:'var(--blue)',ink:'var(--blueInk)',c:'#9CC4F2'},mint:{bg:'var(--mint)',ink:'var(--mintInk)',c:'#8ED4B3'},purple:{bg:'var(--purple)',ink:'var(--purpleInk)',c:'#BCA6F0'},gold:{bg:'var(--gold2)',ink:'#8A6B12',c:'#E8C65A'},pink:{bg:'var(--pink)',ink:'var(--pinkInk)',c:'#F2A8C6'}};
+
+function defSubjects(){return [
+  {id:'s1',name:'语文',tag:'语',color:'peach',tasks:[
+    {id:'t11',name:'课外阅读 30 分钟',points:15,minutes:30,star:3},
+    {id:'t12',name:'完成学校作业',points:10,minutes:20,star:2},
+    {id:'t13',name:'字迹认真',points:5,minutes:5,star:1},
+    {id:'t14',name:'复习 / 预习',points:10,minutes:15,star:2}]},
+  {id:'s2',name:'数学',tag:'数',color:'blue',tasks:[
+    {id:'t21',name:'完成学校作业',points:10,minutes:20,star:2},
+    {id:'t22',name:'课外题目',points:10,minutes:15,star:2},
+    {id:'t23',name:'当天作业订正',points:5,minutes:10,star:1},
+    {id:'t24',name:'复习 / 预习',points:10,minutes:15,star:2}]},
+  {id:'s3',name:'英语',tag:'英',color:'mint',tasks:[
+    {id:'t31',name:'单词听写 10 个',points:5,minutes:10,star:1},
+    {id:'t32',name:'朗读背诵课文',points:5,minutes:10,star:2},
+    {id:'t33',name:'新概念英语',points:20,minutes:25,star:3},
+    {id:'t34',name:'课外题目',points:10,minutes:15,star:2}]},
+  {id:'s4',name:'科学',tag:'科',color:'purple',tasks:[
+    {id:'t41',name:'完成学校作业',points:10,minutes:15,star:2},
+    {id:'t42',name:'背诵知识点',points:5,minutes:10,star:1},
+    {id:'t43',name:'课外题目',points:10,minutes:15,star:2},
+    {id:'t44',name:'观看科学小视频 10 分钟',points:5,minutes:10,star:1}]},
+  {id:'s5',name:'生活习惯',tag:'习',color:'gold',tasks:[
+    {id:'t51',name:'自己整理书包',points:5,minutes:5,star:1},
+    {id:'t52',name:'运动 20 分钟',points:10,minutes:20,star:2},
+    {id:'t53',name:'按时上床睡觉',points:10,minutes:2,star:1},
+    {id:'t54',name:'帮妈妈做一件小事',points:5,minutes:10,star:1}]}
+];}
+function defShop(){return [
+  {id:'g4',name:'神秘盲盒券',desc:'找妈妈换一个小盲盒',cost:160,icon:'box',color:'pink',real:'小盲盒一个'},
+  {id:'g5',name:'游戏时间券',desc:'找妈妈兑换周末额外游戏时间',cost:220,icon:'game',color:'mint',real:'周末额外 30 分钟游戏时间'},
+  {id:'g6',name:'甜品券',desc:'找妈妈兑换一次喜欢的甜品',cost:280,icon:'icecream',color:'peach',real:'一次冰淇淋或奶茶'},
+  {id:'g7',name:'心愿礼物券',desc:'找妈妈兑换一件心愿小礼物',cost:450,icon:'gift',color:'gold',real:'50 元以内心愿小礼物一件'},
+  {id:'g8',name:'周末出游券',desc:'找妈妈安排一次周末出游',cost:700,icon:'kite',color:'purple',real:'周末一次公园或游乐场'},
+  {id:'g9',name:'科学探索券',desc:'找妈妈安排一次科技馆参观或科学实验',cost:900,icon:'gem',color:'blue',real:'一次科技馆参观或一套科学实验材料'}
+];}
+/* 蛋仔装扮：品类/品级参考蛋仔派对真实体系。许愿池按品级概率抽，彩虹商店按价直兑 */
+var CATS=[
+  {id:'skin',name:'外观皮肤',icon:'skin'},{id:'face',name:'面饰',icon:'glasses'},
+  {id:'hat',name:'头饰',icon:'hat'},{id:'back',name:'背饰',icon:'backpack'},
+  {id:'waist',name:'腰饰',icon:'belt'},{id:'toy',name:'玩具',icon:'toy'},
+  {id:'emote',name:'表情',icon:'smile'},{id:'act',name:'动作',icon:'dance'},
+  {id:'frame',name:'头像框',icon:'frame'},{id:'nametag',name:'昵称框',icon:'nametag'},
+  {id:'vehicle',name:'载具',icon:'car'},{id:'pet',name:'宠物伙伴',icon:'sheep'}
+];
+/* 品级：N普通 / R稀有 / SR典藏 / SSR至臻；cost=彩虹币 */
+var COSTUMES=[
+  /* 外观皮肤 */
+  {id:'c01',name:'奶黄蛋',icon:'egg',rarity:'N',cost:2,type:'skin',desc:'最经典的奶黄小蛋仔'},
+  {id:'c02',name:'草莓甜心',icon:'skin',rarity:'R',cost:5,type:'skin',desc:'粉嫩草莓造型，甜度满分'},
+  {id:'c03',name:'薄荷汽水',icon:'skin',rarity:'R',cost:5,type:'skin',desc:'清爽薄荷绿，夏天最搭'},
+  {id:'c04',name:'暗夜小狼',icon:'shield',rarity:'SR',cost:10,type:'skin',desc:'酷酷的暗夜传说外观'},
+  {id:'c05',name:'星河梦境',icon:'star',rarity:'SSR',cost:20,type:'skin',desc:'至臻星空皮肤，会闪闪发光'},
+  /* 面饰 */
+  {id:'c06',name:'圆框眼镜',icon:'glasses',rarity:'N',cost:2,type:'face',desc:'斯文可爱的小圆眼镜'},
+  {id:'c07',name:'星星墨镜',icon:'glasses',rarity:'R',cost:5,type:'face',desc:'超酷星星墨镜，闯关必备'},
+  {id:'c08',name:'猫猫胡须',icon:'smile',rarity:'SR',cost:10,type:'face',desc:'戴上立刻变成小猫咪'},
+  /* 头饰 */
+  {id:'c09',name:'红色贝雷帽',icon:'hat',rarity:'N',cost:2,type:'hat',desc:'文艺范儿贝雷帽'},
+  {id:'c10',name:'小黄鸭帽',icon:'hat',rarity:'R',cost:5,type:'hat',desc:'头顶一只嘎嘎小黄鸭'},
+  {id:'c11',name:'魔法尖帽',icon:'hat',rarity:'SR',cost:10,type:'hat',desc:'魔法少女同款尖尖帽'},
+  /* 背饰 */
+  {id:'c12',name:'小书包',icon:'backpack',rarity:'N',cost:2,type:'back',desc:'上学必备的小背包'},
+  {id:'c13',name:'蛋仔翅膀',icon:'kite',rarity:'R',cost:5,type:'back',desc:'装上一对翅膀，跑图更拉风'},
+  {id:'c14',name:'彩虹喷射器',icon:'rainbow',rarity:'SSR',cost:20,type:'back',desc:'至臻彩虹尾迹，飞起来超好看'},
+  /* 腰饰 */
+  {id:'c15',name:'小铃铛',icon:'gem',rarity:'N',cost:2,type:'waist',desc:'走起路来叮当响'},
+  {id:'c16',name:'糖果腰包',icon:'bag',rarity:'R',cost:5,type:'waist',desc:'装满糖果的小腰包'},
+  {id:'c17',name:'金币腰带',icon:'coin',rarity:'SR',cost:10,type:'waist',desc:'闪闪发光的富贵腰带'},
+  /* 玩具 */
+  {id:'c18',name:'棒棒糖',icon:'icecream',rarity:'N',cost:2,type:'toy',desc:'手里拿着甜甜的棒棒糖'},
+  {id:'c19',name:'小气球',icon:'toy',rarity:'R',cost:5,type:'toy',desc:'飘啊飘的小气球'},
+  {id:'c20',name:'魔法棒',icon:'sword',rarity:'SR',cost:10,type:'toy',desc:'挥一挥变出小星星'},
+  /* 表情 */
+  {id:'c21',name:'大笑',icon:'smile',rarity:'N',cost:2,type:'emote',desc:'开心到哈哈大笑'},
+  {id:'c22',name:'眨眼',icon:'toy',rarity:'R',cost:5,type:'emote',desc:'调皮地眨眨眼'},
+  {id:'c23',name:'星星眼',icon:'star',rarity:'SR',cost:10,type:'emote',desc:'两眼冒星星，超崇拜'},
+  /* 动作 */
+  {id:'c24',name:'挥挥手',icon:'dance',rarity:'N',cost:2,type:'act',desc:'跟朋友打招呼'},
+  {id:'c25',name:'撒花舞',icon:'dance',rarity:'R',cost:5,type:'act',desc:'胜利时撒花庆祝'},
+  {id:'c26',name:'旋转跳',icon:'flame',rarity:'SR',cost:10,type:'act',desc:'转个圈圈跳起来'},
+  /* 头像框 */
+  {id:'c27',name:'经典头像框',icon:'frame',rarity:'N',cost:2,type:'frame',desc:'简洁大方的经典头像框'},
+  {id:'c28',name:'彩虹头像框',icon:'rainbow',rarity:'R',cost:5,type:'frame',desc:'七彩渐变，闯关更神气'},
+  {id:'c29',name:'皇冠头像框',icon:'crown',rarity:'SSR',cost:20,type:'frame',desc:'至臻皇冠框，身份象征'},
+  /* 昵称框 */
+  {id:'c30',name:'简约昵称框',icon:'nametag',rarity:'N',cost:2,type:'nametag',desc:'干净清爽的名字框'},
+  {id:'c31',name:'花朵昵称框',icon:'gift',rarity:'R',cost:5,type:'nametag',desc:'周围环绕小花朵装饰'},
+  /* 载具 */
+  {id:'c32',name:'滑板车',icon:'car',rarity:'R',cost:5,type:'vehicle',desc:'踩着滑板车兜风'},
+  {id:'c33',name:'云朵飞船',icon:'kite',rarity:'SSR',cost:20,type:'vehicle',desc:'至臻载具，坐云朵上飞'},
+  /* 宠物伙伴 */
+  {id:'c34',name:'咚咚羊',icon:'sheep',rarity:'SR',cost:10,type:'pet',desc:'蛋仔派对人气伙伴，稀有宠物'},
+  {id:'c35',name:'小章鱼烧',icon:'toy',rarity:'R',cost:5,type:'pet',desc:'软乎乎的小章鱼烧伙伴'},
+  /* 联动角色皮肤（蛋仔派对真实联动款） */
+  {id:'c36',name:'哑女斯黛拉',icon:'star',rarity:'SR',cost:10,type:'skin',desc:'惊魂夜人气角色，安静又勇敢的斯黛拉'},
+  {id:'c37',name:'怨灵小丑阿巴',icon:'flame',rarity:'SR',cost:10,type:'skin',desc:'惊魂夜追捕者，斯黛拉的老搭档'},
+  {id:'c38',name:'酷洛米',icon:'shield',rarity:'SR',cost:10,type:'skin',desc:'三丽鸥联动，酷酷的紫色小恶魔'},
+  {id:'c39',name:'大耳狗',icon:'toy',rarity:'SR',cost:10,type:'skin',desc:'三丽鸥联动，软萌的大耳朵狗狗'},
+  {id:'c40',name:'凯蒂猫',icon:'gift',rarity:'SR',cost:10,type:'skin',desc:'Hello Kitty 联动，永远的蝴蝶结'},
+  {id:'c41',name:'美乐蒂',icon:'icecream',rarity:'SR',cost:10,type:'skin',desc:'三丽鸥联动，粉色小甜心'},
+  {id:'c42',name:'暴暴龙',icon:'gem',rarity:'SR',cost:10,type:'skin',desc:'奶龙联动，傲娇的蓝色小龙'},
+  {id:'c43',name:'奶龙',icon:'egg',rarity:'SSR',cost:20,type:'skin',desc:'联动典藏！黄黄的吃货小巨龙'},
+  {id:'c44',name:'赛罗奥特曼',icon:'sword',rarity:'SSR',cost:20,type:'skin',desc:'奥特曼联动典藏，闪耀形态登场'},
+  {id:'c45',name:'喜羊羊',icon:'sheep',rarity:'R',cost:5,type:'skin',desc:'羊村联动，最聪明的小羊'},
+  {id:'c46',name:'懒羊羊',icon:'sheep',rarity:'R',cost:5,type:'skin',desc:'羊村联动，最爱睡觉的小馋羊'}
+];
+/* 逃出惊魂夜 · 三位追捕者的紫色（典藏）时装：各自独立奖池，只能许愿币抽，保底 69 许愿币 */
+var HUNT_SKINS=[
+  {id:'hs1',name:'缤纷夏日·斯黛拉',hero:'stella',heroName:'哑女斯黛拉',icon:'kite',rarity:'SR',
+   desc:'典藏时装，夏日泳圈与小黄鸭，斯黛拉也来过夏天',
+   color:'#F291AE',skin:'#FFE6EF',deco:'#F5D06F'},
+  {id:'hs2',name:'天鹅之羽·海瑟',hero:'heather',heroName:'丧心护士海瑟',icon:'rainbow',rarity:'SR',
+   desc:'惊魂明星盛典冠军典藏时装，天鹅羽翼华丽新生',
+   color:'#DCE6F5',skin:'#FFFFFF',deco:'#C9A227'},
+  {id:'hs3',name:'巫山之月·佩姬',hero:'peggy',heroName:'冥蛇佩姬',icon:'star',rarity:'SR',
+   desc:'典藏时装，孔明灯映月，冥蛇神的守护之夜',
+   color:'#5B4B86',skin:'#CBB4EC',deco:'#F5C451'},
+  {id:'hs4',name:'绮梦甜心·斯黛拉',hero:'stella',heroName:'哑女斯黛拉',icon:'gift',rarity:'SR',
+   desc:'甜心系列时装，2 月 12 日上线，怦然心动的粉色甜梦',
+   color:'#F49AB6',skin:'#FFE3ED',deco:'#FF7FA8'},
+  {id:'hs5',name:'惊魂学院·绿·斯黛拉',hero:'stella',heroName:'哑女斯黛拉',icon:'badge',rarity:'SR',
+   desc:'惊魂学院校服系列，清爽绿色款，斯黛拉的新校服',
+   color:'#6FA98A',skin:'#DDF0E4',deco:'#3E7B5C'},
+  {id:'hs6',name:'粉禾·海瑟',hero:'heather',heroName:'丧心护士海瑟',icon:'rainbow',rarity:'SR',
+   desc:'1 月 30 日幸运蒸汽炉时装，粉色系护士新造型',
+   color:'#F3A7BD',skin:'#FFE9EF',deco:'#E36F93'},
+  {id:'hs7',name:'绯梦·佩姬',hero:'peggy',heroName:'冥蛇佩姬',icon:'star',rarity:'SR',
+   desc:'1 月 16 日幸运蒸汽炉时装，粉色绯梦与可爱冥蛇',
+   color:'#E87FA8',skin:'#FBD6E3',deco:'#C94B7B'}
+];
+var HUNT_PITY=69;
+/* 没抽中典藏时的副奖励：每次必得其一，权重合计 100；不影响 69 抽保底 */
+var HUNT_SUBPOOL=[
+  {id:'coin2',name:'蛋币 ×2',type:'coin',n:2,weight:38,icon:'coin'},
+  {id:'coin5',name:'蛋币 ×5',type:'coin',n:5,weight:27,icon:'coin'},
+  {id:'cN',name:'普通装扮 1 款',type:'costume',rarity:'N',weight:20,icon:'gift'},
+  {id:'cR',name:'稀有装扮 1 款',type:'costume',rarity:'R',weight:12,icon:'gem'},
+  {id:'rb1',name:'彩虹币 ×1',type:'rainbow',n:1,weight:3,icon:'rainbow'}
+];
+function rollSub(){
+  var r=Math.random()*100,acc=0,pick=null;
+  HUNT_SUBPOOL.forEach(function(s){if(!pick&&r<acc+s.weight)pick=s;acc+=s.weight;});
+  return pick||HUNT_SUBPOOL[HUNT_SUBPOOL.length-1];
+}
+function grantSub(s){
+  if(s.type==='coin'){DB.coinBonus=(DB.coinBonus||0)+s.n;return '蛋币 +'+s.n;}
+  if(s.type==='rainbow'){DB.coins.rainbow=(DB.coins.rainbow||0)+s.n;return '彩虹币 +'+s.n;}
+  var pool=COSTUMES.filter(function(c){return c.rarity===s.rarity;});
+  if(!pool.length){DB.coinBonus=(DB.coinBonus||0)+2;return '蛋币 +2';}
+  var cs=pool[Math.floor(Math.random()*pool.length)];
+  if((DB.owned[cs.id]||0)>0){DB.coins.rainbow=(DB.coins.rainbow||0)+1;return '重复装扮转成彩虹币 +1';}
+  DB.owned[cs.id]=(DB.owned[cs.id]||0)+1;
+  DB.bag.push({uid:uid(),shopId:cs.id,name:cs.name,icon:cs.icon,color:rarityColor(cs.rarity),cost:0,real:'',date:todayStr(),status:'none',kind:'costume',type:cs.type});
+  return rarityName(cs.rarity)+'装扮「'+cs.name+'」';
+}
+var WISH_POOL=[
+  {id:'c01',weight:8},{id:'c06',weight:8},{id:'c09',weight:8},{id:'c12',weight:8},
+  {id:'c15',weight:8},{id:'c18',weight:8},{id:'c21',weight:8},{id:'c24',weight:8},
+  {id:'c27',weight:8},{id:'c30',weight:8},
+  {id:'c02',weight:4},{id:'c03',weight:4},{id:'c07',weight:4},{id:'c10',weight:4},
+  {id:'c13',weight:4},{id:'c16',weight:4},{id:'c19',weight:4},{id:'c22',weight:4},
+  {id:'c25',weight:4},{id:'c28',weight:4},{id:'c31',weight:4},{id:'c32',weight:4},
+  {id:'c35',weight:4},{id:'c45',weight:4},{id:'c46',weight:4},
+  {id:'c04',weight:2},{id:'c08',weight:2},{id:'c11',weight:2},{id:'c17',weight:2},
+  {id:'c20',weight:2},{id:'c23',weight:2},{id:'c26',weight:2},{id:'c34',weight:2},
+  {id:'c36',weight:2},{id:'c37',weight:2},{id:'c38',weight:2},{id:'c39',weight:2},
+  {id:'c40',weight:2},{id:'c41',weight:2},{id:'c42',weight:2},
+  {id:'c05',weight:1},{id:'c14',weight:1},{id:'c29',weight:1},{id:'c33',weight:1},
+  {id:'c43',weight:1},{id:'c44',weight:1}
+];
+function costume(id){var r=null;COSTUMES.forEach(function(c){if(c.id===id)r=c;});return r;}
+function huntSkin(id){var r=null;HUNT_SKINS.forEach(function(c){if(c.id===id)r=c;});return r;}
+function rarityName(r){return r==='SSR'?'至臻':r==='SR'?'典藏':r==='R'?'稀有':'普通';}
+function rarityColor(r){return r==='SSR'?'wine':r==='SR'?'gold':r==='R'?'blue':'mint';}
+var ACHV=[
+  {id:'a1',name:'初出茅庐',icon:'sword',desc:'第一次击败任意一段 Boss',check:function(c){return c.anyBoss;}},
+  {id:'a2',name:'三连击',icon:'flame',desc:'一天完成 3 关',check:function(c){return c.maxTasks>=3;}},
+  {id:'a3',name:'六连击',icon:'flame',desc:'一天完成 6 关',check:function(c){return c.maxTasks>=6;}},
+  {id:'a4',name:'全关通关',icon:'crown',desc:'一天完成全部关卡',check:function(c){return c.fullDays>=1;}},
+  {id:'a5',name:'坚持之星',icon:'star',desc:'连续达标 3 天',check:function(c){return c.maxStreak>=3;}},
+  {id:'a6',name:'毅力之星',icon:'gem',desc:'连续达标 7 天',check:function(c){return c.maxStreak>=7;}},
+  {id:'a7',name:'学霸徽章',icon:'badge',desc:'累计经验达到 1000',check:function(c){return c.exp>=1000;}},
+  {id:'a8',name:'妈妈的小帮手',icon:'gift',desc:'完成「帮妈妈做一件小事」10 次',check:function(c){return c.helper>=10;}}
+];
+
+/* ============ 数据 ============ */
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var d=JSON.parse(raw);if(d&&d.subjects&&d.shop&&d.log){
+      d.shardsSpent=d.shardsSpent||0;d.seenAchv=d.seenAchv||[];
+      d.mysteryReward=d.mysteryReward||'神秘惊喜礼物';d.mysteryReal=d.mysteryReal||'一份小惊喜';
+      d.coins=d.coins||{wish:0,rainbow:0};d.worn=d.worn||{};d.owned=d.owned||{};
+      d.coinSpent=d.coinSpent||0;d.drawLog=d.drawLog||[];
+      d.coinBonus=d.coinBonus||0;
+      d.huntPity=d.huntPity||{};d.huntOwned=d.huntOwned||{};d.huntDrawLog=d.huntDrawLog||[];
+      return d;}}
+  }catch(e){}
+  return {version:5,childName:'小蛋仔',pin:'1234',dailyGoal:160,subjects:defSubjects(),shop:defShop(),log:{},bag:[],
+    shardsSpent:0,seenAchv:[],mysteryReward:'神秘惊喜礼物',mysteryReal:'一份小惊喜',
+    coins:{wish:0,rainbow:0},worn:{},owned:{},coinSpent:0,coinBonus:0,drawLog:[],
+    huntPity:{},huntOwned:{},huntDrawLog:[]};
+}
+var DB=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast('保存失败，请检查浏览器设置');}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dateOffset(n){var d=new Date();d.setDate(d.getDate()+n);return todayStr(d);}
+function day(){
+  var k=todayStr(),d=DB.log[k];
+  if(!d)return {ids:[],pts:{},goal:Number(DB.dailyGoal)||160,bountyId:bountyFor(k)};
+  if(!d.bountyId)d.bountyId=bountyFor(k);
+  return d;
+}
+function sumPts(o){var n=0;for(var k in o){if(o.hasOwnProperty(k))n+=Number(o[k])||0;}return n;}
+function taskMap(){var m={};DB.subjects.forEach(function(s){s.tasks.forEach(function(t){m[t.id]={name:t.name,points:t.points,minutes:t.minutes,star:Number(t.star)||1,subject:s};});});return m;}
+function milestone(n){var b=0;MILESTONES.forEach(function(m){if(n>=m[0])b+=m[1];});return b;}
+function tiers(goal){return [Math.round(goal*0.5),goal,Math.round(goal*1.6)];}
+function bountyFor(ds){
+  var pool=[];DB.subjects.forEach(function(s){s.tasks.forEach(function(t){if((Number(t.star)||1)>=2)pool.push(t.id);});});
+  if(!pool.length)DB.subjects.forEach(function(s){s.tasks.forEach(function(t){pool.push(t.id);});});
+  if(!pool.length)return '';
+  var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
+  return pool[seed%pool.length];
+}
+function dayCalc(d){
+  var base=sumPts(d.pts),mb=milestone(d.ids.length);
+  var bounty=(d.bountyId&&d.ids.indexOf(d.bountyId)>=0)?(Number(d.pts[d.bountyId])||0):0;
+  var pre=base+mb+bounty,t=0;
+  tiers(d.goal).forEach(function(x){if(pre>=x)t++;});
+  var br=0;for(var i=0;i<t;i++)br+=BOSS_REWARDS[i+1];
+  return {base:base,mb:mb,bounty:bounty,pre:pre,tier:t,br:br,total:pre+br};
+}
+function stats(){
+  var earned=0,spent=0,exp=0,maxTasks=0,fullDays=0,anyBoss=false,helper=0,shards=0;
+  var tm=taskMap(),totalTasks=0;for(var k0 in tm)if(tm.hasOwnProperty(k0))totalTasks++;
+  DB.bag.forEach(function(b){spent+=Number(b.cost)||0;});
+  var dates=Object.keys(DB.log).sort();
+  dates.forEach(function(k){
+    var d=DB.log[k],c=dayCalc(d);
+    earned+=c.total;exp+=c.total;
+    if(c.tier>=1)anyBoss=true;
+    if(d.ids.length>maxTasks)maxTasks=d.ids.length;
+    if(d.ids.length>=totalTasks)fullDays++;
+    if(d.bountyId&&d.ids.indexOf(d.bountyId)>=0)shards++;
+    d.ids.forEach(function(id){var t=tm[id];if(t&&t.name.indexOf('帮妈妈做一件小事')>=0)helper++;});
+  });
+  var points=earned-spent-(DB.coinSpent||0)+(DB.coinBonus||0);
+  var stageIdx=0;STAGES.forEach(function(st,i){if(exp>=st.need)stageIdx=i;});
+  var level=stageIdx+1;
+  var title=TITLES[Math.min(stageIdx,TITLES.length-1)];
+  var curNeed=STAGES[stageIdx].need;
+  var nextNeed=stageIdx<STAGES.length-1?STAGES[stageIdx+1].need:(curNeed+LEVEL_STEP);
+  var inLv=Math.max(0,Math.min(exp-curNeed,nextNeed-curNeed)),lvStep=Math.max(1,nextNeed-curNeed);
+  var streak=0;
+  for(var i=0;i<400;i++){
+    var d1=DB.log[dateOffset(-i)];
+    if(d1&&dayCalc(d1).pre>=d1.goal)streak++;
+    else if(i===0)continue;
+    else break;
+  }
+  var maxStreak=0,run=0,prev=null;
+  dates.forEach(function(k){
+    var d=DB.log[k],good=d&&dayCalc(d).pre>=d.goal;
+    if(good){if(prev&&(new Date(k+'T00:00:00')-new Date(prev+'T00:00:00'))/86400000===1)run++;else run=1;prev=k;if(run>maxStreak)maxStreak=run;}
+    else{run=0;prev=null;}
+  });
+  return {earned:earned,spent:spent,points:points,exp:exp,level:level,title:title,inLv:inLv,lvStep:lvStep,streak:streak,
+    shards:Math.max(0,shards-(DB.shardsSpent||0)),c:{anyBoss:anyBoss,maxTasks:maxTasks,fullDays:fullDays,maxStreak:maxStreak,exp:exp,helper:helper,shards:shards}};
+}
+
+/* ============ 渲染 ============ */
+var state={tab:'today',parentUnlocked:false};
+function render(){
+  var s=stats();
+  document.getElementById('brandLogo').innerHTML=icon('egg',20);
+  document.getElementById('gearBtn').innerHTML=icon('gear',22);
+  checkAchv(s);
+  renderHero(s);renderToday(s);renderMap(s);renderAchv(s);renderShop(s);renderBag();renderParent();
+  ['today','map','achv','shop','bag','parent'].forEach(function(t){document.getElementById('view-'+t).classList.toggle('active',t===state.tab);});
+  var tabs=[['today','sword','闯关'],['map','map','地图'],['achv','badge','成就'],['shop','bag','商店'],['bag','gift','背包']];
+  document.getElementById('tabbar').innerHTML=tabs.map(function(t){
+    return '<button class="tab '+(state.tab===t[0]?'active':'')+'" data-act="tab" data-id="'+t[0]+'"><span class="tb">'+icon(t[1],20)+'</span>'+t[2]+'</button>';
+  }).join('');
+}
+function checkAchv(s){
+  var newly=[];
+  ACHV.forEach(function(a){if(a.check(s.c)&&DB.seenAchv.indexOf(a.id)<0)newly.push(a);});
+  if(newly.length){
+    newly.forEach(function(a){DB.seenAchv.push(a.id);});save();
+    setTimeout(function(){toast('解锁成就：'+newly.map(function(a){return a.name;}).join('、'));},350);
+  }
+}
+function renderHero(s){
+  var d=day(),c=dayCalc(d);
+  var target=null;
+  DB.shop.slice().sort(function(a,b){return a.cost-b.cost;}).some(function(g){if(g.cost>s.points){target=g;return true;}return false;});
+  var wish=target?'下一个实物奖励「'+esc(target.name)+'」还差 <b>'+(target.cost-s.points)+'</b> 蛋币':'实物奖励都攒过啦，找妈妈加新心愿吧';
+  var nextMs=null;MILESTONES.forEach(function(m){if(!nextMs&&d.ids.length<m[0])nextMs=m;});
+  var combo=nextMs?'再完成 <b>'+(nextMs[0]-d.ids.length)+'</b> 关，额外领 <b>+'+nextMs[1]+'</b> 蛋币':'今日连击奖励已全部拿满';
+  var wornNames=[];
+  COSTUMES.forEach(function(cs){for(var k in DB.worn){if(DB.worn[k]===cs.id){wornNames.push(cs.name);break;}}});
+  var wornLine=wornNames.length?'<div class="wornline">穿戴：'+wornNames.join(' · ')+'</div>':'';
+  document.getElementById('hero').innerHTML=
+    '<div class="hero-top"><div class="avatar">'+monster('#E8C65A',46)+'</div>'+
+      '<div style="flex:1;min-width:0"><div class="hero-name">'+esc(DB.childName)+'</div>'+
+      '<div class="hero-title">'+icon('crown',13)+' Lv.'+s.level+' '+esc(s.title)+'</div>'+wornLine+'</div>'+
+      '<div style="text-align:right"><div style="font-size:11px;color:var(--ink2)">今日所得</div>'+
+      '<div style="font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums">+'+c.total+'</div></div></div>'+
+    '<div class="expwrap"><div class="expbar"><i style="width:'+Math.round(s.inLv/s.lvStep*100)+'%"></i></div>'+
+      '<div class="exptext"><span>升级经验 '+s.inLv+' / '+s.lvStep+'</span><span>累计经验 '+s.exp+'</span></div></div>'+
+    '<div class="stats">'+
+      '<div class="stat gold"><div class="v" id="ptsNum">'+s.points+'</div><div class="l">蛋币</div></div>'+
+      '<div class="stat wine"><div class="v">'+icon('star',18)+' '+DB.coins.wish+'</div><div class="l">许愿币</div></div>'+
+      '<div class="stat green"><div class="v">'+icon('rainbow',18)+' '+DB.coins.rainbow+'</div><div class="l">彩虹币</div></div></div>'+
+    '<div class="wish">'+icon('gift',16)+'<span>'+wish+'</span></div>'+
+    '<div class="combo">'+icon('flame',15)+'<span>'+combo+'</span><span class="cb">连续 '+s.streak+' 天 · 今日 '+c.pre+'/'+d.goal+'</span></div>'+
+    '<div class="shardbox">'+icon('gift',15)+'<span>星光碎片 <b>'+s.shards+' / 5</b>，攒满可换「'+esc(DB.mysteryReward)+'」</span>'+
+      (s.shards>=5?'<button class="btn sm gold sc" data-act="shardExchange">立即兑换</button>':'')+'</div>'+
+    '<button class="playentry" data-act="play" aria-label="去跑酷游戏"><span class="pe-ic">'+icon('game',22)+'</span>'+
+      '<span class="pe-tx"><b>去跑酷！</b><small>穿戴的皮肤会出现在游戏里 · 今天可玩 '+(d.ids.length>=9?3:d.ids.length>=6?2:d.ids.length>=3?1:0)+' 局</small></span>'+
+      '<span class="pe-go">出发 ›</span></button>'+
+    '<button class="playentry huntentry" data-act="hunt" aria-label="去逃出惊魂夜游戏"><span class="pe-ic">'+icon('shield',22)+'</span>'+
+      '<span class="pe-tx"><b>逃出惊魂夜！</b><small>当追捕者抓 4 个人机 · 选海瑟/斯黛拉/佩姬 · 与跑酷共用今天的局数</small></span>'+
+      '<span class="pe-go">追捕 ›</span></button>';
+}
+function renderToday(s){
+  var d=day(),c=dayCalc(d),th=tiers(d.goal);
+  var names=['拖拉小怪','拖延怪','懒虫大王'],colors=['#F2B79A','#BCA6F0','#E8C65A'];
+  var h='<div class="sec-title"><h2>今日闯关</h2><span>'+todayStr()+' · 今天有 1 个隐藏悬赏任务</span></div>';
+  h+='<div class="tiers">';
+  for(var i=0;i<3;i++){
+    var done=c.tier>i,now=c.tier===i,pct=Math.min(100,Math.round(c.pre/th[i]*100));
+    h+='<div class="tier '+(done?'done':'')+' '+(now?'now':'')+'">'+
+      '<div class="tm">'+(done?icon('check',30):monster(colors[i],34))+'</div>'+
+      '<div class="tn">'+names[i]+'</div><div class="tt">'+th[i]+' 蛋币 · 奖励 +'+BOSS_REWARDS[i+1]+'</div>'+
+      '<div class="tierbar"><i style="width:'+pct+'%"></i></div></div>';
+  }
+  h+='</div>';
+  h+='<div class="rule">'+icon('flame',13)+' 每完成 3 / 6 / 9 / 12 / 15 / 18 关，额外领 <b>+5 / +8 / +12 / +16 / +20 / +25</b> 蛋币；<b>金色边框</b>的任务是今日悬赏，完成再得一份同样蛋币，还掉 1 枚星光碎片。</div>';
+  DB.subjects.forEach(function(sub){
+    var done=0,gp=0;sub.tasks.forEach(function(t){if(d.ids.indexOf(t.id)>=0){done++;gp+=Number(t.points)||0;}});
+    var cc=COLORS[sub.color]||COLORS.gold;
+    h+='<div class="group"><div class="group-head"><span class="chip" style="background:'+cc.bg+';color:'+cc.ink+'">'+esc(sub.tag)+'</span>'+
+      '<span class="gn">'+esc(sub.name)+'</span><span class="gp">'+done+' / '+sub.tasks.length+' 关 · +'+gp+' 蛋币</span></div><div class="tasks">';
+    sub.tasks.forEach(function(t){
+      var isDone=d.ids.indexOf(t.id)>=0,isBounty=d.bountyId===t.id;
+      var meta=(isBounty?'<span class="btag">今日悬赏 ×2</span>':'')+starStr(t.star||1)+'约 '+(t.minutes||10)+' 分钟 · +'+t.points+' 蛋币';
+      h+='<button class="task '+(isDone?'done':'')+' '+(isBounty?'bounty':'')+'" data-act="toggle" data-id="'+esc(t.id)+'">'+
+        '<span class="mob">'+(isDone?icon('check',24):monster(cc.c,36))+'</span>'+
+        '<span class="t-main"><span class="t-name">'+esc(t.name)+'</span><span class="t-meta">'+meta+'</span></span>'+
+        '<span class="t-btn">'+(isDone?'已击败':'+'+t.points)+'</span></button>';
+    });
+    h+='</div></div>';
+  });
+  document.getElementById('view-today').innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('.task .stars'),function(el){el.style.display='inline-flex';});
+}
+function renderMap(s){
+  var h='<div class="sec-title"><h2>冒险地图</h2><span>累计经验 '+s.exp+' · 共 '+STAGES.length+' 关</span></div>'+
+    '<div class="wish" style="margin-top:0">'+icon('map',16)+'<span>经验来自每天真实获得的蛋币，攒够了自动解锁下一站</span></div>';
+  STAGES.forEach(function(st,i){
+    var done=s.exp>=st.need,now=done&&(i===STAGES.length-1||s.exp<STAGES[i+1].need);
+    h+='<div class="card stage '+(done?'done ':'locked ')+(now?'now':'')+'">'+
+      '<div class="stage-node">'+(done?icon('check',24):icon('lock',22))+'</div>'+
+      '<div class="stage-body"><h4>第 '+(i+1)+' 关 · '+esc(st.name)+'</h4><p>'+(done?'已通关':'需要累计 '+st.need+' 经验，还差 '+(st.need-s.exp)+' 点')+'</p></div>'+
+      '<span class="stage-tag">'+(done?(now?'当前关卡':'已通关'):'未解锁')+'</span></div>';
+  });
+  document.getElementById('view-map').innerHTML=h;
+}
+function renderAchv(s){
+  var h='<div class="sec-title"><h2>成就徽章墙</h2><span>已解锁 '+DB.seenAchv.length+' / '+ACHV.length+'</span></div>'+
+    '<div class="rule">'+icon('badge',13)+' 成就会自动解锁，解锁当天会有提示。灰色的是还没达成目标。</div><div class="achv-grid">';
+  ACHV.forEach(function(a){
+    var got=DB.seenAchv.indexOf(a.id)>=0;
+    h+='<div class="card achv '+(got?'':'locked')+'"><div class="ai">'+icon(a.icon,26)+'</div>'+
+      '<h4>'+esc(a.name)+'</h4><p>'+esc(a.desc)+'</p><span class="got">'+(got?'已解锁':'未解锁')+'</span></div>';
+  });
+  h+='</div>';
+  document.getElementById('view-achv').innerHTML=h;
+}
+function renderShop(s){
+  var recent=DB.drawLog.length?DB.drawLog[DB.drawLog.length-1].name:'还没有抽过';
+  var h='<div class="sec-title"><h2>蛋仔商店</h2><span>蛋币 '+s.points+' · 许愿币 '+DB.coins.wish+' · 彩虹币 '+DB.coins.rainbow+'</span></div>';
+  h+='<div class="curbank">'+
+      '<div><b>'+s.points+'</b><span>蛋币</span></div>'+
+      '<div><b>'+DB.coins.wish+'</b><span>许愿币</span></div>'+
+      '<div><b>'+DB.coins.rainbow+'</b><span>彩虹币</span></div></div>';
+  h+='<div class="card pblock"><h3>蛋币兑换台</h3><p class="hint">10 枚蛋币换 1 枚许愿币或彩虹币。许愿币用来抽装扮，彩虹币用来直接换装扮。</p>'+
+      '<div class="row"><button class="btn sm gold" data-act="convert" data-id="wish" '+(s.points>=10?'':'disabled')+'>换 1 许愿币</button>'+
+      '<button class="btn sm gold" data-act="convert" data-id="rainbow" '+(s.points>=10?'':'disabled')+'>换 1 彩虹币</button></div></div>';
+  var ownedCount=0;COSTUMES.forEach(function(cs){if((DB.owned[cs.id]||0)>0)ownedCount++;});
+  var pct=Math.round(ownedCount/COSTUMES.length*100);
+  h+='<div class="card pblock"><h3>许愿池 · 蛋仔盲盒</h3><p class="hint">花 1 枚许愿币抽一次，品级越高越稀有；抽到已有的装扮会自动转成 1 枚彩虹币。</p>'+
+      '<div class="poolbody"><div class="polic">'+icon('box',44)+'</div>'+
+      '<div style="flex:1;min-width:130px"><div style="font-size:12px;font-weight:700">普通 46% · 稀有 34% · 典藏 17% · 至臻 3%</div>'+
+      '<div style="font-size:11px;color:var(--ink3);margin-top:4px">最近抽到：'+esc(recent)+'</div></div>'+
+      '<button class="btn gold" data-act="draw" '+(DB.coins.wish>=1?'':'disabled')+'>许愿一次</button></div>'+
+      '<div class="collect"><span>图鉴收集</span><span class="cb"><i style="width:'+pct+'%"></i></span><b>'+ownedCount+' / '+COSTUMES.length+'</b></div></div>';
+  /* 三位追捕者的典藏奖池：独立计数，只用许愿币，保底 69 */
+  h+='<div class="sec-title"><h2>惊魂夜 · 追捕者典藏</h2><span>'+HUNT_SKINS.length+' 款紫色时装 · 各自独立奖池</span></div>';
+  h+='<div class="rule">'+icon('star',13)+' 这里的时装<b>只能用许愿币抽</b>，每个奖池<b>单独计数、互不影响</b>；每抽 1 枚许愿币，<b>第 69 抽必得该时装</b>（也可能提前抽中）。<b>没抽中也不会空手</b>，一定拿到下面一份副奖励。抽到典藏后去背包穿戴，就能在「逃出惊魂夜」里让对应追捕者换上它。</div>';
+  h+='<div class="hp-sub"><b>没抽中时必得其一</b>'+HUNT_SUBPOOL.map(function(s){return '<span>'+esc(s.name)+' · '+s.weight+'%</span>';}).join('')+'</div>';
+  h+='<div class="huntpool">';
+  [['stella','哑女斯黛拉'],['heather','丧心护士海瑟'],['peggy','冥蛇佩姬']].forEach(function(hr){
+    var list=HUNT_SKINS.filter(function(s){return s.hero===hr[0];});
+    if(!list.length)return;
+    h+='<div class="hp-group"><b>'+esc(hr[1])+'</b><span>'+list.length+' 款时装</span></div>';
+    list.forEach(function(sk){
+      var got=(DB.huntOwned[sk.id]||0)>0;
+      var pity=DB.huntPity[sk.id]||0;
+      var left=Math.max(0,HUNT_PITY-pity);
+      var w=Math.min(100,Math.round(pity/HUNT_PITY*100));
+      var last=null;DB.huntDrawLog.forEach(function(l){if(l.name.indexOf(sk.name)===0)last=l;});
+      h+='<div class="hp-item"><div class="hp-ic">'+icon(sk.icon,28)+'</div>'+
+        '<div class="hp-main"><h4>'+esc(sk.name)+' <span class="rarity SR">典藏</span>'+(got?' <span class="hp-own">已拥有</span>':'')+'</h4>'+
+        '<p>'+esc(sk.desc)+'</p>'+
+        '<div class="hp-bar"><span class="cb"><i style="width:'+w+'%"></i></span><b>'+(got?'已抽中':'保底 '+pity+' / '+HUNT_PITY+' · 还差 '+left+' 抽')+'</b></div>'+
+        '<div class="hp-last">最近一次：'+esc(last?last.name.slice(sk.name.length+1,-1):'还没抽过')+'</div></div>'+
+        '<div class="hp-act">'+(got?'<span class="hp-own">已获得</span>':'<button class="btn sm gold" data-act="drawHunt" data-id="'+sk.id+'" '+(DB.coins.wish>=1?'':'disabled')+'>'+(DB.coins.wish>=1?'许愿一次':'许愿币不足')+'</button><small>每次 1 许愿币</small>')+'</div></div>';
+    });
+  });
+  h+='</div>';
+  h+='<div class="sec-title"><h2>彩虹商店</h2><span>用彩虹币直接换蛋仔装扮</span></div>';
+  CATS.forEach(function(cat){
+    var items=COSTUMES.filter(function(c){return c.type===cat.id;});
+    if(!items.length)return;
+    h+='<div class="cathead"><span class="ci">'+icon(cat.icon,17)+'</span><h3>'+esc(cat.name)+'</h3><span class="cn">'+items.length+' 款</span></div><div class="grid">';
+    items.forEach(function(cs){
+      var cc=COLORS[rarityColor(cs.rarity)]||COLORS.gold;
+      var ok=DB.coins.rainbow>=cs.cost;
+      h+='<div class="card gift"><div class="gift-ic" style="background:'+cc.bg+';color:'+cc.ink+'">'+icon(cs.icon,26)+'</div>'+
+        '<h4>'+esc(cs.name)+' <span class="rarity '+cs.rarity+'">'+rarityName(cs.rarity)+'</span></h4><p>'+esc(cs.desc)+'</p>'+
+        '<div class="price"><b>'+icon('rainbow',15)+' '+cs.cost+'</b>'+
+        '<button class="btn sm '+(ok?'':'gray')+'" data-act="buyCostume" data-id="'+cs.id+'" '+(ok?'':'disabled')+'>'+(ok?'兑换':'彩虹币不足')+'</button></div></div>';
+    });
+    h+='</div>';
+  });
+  h+='<div class="sec-title"><h2>实物奖励</h2><span>用蛋币兑换，可找妈妈兑现</span></div><div class="grid">';
+  DB.shop.forEach(function(g){
+    var cc=COLORS[g.color]||COLORS.gold,ok=s.points>=g.cost;
+    h+='<div class="card gift"><div class="gift-ic" style="background:'+cc.bg+';color:'+cc.ink+'">'+icon(g.icon,26)+'</div>'+
+      '<h4>'+esc(g.name)+'</h4><p>'+esc(g.desc)+'</p>'+
+      '<span class="real">可兑现：'+esc(g.real||'一份小惊喜')+'</span>'+
+      '<div class="price"><b>'+icon('coin',15)+' '+g.cost+'</b>'+
+      '<button class="btn sm '+(ok?'':'gray')+'" data-act="buy" data-id="'+esc(g.id)+'" '+(ok?'':'disabled')+'>'+(ok?'兑换':'蛋币不足')+'</button></div></div>';
+  });
+  h+='</div>';
+  document.getElementById('view-shop').innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('.price b'),function(el){el.style.display='inline-flex';el.style.alignItems='center';el.style.gap='3px';});
+}
+function renderBag(){
+  var h='<div class="sec-title"><h2>我的背包</h2><span>共 '+DB.bag.length+' 件</span></div>';
+  if(!DB.bag.length){h+='<div class="card empty"><div class="em">'+icon('bag',30)+'</div>背包还是空的，去商店兑换第一件礼品吧</div>';}
+  else{
+    DB.bag.slice().reverse().forEach(function(b){
+      var cc=COLORS[b.color]||COLORS.gold;
+      if(b.kind==='costume'||b.kind==='huntSkin'){
+        var isHunt=b.kind==='huntSkin';
+        var cs=isHunt?huntSkin(b.shopId):costume(b.shopId),wearing=DB.worn[isHunt?('hunt_'+b.type):b.type]===b.shopId;
+        h+='<div class="card bagitem"><div class="gift-ic" style="background:'+cc.bg+';color:'+cc.ink+'">'+icon(b.icon,24)+'</div>'+
+          '<div class="bi-txt"><h4>'+esc(b.name)+' <span class="rarity '+(cs?cs.rarity:'N')+'">'+(cs?rarityName(cs.rarity):'装扮')+'</span></h4>'+
+          '<p>'+esc(b.date)+' 获得 · '+(isHunt?'惊魂夜追捕者时装':'蛋仔装扮')+'</p><span class="pill '+(wearing?'done':'none')+'">'+(wearing?'穿戴中':'未穿戴')+'</span></div>'+
+          '<button class="btn sm '+(wearing?'gray':'gold')+'" data-act="wear" data-id="'+esc(b.uid)+'" '+(wearing?'disabled':'')+'>'+(wearing?'已穿戴':'穿戴')+'</button></div>';
+        return;
+      }
+      var tag=b.status==='done'?'<span class="pill done">妈妈已兑现</span>':b.status==='requested'?'<span class="pill req">已申请，等妈妈兑现</span>':(b.real?'<span class="pill none">可申请兑现</span>':'<span class="pill none">收藏装扮</span>');
+      h+='<div class="card bagitem"><div class="gift-ic" style="background:'+cc.bg+';color:'+cc.ink+'">'+icon(b.icon,24)+'</div>'+
+        '<div class="bi-txt"><h4>'+esc(b.name)+'</h4><p>'+esc(b.date)+' 兑换 · '+b.cost+' 蛋币'+(b.real?' · 对应实物：'+esc(b.real):'')+'</p>'+tag+'</div>'+
+        (b.real&&b.status==='none'?'<button class="btn sm gold" data-act="request" data-id="'+esc(b.uid)+'">申请兑现</button>':'')+'</div>';
+    });
+  }
+  document.getElementById('view-bag').innerHTML=h;
+}
+function renderParent(){
+  var box=document.getElementById('view-parent');
+  if(!state.parentUnlocked){
+    box.innerHTML='<div class="sec-title"><h2>家长中心</h2><span>这一页只有妈妈能进</span></div>'+
+      '<div class="card gate"><div style="width:56px;height:56px;margin:0 auto;border-radius:20px;background:var(--green2);color:var(--green);display:grid;place-items:center">'+icon('lock',28)+'</div>'+
+      '<h3>输入家长口令</h3><p>改任务、加礼品、确认实物兑现、查看最近 7 天记录都在这里</p>'+
+      '<input class="pin" id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••">'+
+      '<div class="row" style="justify-content:center"><button class="btn" data-act="unlock">进入</button></div></div>';
+    return;
+  }
+  var req=DB.bag.filter(function(b){return b.status==='requested';});
+  var h='<div class="sec-title"><h2>家长中心</h2><span>改完记得点对应模块的保存</span></div>';
+  h+='<div class="card pblock"><h3>待兑现清单</h3><p class="hint">孩子申请后会出现在这里，实物给到后点「已兑现」核销。</p>';
+  if(!req.length)h+='<div style="font-size:13px;color:var(--ink2)">暂无待兑现申请</div>';
+  else req.forEach(function(b){h+='<div class="reqitem"><div class="rt"><b>'+esc(b.name)+'</b><span>'+esc(b.real||'对应实物')+' · '+esc(b.requestDate||b.date)+' 申请</span></div><button class="btn sm wine" data-act="fulfill" data-id="'+esc(b.uid)+'">已兑现</button></div>';});
+  h+='</div>';
+
+  h+='<div class="card pblock"><h3>最近 7 天记录</h3><p class="hint">「当日蛋币」已含连击奖励、悬赏翻倍和 Boss 奖励。</p>'+
+    '<table class="hist"><thead><tr><th>日期</th><th>完成</th><th>当日蛋币</th><th>Boss</th><th>悬赏</th></tr></thead><tbody>';
+  var tm=taskMap();
+  for(var i=0;i<7;i++){
+    var k=dateOffset(-i),d=DB.log[k];
+    if(!d){h+='<tr><td>'+k+'</td><td colspan="4" style="color:var(--ink3)">未闯关</td></tr>';continue;}
+    var c2=dayCalc(d),bt=tm[d.bountyId];
+    h+='<tr><td>'+k+'</td><td>'+d.ids.length+' 关</td><td>'+c2.total+' 蛋币</td><td>'+c2.tier+' / 3</td><td>'+esc(bt?bt.name:'—')+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+
+  h+='<div class="card pblock"><h3>基本设置</h3>'+
+    '<label>孩子昵称</label><input type="text" id="setName" value="'+esc(DB.childName)+'">'+
+    '<label>每日达标蛋币（达到才算连续达标；三段 Boss 门槛自动设为 50% / 100% / 160%）</label><input type="number" id="setGoal" min="50" value="'+DB.dailyGoal+'">'+
+    '<label>家长口令（4–8 位数字）</label><input type="text" id="setPin" inputmode="numeric" value="'+esc(DB.pin)+'">'+
+    '<div class="row"><button class="btn" data-act="saveSettings">保存设置</button></div></div>';
+
+  h+='<div class="card pblock"><h3>星光碎片礼物</h3><p class="hint">孩子攒满 5 枚碎片可兑换一次。名称写给孩子看，对应实物写给你自己看。</p>'+
+    '<label>礼物名称</label><input type="text" id="setMystery" value="'+esc(DB.mysteryReward)+'">'+
+    '<label>对应实物</label><input type="text" id="setMysteryReal" value="'+esc(DB.mysteryReal)+'">'+
+    '<div class="row"><button class="btn" data-act="saveMystery">保存</button></div></div>';
+
+  h+='<div class="card pblock"><h3>学科与关卡任务</h3>'+
+    '<p class="hint">每个文本框 = 一个学科，第一行是学科名，下面每行一条任务：<b>任务名,蛋币,分钟,星级</b>（星级 1–3，3 星最难，悬赏只从 2 星以上抽）。「字迹认真」这类质量项，建议由你确认后再让孩子勾选。</p>';
+  DB.subjects.forEach(function(sub,i){
+    var lines=[sub.name].concat(sub.tasks.map(function(t){return t.name+','+t.points+','+(t.minutes||10)+','+(t.star||1);}));
+    h+='<label>第 '+(i+1)+' 组（标识 / 配色：peach blue mint purple gold pink）</label>'+
+      '<input type="text" class="subMeta" data-i="'+i+'" value="'+esc(sub.tag+','+sub.color)+'" style="font-size:12px">'+
+      '<textarea class="subBox" data-i="'+i+'" rows="6">'+esc(lines.join('\n'))+'</textarea>';
+  });
+  h+='<div class="row"><button class="btn" data-act="saveTasks">保存任务</button><button class="btn ghost" data-act="resetTasks">恢复默认任务</button></div></div>';
+
+  h+='<div class="card pblock"><h3>虚拟礼品与实物映射</h3>'+
+    '<p class="hint">每行一件实物奖励：<b>名称,蛋币,对应实物,说明</b>。蛋仔装扮在商店用彩虹币兑换，不在这里编辑。</p>'+
+    '<textarea id="shopBox" rows="10">'+esc(DB.shop.map(function(g){return g.name+','+g.cost+','+(g.real||'')+','+(g.desc||'');}).join('\n'))+'</textarea>'+
+    '<div class="row"><button class="btn" data-act="saveShop">保存礼品</button><button class="btn ghost" data-act="resetShop">恢复默认礼品</button></div></div>';
+
+  h+='<div class="card pblock"><h3>数据管理</h3><p class="hint">所有记录只存在这台设备的浏览器里。换设备前可先导出备份。</p>'+
+    '<div class="row"><button class="btn ghost" data-act="export">导出备份</button><button class="btn ghost" data-act="lock">退出家长中心</button></div>'+
+    '<div class="row"><button class="btn ghost" data-act="wipe" style="color:var(--wine)">清空所有记录</button></div>'+
+    '<div class="danger">清空会删掉全部闯关记录、蛋币和背包，且无法撤销。</div></div>';
+  box.innerHTML=h;
+}
+
+/* ============ 交互 ============ */
+var toastTimer;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2400);}
+function toggle(id){
+  var k=todayStr(),d=DB.log[k];
+  if(!d){d={ids:[],pts:{},goal:Number(DB.dailyGoal)||160,bountyId:bountyFor(k)};DB.log[k]=d;}
+  if(!d.bountyId)d.bountyId=bountyFor(k);
+  var tm=taskMap(),t=tm[id];
+  if(!t){toast('这个任务已经不在清单里了');return;}
+  var before=dayCalc(d),i=d.ids.indexOf(id);
+  if(i>=0){d.ids.splice(i,1);delete d.pts[id];}
+  else{d.ids.push(id);d.pts[id]=Number(t.points)||0;}
+  var after=dayCalc(d);
+  save();render();
+  if(after.tier>before.tier)toast('击败'+['','拖拉小怪','拖延怪','懒虫大王'][after.tier]+'！额外 +'+BOSS_REWARDS[after.tier]+' 蛋币');
+  else if(i>=0)toast('已取消这一关');
+  else if(d.bountyId===id)toast('悬赏完成！双倍蛋币 + 星光碎片 +1');
+  else{var gm=null;MILESTONES.forEach(function(m){if(m[0]===d.ids.length)gm=m;});toast(gm?'连击奖励 +'+gm[1]+' 蛋币':'闯关成功，+'+t.points+' 蛋币');}
+  var n=document.getElementById('ptsNum');if(n){n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');}
+}
+function buy(id){
+  var g=null;DB.shop.forEach(function(x){if(x.id===id)g=x;});
+  if(!g)return;
+  if(stats().points<g.cost){toast('蛋币还不够，再闯几关吧');return;}
+  DB.bag.push({uid:uid(),shopId:g.id,name:g.name,icon:g.icon,color:g.color,cost:g.cost,real:g.real||'',date:todayStr(),status:'none'});
+  save();render();toast('兑换成功！去背包看看');
+}
+function convert(kind){
+  var rate=10,s=stats();
+  if(s.points<rate){toast('蛋币还差 '+(rate-s.points)+' 枚');return;}
+  DB.coinSpent=(DB.coinSpent||0)+rate;
+  DB.coins[kind]=(DB.coins[kind]||0)+1;
+  save();render();toast('换到 1 枚'+(kind==='wish'?'许愿币':'彩虹币'));
+}
+function draw(){
+  if((DB.coins.wish||0)<1){toast('还没有许愿币，先用 10 蛋币换一枚');return;}
+  DB.coins.wish--;
+  var r=Math.random()*100,acc=0,pick=null;
+  WISH_POOL.forEach(function(p){if(!pick&&r<acc+p.weight)pick=p;acc+=p.weight;});
+  if(!pick)pick=WISH_POOL[WISH_POOL.length-1];
+  var cs=costume(pick.id),dup=(DB.owned[pick.id]||0)>0;
+  if(dup){
+    DB.coins.rainbow=(DB.coins.rainbow||0)+1;
+    toast('抽到重复装扮，转成 1 枚彩虹币');
+  }else{
+    DB.owned[pick.id]=(DB.owned[pick.id]||0)+1;
+    DB.bag.push({uid:uid(),shopId:pick.id,name:cs.name,icon:cs.icon,color:rarityColor(cs.rarity),cost:0,real:'',date:todayStr(),status:'none',kind:'costume',type:cs.type});
+    toast('抽到'+rarityName(cs.rarity)+'装扮「'+cs.name+'」！');
+  }
+  DB.drawLog.push({name:cs.name+(dup?'（重复）':''),date:todayStr()});
+  save();render();
+}
+function drawHunt(id){
+  var sk=huntSkin(id);if(!sk)return;
+  if((DB.huntOwned[id]||0)>0){toast('这件典藏时装已经抽到啦');return;}
+  if((DB.coins.wish||0)<1){toast('许愿币还不够，先用 10 蛋币换一枚');return;}
+  DB.coins.wish--;
+  var pity=(DB.huntPity[id]||0)+1;
+  /* 第 69 抽必出；此前每抽 2% 概率提前抽中 */
+  var hit=(pity>=HUNT_PITY)||(Math.random()<0.02);
+  DB.huntPity[id]=hit?0:pity;
+  var subTxt='抽中';
+  if(hit){
+    DB.huntOwned[id]=1;
+    DB.bag.push({uid:uid(),shopId:id,name:sk.name,icon:sk.icon,color:'purple',cost:0,real:'',date:todayStr(),status:'none',kind:'huntSkin',type:sk.hero});
+    toast('抽中典藏时装「'+sk.name+'」！去背包穿戴');
+  }else{
+    subTxt=grantSub(rollSub());
+    toast('这次没抽中，得到'+subTxt+' · 还差 '+(HUNT_PITY-pity)+' 抽必得');
+  }
+  DB.huntDrawLog.push({name:sk.name+'（'+subTxt+'）',date:todayStr()});
+  save();render();
+}
+function buyCostume(id){
+  var cs=costume(id);if(!cs)return;
+  if((DB.coins.rainbow||0)<cs.cost){toast('彩虹币还不够');return;}
+  DB.coins.rainbow-=cs.cost;
+  DB.owned[id]=(DB.owned[id]||0)+1;
+  DB.bag.push({uid:uid(),shopId:id,name:cs.name,icon:cs.icon,color:rarityColor(cs.rarity),cost:0,real:'',date:todayStr(),status:'none',kind:'costume',type:cs.type});
+  save();render();toast('换到「'+cs.name+'」，去背包穿戴吧');
+}
+function wear(uid_){
+  var b=null;DB.bag.forEach(function(x){if(x.uid===uid_)b=x;});
+  if(!b||(b.kind!=='costume'&&b.kind!=='huntSkin'))return;
+  DB.worn[b.kind==='huntSkin'?('hunt_'+b.type):b.type]=b.shopId;
+  save();render();toast('已穿戴「'+b.name+'」');
+}
+function shardExchange(){
+  if(stats().shards<5){toast('碎片还不够');return;}
+  DB.shardsSpent=(DB.shardsSpent||0)+5;
+  DB.bag.push({uid:uid(),shopId:'mystery',name:DB.mysteryReward,icon:'gift',color:'gold',cost:0,real:DB.mysteryReal||'',date:todayStr(),status:'none'});
+  save();render();toast('碎片兑换成功！去背包看看');
+}
+function request(uid_){DB.bag.forEach(function(b){if(b.uid===uid_&&b.real&&b.status==='none'){b.status='requested';b.requestDate=todayStr();}});save();render();toast('已告诉妈妈，等她兑现啦');}
+function fulfill(uid_){DB.bag.forEach(function(b){if(b.uid===uid_&&b.status==='requested'){b.status='done';b.doneDate=todayStr();}});save();render();toast('已核销');}
+function parseLines(t){return t.split('\n').map(function(l){return l.trim();}).filter(function(l){return l.length>0;});}
+function saveTasks(){
+  var metas=Array.prototype.slice.call(document.querySelectorAll('.subMeta')),boxes=Array.prototype.slice.call(document.querySelectorAll('.subBox')),next=[];
+  for(var i=0;i<boxes.length;i++){
+    var lines=parseLines(boxes[i].value);if(!lines.length)continue;
+    var meta=(metas[i]?metas[i].value:'').split(',').map(function(x){return x.trim();});
+    var old=DB.subjects[i];
+    var tasks=lines.slice(1).map(function(l){
+      var p=l.replace(/，/g,',').split(','),nm=(p[0]||'').trim();if(!nm)return null;
+      var prev=null;if(old)old.tasks.forEach(function(t){if(t.name===nm)prev=t;});
+      return {id:prev?prev.id:uid(),name:nm,points:Math.max(0,parseInt(p[1],10)||0),minutes:Math.max(1,parseInt(p[2],10)||10),star:Math.min(3,Math.max(1,parseInt(p[3],10)||1))};
+    }).filter(Boolean);
+    next.push({id:old?old.id:uid(),name:lines[0],tag:meta[0]||lines[0].slice(0,1),color:COLORS[meta[1]]?meta[1]:'gold',tasks:tasks});
+  }
+  if(!next.length){toast('至少保留一个学科');return;}
+  DB.subjects=next;save();render();toast('任务已保存');
+}
+function saveShop(){
+  var lines=parseLines(document.getElementById('shopBox').value),next=[];
+  var icons=['star','rainbow','badge','box','game','icecream','gift','kite','crown','gem','ticket','frame'];
+  var colors=['gold','purple','blue','pink','mint','peach'];
+  lines.forEach(function(l,i){
+    var p=l.replace(/，/g,',').split(','),nm=(p[0]||'').trim();if(!nm)return;
+    var old=null;DB.shop.forEach(function(g){if(g.name===nm)old=g;});
+    next.push({id:old?old.id:uid(),name:nm,cost:Math.max(1,parseInt(p[1],10)||20),real:(p[2]||'').trim(),
+      desc:(p.slice(3).join(',')||'').trim()||'攒够蛋币就能带回家',icon:old?old.icon:icons[i%icons.length],color:old?old.color:colors[i%colors.length]});
+  });
+  if(!next.length){toast('至少保留一件礼品');return;}
+  DB.shop=next;save();render();toast('礼品已保存');
+}
+function exportData(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='蛋仔学习台备份-'+todayStr()+'.json';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);toast('备份已下载');
+}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var act=el.dataset.act,id=el.dataset.id;
+  switch(act){
+    case 'tab': state.tab=id;window.scrollTo({top:0,behavior:'smooth'});render();break;
+    case 'toggle': toggle(id);break;
+    case 'buy': buy(id);break;
+    case 'convert': convert(id);break;
+    case 'draw': draw();break;
+    case 'drawHunt': drawHunt(id);break;
+    case 'buyCostume': buyCostume(id);break;
+    case 'wear': wear(id);break;
+    case 'shardExchange': shardExchange();break;
+    case 'play': window.location.href='game.html';break;
+    case 'hunt': window.location.href='hunt.html';break;
+    case 'request': request(id);break;
+    case 'fulfill': fulfill(id);break;
+    case 'unlock':
+      if(document.getElementById('pinInput').value===String(DB.pin)){state.parentUnlocked=true;render();toast('已进入家长中心');}
+      else toast('口令不对，再试一次');
+      break;
+    case 'lock': state.parentUnlocked=false;state.tab='today';render();break;
+    case 'saveSettings':
+      DB.childName=(document.getElementById('setName').value||'小蛋仔').trim();
+      DB.dailyGoal=Math.max(50,parseInt(document.getElementById('setGoal').value,10)||160);
+      var np=(document.getElementById('setPin').value||'').trim();if(/^\d{4,8}$/.test(np))DB.pin=np;
+      save();render();toast('设置已保存');break;
+    case 'saveMystery':
+      DB.mysteryReward=(document.getElementById('setMystery').value||'神秘惊喜礼物').trim();
+      DB.mysteryReal=(document.getElementById('setMysteryReal').value||'').trim();
+      save();render();toast('已保存');break;
+    case 'saveTasks': saveTasks();break;
+    case 'saveShop': saveShop();break;
+    case 'resetTasks': if(confirm('恢复默认任务清单？当前自定义任务会被替换，闯关记录不变。')){DB.subjects=defSubjects();save();render();toast('已恢复默认任务');}break;
+    case 'resetShop': if(confirm('恢复默认礼品清单？当前自定义礼品会被替换，背包里已兑换的不受影响。')){DB.shop=defShop();save();render();toast('已恢复默认礼品');}break;
+    case 'export': exportData();break;
+    case 'wipe': if(confirm('确定清空全部记录吗？闯关记录、蛋币、背包都会被删除，且无法撤销。')){if(confirm('再确认一次：真的要清空吗？')){localStorage.removeItem(KEY);DB=load();state.parentUnlocked=false;state.tab='today';render();toast('已清空');}}break;
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='pinInput'){var b=document.querySelector('[data-act="unlock"]');if(b)b.click();}});
+/* 测试钩子（只读状态 + 可控抽卡，供无头验证用，不影响正常使用） */
+window.__study={getDB:function(){return JSON.parse(JSON.stringify(DB));},HUNT_SKINS:HUNT_SKINS,HUNT_PITY:HUNT_PITY,
+  HUNT_SUBPOOL:HUNT_SUBPOOL,rollSub:rollSub,grantSub:grantSub,
+  drawHunt:drawHunt,wear:wear,setWish:function(n){DB.coins.wish=n;save();render();},setPity:function(id,n){DB.huntPity[id]=n;save();render();},
+  setCoinBonus:function(n){DB.coinBonus=n;save();render();},
+  resetHunt:function(){DB.huntPity={};DB.huntOwned={};DB.huntDrawLog=[];DB.coins.wish=0;DB.coinBonus=0;DB.bag=DB.bag.filter(function(b){return b.kind!=='huntSkin';});save();render();},
+  stats:stats};
+render();
+</script>
+</body>
+</html>

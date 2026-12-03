@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛋仔学习岛 · 一页速览</title>
+<style>
+:root{
+  --bg:#F7F4EC; --surface:#FFFFFF; --ink:#213A32; --ink2:#63756D; --ink3:#9AA8A0;
+  --green:#1F4D3D; --green2:#E7F1EA; --wine:#8C2F39; --gold:#C9A227; --gold2:#FFF3D6;
+  --line:#E8E3D6; --shadow:0 6px 18px rgba(31,77,61,.08);
+  --peach:#FFE9E0; --peachInk:#B4542F; --blue:#E3F0FF; --blueInk:#2F6BB4;
+  --mint:#DFF5EC; --mintInk:#227A5B; --purple:#EDE7FF; --purpleInk:#6B4FB5;
+  --pink:#FFE6F0; --pinkInk:#B23A6B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#EDE8DD;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:750px;margin:0 auto;background:var(--bg);padding:26px 30px 30px;overflow:hidden}
+.hero{background:linear-gradient(135deg,#1F4D3D,#2E6B52);border-radius:26px;padding:26px 28px;color:#fff;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:34px;letter-spacing:2px;font-weight:900}
+.hero .sub{margin-top:10px;font-size:15px;line-height:1.7;opacity:.92;max-width:560px}
+.hero .tag{display:inline-block;margin-top:16px;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 18px;font-size:13.5px;font-weight:700;letter-spacing:1px}
+.hero .egg{position:absolute;right:26px;top:22px;width:96px;height:112px;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:linear-gradient(160deg,#FFE9A8,#F5C94E);border:4px solid rgba(255,255,255,.6);box-shadow:inset 0 -10px 0 rgba(197,158,39,.25)}
+.hero .egg .face{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;text-align:center;color:#7A5A12;font-size:26px;font-weight:900;letter-spacing:6px}
+.hero .egg .blush{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#E08A5A;font-size:15px;letter-spacing:18px;padding-left:18px}
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:center;gap:10px;margin:0 2px 11px}
+.sec-h .no{width:30px;height:30px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;flex:none}
+.sec-h h2{margin:0;font-size:20px;font-weight:900}
+.sec-h .note{margin-left:auto;font-size:12.5px;color:var(--ink3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:var(--green2);border-radius:14px;padding:13px 14px;min-height:118px}
+.step .sn{width:26px;height:26px;border-radius:9px;background:var(--green);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;margin-bottom:7px}
+.step h4{margin:0 0 5px;font-size:15px;font-weight:900}
+.step p{margin:0;font-size:12.6px;line-height:1.65;color:var(--ink2)}
+.step p b{color:var(--green)}
+.coin3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.coin{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px}
+.coin .ci{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.coin h4{margin:0;font-size:15px;font-weight:900}
+.coin p{margin:2px 0 0;font-size:12px;color:var(--ink2)}
+.earn{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+.earn div{display:flex;gap:9px;align-items:flex-start;font-size:13.4px;line-height:1.55}
+.earn .en{flex:none;width:24px;height:24px;border-radius:8px;background:var(--gold2);color:#8A6B12;font-weight:900;font-size:12.5px;display:grid;place-items:center}
+.earn b{color:var(--green)}
+.prob{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pr{border-radius:13px;padding:10px 8px;text-align:center;border:1px solid var(--line)}
+.pr .pn{font-size:15px;font-weight:900}
+.pr .pp{font-size:17px;font-weight:900;margin-top:3px}
+.pr .pd{font-size:10.5px;color:var(--ink2);margin-top:2px}
+.spend{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini-h{font-size:14.5px;font-weight:900;margin:0 0 7px;display:flex;align-items:center;gap:6px}
+.tagline{font-size:12.4px;color:var(--ink2);line-height:1.6;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;border-radius:8px;padding:4px 9px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12.6px}
+th{background:var(--green2);color:var(--green);font-weight:800;text-align:left;padding:7px 9px}
+th:first-child{border-radius:9px 0 0 9px}th:last-child{border-radius:0 9px 9px 0}
+td{padding:6px 9px;border-bottom:1px solid #F0EDE2}
+td.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--gold);white-space:nowrap;text-align:right}
+.map{display:flex;align-items:center;gap:14px}
+.map .mnums{display:flex;gap:10px;flex:none}
+.map .mnum{background:var(--gold2);border-radius:13px;padding:10px 14px;text-align:center;min-width:78px}
+.map .mnum .v{font-size:20px;font-weight:900;color:#8A6B12}
+.map .mnum .l{font-size:11px;color:var(--ink2);margin-top:1px}
+.map .mtx{flex:1;font-size:13px;line-height:1.65;color:var(--ink2)}
+.map .mtx b{color:var(--ink)}
+.warn{background:var(--gold2);border-radius:14px;padding:12px 16px;font-size:13px;color:#7A5E12;line-height:1.65;display:flex;gap:10px;align-items:flex-start}
+.warn .wi{font-size:18px;flex:none}
+.foot{margin-top:18px;text-align:center;padding-top:14px;border-top:1px dashed var(--line)}
+.foot .big{font-size:17px;font-weight:900;color:var(--green);letter-spacing:1px}
+.foot .sm{font-size:11.5px;color:var(--ink3);margin-top:5px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="egg"><div class="face">• •</div><div class="blush">‿</div></div>
+    <h1>蛋仔学习岛</h1>
+    <div class="sub">每天闯关攒蛋币，换蛋仔装扮、抽盲盒、找妈妈兑大奖！这一页教你全部玩法。</div>
+    <div class="tag">加油，未来的蛋仔之王 👑</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="no">1</span><h2>每天怎么玩 · 三步走</h2></div>
+    <div class="cols3">
+      <div class="step"><div class="sn">1</div><h4>闯关赚蛋币</h4><p>打开「闯关」，五个学科共 <b>20 个关卡</b>，做完一项点一下卡片，蛋币立刻到账；点错再点一下就撤销。</p></div>
+      <div class="step"><div class="sn">2</div><h4>挑战三个 Boss</h4><p>今天攒到 <b>80 / 160 / 256</b> 蛋币，依次打败拖拉小怪、拖延怪、懒虫大王，各拿一笔<b>大额奖励</b>。</p></div>
+      <div class="step"><div class="sn">3</div><h4>去商店花蛋币</h4><p>换装扮、抽盲盒，或攒大钱换<b>真实奖励券</b>。再去背包点「申请兑现」，找妈妈领真东西！</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="no">2</span><h2>三种「钱」分清楚</h2></div>
+    <div class="coin3">
+      <div class="coin" style="background:var(--gold2)"><div class="ci" style="background:#fff;color:var(--gold)">🥚</div><div><h4>蛋币</h4><p>靠学习赚，主货币</p></div></div>
+      <div class="coin" style="background:var(--peach)"><div class="ci" style="background:#fff;color:var(--peachInk)">🎟️</div><div><h4>许愿币</h4><p>10 蛋币换，抽盲盒</p></div></div>
+      <div class="coin" style="background:var(--purple)"><div class="ci" style="background:#fff;color:var(--purpleInk)">🌈</div><div><h4>彩虹币</h4><p>10 蛋币换，买装扮</p></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="no">3</span><h2>蛋币怎么赚 · 5 种方式</h2></div>
+    <div class="card">
+      <div class="earn">
+        <div><span class="en">1</span><span><b>做任务</b>：每关 5~20 蛋币，星星越多越难。</span></div>
+        <div><span class="en">2</span><span><b>今日悬赏</b>：金框任务蛋币翻倍，还掉 1 枚碎片。</span></div>
+        <div><span class="en">3</span><span><b>连击奖励</b>：一天做满 3/6/9/12/15/18 关，额外奖。</span></div>
+        <div><span class="en">4</span><span><b>打 Boss</b>：+15 / +25 / +40，一天最多约 350。</span></div>
+        <div><span class="en">5</span><span><b>星光碎片</b>：攒 5 枚换妈妈的神秘礼物。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="no">4</span><h2>蛋币怎么花</h2></div>
+    <div class="card">
+      <div class="spend">
+        <div>
+          <div class="mini-h">🎰 许愿池 · 抽盲盒</div>
+          <p class="tagline">花 1 许愿币抽一次，越高级越难抽。抽到重复自动变 1 彩虹币。</p>
+          <div class="prob">
+            <div class="pr" style="background:#F2EFE6"><div class="pn" style="color:var(--ink2)">普通</div><div class="pp" style="color:var(--ink2)">46%</div><div class="pd">2 币</div></div>
+            <div class="pr" style="background:var(--blue)"><div class="pn" style="color:var(--blueInk)">稀有</div><div class="pp" style="color:var(--blueInk)">34%</div><div class="pd">5 币</div></div>
+            <div class="pr" style="background:var(--gold2)"><div class="pn" style="color:#8A6B12">典藏</div><div class="pp" style="color:#8A6B12">17%</div><div class="pd">10 币</div></div>
+            <div class="pr" style="background:var(--wine)"><div class="pn" style="color:#fff">至臻</div><div class="pp" style="color:#fff">3%</div><div class="pd">20 币</div></div>
+          </div>
+          <p class="tagline" style="margin-top:6px">追捕者典藏奖池：7 款紫色时装各自独立、第 69 抽必得；没中也会拿到蛋币 / 装扮 / 彩虹币。</p>
+        </div>
+        <div>
+          <div class="mini-h">🛍️ 彩虹商店 · 46 款装扮</div>
+          <p class="tagline">12 个品类 + 联动角色皮肤（哑女斯黛拉、酷洛米、奶龙、赛罗奥特曼……）。优先换图鉴里还没有的！</p>
+          <div class="chips">
+            <span class="chip" style="background:var(--mint);color:var(--mintInk)">外观皮肤</span>
+            <span class="chip" style="background:var(--peach);color:var(--peachInk)">头饰</span>
+            <span class="chip" style="background:var(--blue);color:var(--blueInk)">面饰</span>
+            <span class="chip" style="background:var(--purple);color:var(--purpleInk)">背饰</span>
+            <span class="chip" style="background:var(--gold2);color:#8A6B12">腰饰</span>
+            <span class="chip" style="background:var(--pink);color:var(--pinkInk)">玩具</span>
+            <span class="chip" style="background:var(--mint);color:var(--mintInk)">表情</span>
+            <span class="chip" style="background:var(--blue);color:var(--blueInk)">动作</span>
+            <span class="chip" style="background:var(--purple);color:var(--purpleInk)">头像框</span>
+            <span class="chip" style="background:var(--peach);color:var(--peachInk)">昵称框</span>
+            <span class="chip" style="background:var(--gold2);color:#8A6B12">载具</span>
+            <span class="chip" style="background:var(--pink);color:var(--pinkInk)">宠物·咚咚羊</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="mini-h">🎁 实物奖励 · 找妈妈兑现</div>
+        <table>
+          <tr><th>奖励券</th><th>能换什么</th><th style="text-align:right">价格</th></tr>
+          <tr><td>神秘盲盒券</td><td>小盲盒一个</td><td class="num">160 蛋币</td></tr>
+          <tr><td>游戏时间券</td><td>周末额外 30 分钟游戏时间</td><td class="num">220 蛋币</td></tr>
+          <tr><td>甜品券</td><td>一次冰淇淋或奶茶</td><td class="num">280 蛋币</td></tr>
+          <tr><td>心愿礼物券</td><td>50 元以内心愿小礼物一件</td><td class="num">450 蛋币</td></tr>
+          <tr><td>周末出游券</td><td>周末一次公园或游乐场</td><td class="num">700 蛋币</td></tr>
+          <tr><td>科学探索券</td><td>科技馆参观或科学实验材料</td><td class="num">900 蛋币</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="no">5</span><h2>冒险地图 · 通往蛋仔之王</h2></div>
+    <div class="card">
+      <div class="map">
+        <div class="mnums">
+          <div class="mnum"><div class="v">20 关</div><div class="l">冒险地图</div></div>
+          <div class="mnum"><div class="v">20 个</div><div class="l">称号解锁</div></div>
+        </div>
+        <div class="mtx">每赚一枚蛋币都变成<b>经验</b>，推着你在地图上过关升级：蛋仔新手 → 蛋仔勇士 → …… → <b>蛋仔之王 👑</b>。认真学，两三个月就能通关！</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="no">6</span><h2>玩游戏 · 用学习换次数</h2></div>
+    <div class="card">
+      <div class="mini-h">🎮 首页底部有两个游戏入口</div>
+      <table>
+        <tr><th>游戏</th><th>怎么玩</th></tr>
+        <tr><td><b>去跑酷！</b></td><td>穿你穿戴的皮肤跑酷，点屏幕/空格跳跃，躲障碍吃蛋币</td></tr>
+        <tr><td><b>逃出惊魂夜！</b></td><td>你当追捕者，选海瑟/斯黛拉/佩姬，抓光 4 个人机逃生者</td></tr>
+      </table>
+      <p style="font-size:13px;line-height:1.65;color:var(--ink2);margin:9px 0 0"><b>次数怎么来：</b>每天完成 <b>3 关得 1 局、6 关得 2 局、9 关得 3 局</b>，两个游戏共用这 3 局。游戏的分数只记在游戏里，<b>不影响学习蛋币</b>。</p>
+    </div>
+  </div>
+
+  <div class="sec warn"><span class="wi">💡</span><span><b>最重要的一条：</b>任务<b>真的做完</b>再点哦！妈妈在家长中心随时看得到，乱点会被发现，蛋币也可能被收回。诚实闯关，才玩得最开心！</span></div>
+
+  <div class="foot">
+    <div class="big">每天进步一点点，蛋仔之王不是梦！</div>
+    <div class="sm">和「蛋仔学习台」配套使用 · 价格以家长中心最新设置为准</div>
+  </div>
+
+</div>
+</body>
+</html>
