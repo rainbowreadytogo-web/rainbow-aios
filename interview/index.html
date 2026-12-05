@@ -50,7 +50,6 @@ header p{margin:0;color:#9c7d6d;font-size:12px;line-height:1.6}
 /* v2.9：工具区收成一张白卡（上行=播放设置+搜索，下行=筛选+分组说明） */
 .toolbar{background:var(--card);border:1px solid var(--line-l);border-radius:14px;margin:12px 14px;padding:10px 14px}
 .toolbar .bar{padding:0}
-.bar #speed{margin-left:22px}
 .bar .search-wrap{margin-left:auto;flex:0 1 300px;min-width:200px}
 .bar .btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 /* v2.15：宽屏下搜索框与下方说明文字同列对齐——左右两缘齐平，右列成一条直线 */
@@ -58,8 +57,7 @@ header p{margin:0;color:#9c7d6d;font-size:12px;line-height:1.6}
   .toolbar{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px 16px;align-items:center}
   .toolbar .bar{display:contents}
   .toolbar .findrow{display:contents}
-  .toolbar .btns{grid-row:1;grid-column:1;min-width:0}
-  .toolbar .search-wrap{grid-row:1;grid-column:2;margin:0;flex:none;min-width:0}
+  .toolbar .search-wrap{grid-row:1;grid-column:1/-1;margin:0;flex:none;min-width:0}
   .toolbar .filtrow{grid-row:2;grid-column:1;padding:0;min-width:0}
   .toolbar .gnotice{grid-row:2;grid-column:2;margin:0;justify-self:end;text-align:right}
 }
@@ -74,14 +72,13 @@ header p{margin:0;color:#9c7d6d;font-size:12px;line-height:1.6}
 
 .seg button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 
-/* v2.13：底部悬浮迷你条——滚动过工具栏后出现，任意位置可切播放模式与语速 */
-#mini{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:150;display:none;
-  width:max-content;background:var(--card);border:1px solid var(--line-l);border-radius:999px;
+/* v2.16：底部悬浮控制条——常驻显示，全局唯一的播放模式+语速入口 */
+#mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:150;display:flex;
+  width:max-content;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--line-l);border-radius:999px;
   box-shadow:0 8px 28px rgba(61,44,35,.18);padding:8px 14px;gap:10px}
-#mini.show{display:flex}
 #mini .seg button{padding:9px 14px;min-height:44px;white-space:nowrap}
 @media(max-width:480px){
-  #mini{bottom:12px;max-width:calc(100vw - 24px);padding:6px 10px;gap:8px}
+  #mini{bottom:calc(12px + env(safe-area-inset-bottom));padding:6px 10px;gap:8px}
   #mini .seg button{padding:9px 11px;font-size:12.5px}
 }
 
@@ -325,16 +322,6 @@ footer{padding:16px 18px;font-size:12px;color:var(--muted);line-height:1.8;text-
 <!-- v2.9：工具区收成一张白卡：上行=播放设置+搜索，下行=筛选+分组说明 -->
 <div class="toolbar">
 <div class="bar" data-page-node-id="XHpKSdGxeJq9JOvSlHpbus">
-  <div class="btns">
-  <div class="seg" id="mode" data-page-node-id="zvPed7szJjqGS7eGYHXGMW">
-    <button data-m="ktv" class="on" data-page-node-id="elf0PFAoeoO36GM3KrzdPV">逐词高亮</button>
-    <button data-m="blank" data-page-node-id="kXuDPJTCWPhYbBihzhxcGb">挖空练习</button>
-  </div>
-  <div class="seg" id="speed" data-page-node-id="JbuHZ5WrBodojOak425F2u">
-    <button data-s="n" class="on" data-page-node-id="mUD4UFOcpODKni1eOKLbx1">常速</button>
-    <button data-s="s" data-page-node-id="XAYHTSIUcHwq42PzInH5bD">慢速</button>
-  </div>
-  </div>
   <div class="search-wrap"><input class="search" id="search" placeholder="搜索题目或句子，如：离职、冲突、业绩"></div>
 </div>
 <div class="findrow">
@@ -685,7 +672,7 @@ function next(){
     if(ns!==preSrc){ pre=new Audio(ns); pre.preload='auto'; preSrc=ns; try{pre.load();}catch(e){} }
   }
 }
-/* v2.13：底部悬浮迷你条——点击转发给顶部按钮（复用全部原有逻辑），状态单向同步 */
+/* v2.16：全局唯一悬浮控制条——模式/语速核心逻辑抽成函数，悬浮条与训练模块共用 */
 var mini=document.getElementById('mini'),
     mmode=document.getElementById('mmode'),
     mspeed=document.getElementById('mspeed');
@@ -693,51 +680,32 @@ function syncMini(){
   [].forEach.call(mmode.children,function(x){x.classList.toggle('on',x.dataset.m===mode);});
   [].forEach.call(mspeed.children,function(x){x.classList.toggle('on',x.dataset.s===speed);});
 }
-mmode.onclick=function(e){
-  var t=e.target.closest('button'); if(!t) return;
-  var top=document.querySelector('#mode button[data-m="'+t.dataset.m+'"]');
-  /* 已是当前模式时不转发，避免误停播放 */
-  if(top && !top.classList.contains('on')) top.click();
-};
-mspeed.onclick=function(e){
-  var t=e.target.closest('button'); if(!t) return;
-  if(t.dataset.s===speed){ syncMini(); return; }
-  var top=document.querySelector('#speed button[data-s="'+t.dataset.s+'"]');
-  if(top) top.click();
-};
-/* v2.14：工具卡一旦被吸顶标题栏遮住就显示迷你条（不留「两边都看不到按钮」的空档），滚回可见自动隐藏 */
-(function(){
-  var bar=document.querySelector('.toolbar');
-  var hdr=document.querySelector('header');
-  function updMini(){
-    if(!bar) return;
-    var limit = hdr ? hdr.offsetHeight : 0;
-    mini.classList.toggle('show', bar.getBoundingClientRect().bottom <= limit + 2);
-  }
-  window.addEventListener('scroll',updMini,{passive:true});
-  window.addEventListener('resize',updMini,{passive:true});
-  updMini();
-})();
-document.getElementById('mode').onclick=function(e){
-  var t=e.target.closest('button'); if(!t) return;
-  mode=t.dataset.m;
-  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===t);});
+/* 切换播放模式：已是当前模式时不动，避免误停播放 */
+function setMode(m){
+  if(mode===m) return;
+  mode=m;
   stopAll(); render();
-  /* v2.13：旧版 hint 提示元素已随改版移除，此处不再引用 */
   syncMini();
-};
-document.getElementById('speed').onclick=function(e){
-  var t=e.target.closest('button'); if(!t) return;
-  if(speed===t.dataset.s) return;
-  speed=t.dataset.s;
-  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===t);});
+}
+/* 切换语速：播放中不打断当前句，播完再按新语速重渲染 */
+function setSpeed(s){
+  if(speed===s) return;
+  speed=s;
   pre=null; preSrc='';
-  /* v2.12：播放中不打断当前句，播完再按新语速重渲染；未播放时立即重渲染 */
   if(audio && !audio.ended && !audio.paused){ spdRenderPending=true; }
   else { spdRenderPending=false; stopAll(); render(); }
   toast(speed==='s'?'已切换为慢速，之后的播放均使用慢速':'已切换为常速，之后的播放均使用常速');
   syncMini();
+}
+mmode.onclick=function(e){
+  var t=e.target.closest('button'); if(!t) return;
+  setMode(t.dataset.m);
 };
+mspeed.onclick=function(e){
+  var t=e.target.closest('button'); if(!t) return;
+  setSpeed(t.dataset.s);
+};
+syncMini();
 var gt=document.getElementById('gtoggle'), gb=document.getElementById('gbody');
 gt.onclick=function(){
   var hidden=gb.style.display==='none';
@@ -1028,7 +996,6 @@ render();
       var t=e.target.closest('button'); if(!t) return;
       speed=t.dataset.s;
       [].forEach.call(this.children,function(x){ x.classList.toggle('on',x===t); });
-      document.querySelectorAll('#speed button').forEach(function(x){ x.classList.toggle('on', x.dataset.s===speed); });
       if(typeof syncMini==='function') syncMini();
       /* v2.12：不打断当前训练句——正在播的题目/答案句播完后，下一句自动用新语速 */
       toast(speed==='s'?'已切换为慢速，之后的播放均使用慢速':'已切换为常速，之后的播放均使用常速');
