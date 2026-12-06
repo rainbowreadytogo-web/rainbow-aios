@@ -211,6 +211,29 @@ mark.qhl{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
     width:max(100%,44px);height:max(100%,44px);z-index:1
   }
 }
+
+/* 联系我客服气泡：解锁后显示，点击展开双码面板 */
+@keyframes fpulse{0%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,.45)}70%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 14px rgba(169,78,46,0)}100%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,0)}}
+.fbtn{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:160;
+  display:none;align-items:center;justify-content:center;width:52px;height:52px;border:none;border-radius:50%;
+  background:#a94e2e;color:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);animation:fpulse 2.6s 3}
+.fbtn:active{opacity:.85}
+.fbtn.open{background:#8a3f24}
+.fpanel{position:fixed;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:160;
+  width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #e6d6c6;border-radius:14px;
+  box-shadow:0 6px 24px rgba(0,0,0,.16);padding:14px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.fpanel.open{opacity:1;visibility:visible;transform:none}
+.fpanel .fqrrow{display:flex;gap:12px}
+.fpanel .fqrcol{flex:1;text-align:center;min-width:0}
+.fpanel .fqrcol img{width:104px;height:104px;object-fit:contain;display:block;margin:0 auto;
+  background:#fff;border:1px solid #e6d6c6;border-radius:8px;padding:3px}
+.fpanel .fqrcol b{display:block;font-size:13px;margin-top:6px;color:#2a2a2a}
+.fpanel .fqrcol span{display:block;font-size:11px;margin-top:2px}
+.fpanel .fqrcol .cid{white-space:nowrap;min-height:44px;display:flex;align-items:center;justify-content:center}
+.fpanel .fqrcol .chint{font-size:10.5px;color:#8a6a58;margin-top:0}
+.fpanel .fnote{font-size:11px;color:#8a6a58;text-align:center;margin-top:10px;line-height:1.6}
+@media(max-width:360px){ .fpanel{width:auto;left:16px;right:16px} }
+
 </style>
 </head>
 <body>
@@ -546,5 +569,78 @@ function stopAudio(){ ktvStop(); if(curAudio){ try{curAudio.pause();}catch(e){} 
 })();
 
 </script>
+
+<div class="fbtn" id="fbtn" role="button" tabindex="0" aria-label="联系我，查看小红书与微信二维码" aria-expanded="false">
+  <svg viewBox="0 0 24 24" style="width:26px;height:26px" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 5.64 2 10.2c0 2.53 1.34 4.78 3.42 6.24-.13.9-.57 2.13-1.42 3.06 0 0 1.97-.12 3.71-1.03C9.24 19.7 10.58 20 12 20c5.52 0 10-3.64 10-9.8S17.52 2 12 2zm-3.5 11a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm7 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg>
+</div>
+<div class="fpanel" id="fpanel" aria-hidden="true">
+  <div class="fqrrow">
+    <div class="fqrcol">
+      <img src="xhs-qr.png" alt="小红书二维码">
+      <b>小红书</b>
+      <span class="xhscopy cid" data-copy="rainbow_work" role="button" tabindex="0" aria-label="复制小红书号 rainbow_work">rainbow_work</span>
+      <span class="chint">点我复制</span>
+    </div>
+    <div class="fqrcol">
+      <img src="wechat_qr.jpg" alt="微信二维码">
+      <b>微信</b>
+      <span class="wxcopy cid" data-copy="wyhhirainbow" role="button" tabindex="0" aria-label="复制微信号 wyhhirainbow">wyhhirainbow</span>
+      <span class="chint">点我复制</span>
+    </div>
+  </div>
+  <p class="fnote">扫码找到我 · 看笔记、买资料、答疑都可以</p>
+</div>
+
+
+<script>
+(function(){
+  var btn=document.getElementById('fbtn'), panel=document.getElementById('fpanel');
+  if(!btn||!panel) return;
+  function showFab(){ btn.style.display='flex'; }
+  /* 解锁后显示：老三品 gate.style.display='none'、新品 gate.classList.add('hide')，统一用 MutationObserver 捕获 */
+  var gate=document.getElementById('gate');
+  function gateHidden(){
+    if(!gate) return false;
+    return gate.classList.contains('hide') || gate.style.display==='none';
+  }
+  if(gate){
+    if(gateHidden()) showFab();
+    var ob=new MutationObserver(function(){ if(gateHidden()){ showFab(); ob.disconnect(); } });
+    ob.observe(gate,{attributes:true,attributeFilter:['class','style']});
+  }
+  function close(){ panel.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); panel.setAttribute('aria-hidden','true'); }
+  function toggle(e){
+    if(e) e.stopPropagation();
+    var open=panel.classList.toggle('open');
+    btn.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    panel.setAttribute('aria-hidden',open?'false':'true');
+  }
+  btn.onclick=toggle;
+  btn.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(e); } };
+  document.addEventListener('click',function(e){
+    if(panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) close();
+  });
+  /* 复制账号 */
+  var els=document.querySelectorAll('.xhscopy,.wxcopy');
+  function toastMsg(m){ var t=document.getElementById('toast'); if(t){ t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2600); } }
+  function copy(el){
+    var label=el.classList.contains('wxcopy')?'微信号':'小红书号';
+    var txt=el.getAttribute('data-copy')||el.textContent.trim();
+    var done=function(){ toastMsg(label+'已复制：'+txt); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,fallback); }
+    else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=txt;
+      ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toastMsg(label+'：'+txt); }
+      document.body.removeChild(ta);
+    }
+  }
+  els.forEach(function(el){ el.onclick=function(e){ e.stopPropagation(); copy(el); }; });
+})();
+</script>
+
 </body>
 </html>
