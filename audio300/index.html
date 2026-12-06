@@ -20,11 +20,10 @@ button{cursor:pointer}
   .topbar .sub{margin:0;color:#9c7d6d;font-size:12px}
   .controls{margin-top:10px;display:flex;gap:8px;align-items:center}
   .search{flex:1;padding:9px 12px;border:1px solid #ead9c9;border-radius:20px;background:#fff;font-size:14px;outline:none}
-  .speed-toggle{display:flex;gap:8px;background:transparent;border-radius:0;overflow:visible;flex-shrink:0}
-  .speed-toggle button{border:1px solid var(--line);background:#fff;border-radius:999px;
-    padding:10px 16px;min-height:44px;font-size:13px;color:#9c7d6d;cursor:pointer;font-weight:600}
+  .speed-toggle{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:150;display:flex;gap:8px;width:max-content;max-width:calc(100vw - 24px);background:#fff;border:1px solid #ead9c9;border-radius:999px;box-shadow:0 8px 28px rgba(61,44,35,.18);padding:8px 14px}
+  .speed-toggle button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;min-height:44px;font-size:13px;color:#9c7d6d;cursor:pointer;font-weight:600;white-space:nowrap}
   .speed-toggle button.on{background:#c8623d;color:#fff;border-color:#c8623d}
-  @media(max-width:360px){.speed-toggle button{padding:10px 12px;font-size:12px;min-width:56px}}
+  @media(max-width:360px){.speed-toggle button{padding:9px 10px;font-size:12.5px}}
   .help{background:#fff5ed;border:1px solid #f4d4bf;border-radius:12px;padding:12px 14px;margin:12px 16px;font-size:13px;color:#7a5640}
   .help summary{font-weight:700;color:#c8623d;cursor:pointer;list-style:none;outline:none}
   .help summary::-webkit-details-marker{display:none}
@@ -94,7 +93,7 @@ button{cursor:pointer}
   .mini-btn{position:relative}
   .mini-btn::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px}
   @media (max-width:400px){
-    .speed-toggle button{padding:14px 12px}
+    .speed-toggle button{padding:9px 11px}
     .mtag{padding:2px 6px}
   }
   /* v1.9b 热区修正 */
@@ -124,7 +123,7 @@ button{cursor:pointer}
   font-size:13px;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;max-width:88vw;text-align:center}
 #toast.show{opacity:.95}
 /* 刘海屏底部安全区（纯显示层，不改变布局与行为） */
-body{padding-bottom:env(safe-area-inset-bottom)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 /* v3.0 · 电子版下载入口（位于解锁后内容内，未解锁不可见） */
 .dlcard{margin:14px 16px 0;background:rgba(255,255,255,.96);border:1px solid #ead9c9;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
@@ -171,12 +170,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <p class="sub" data-page-node-id="0kitioikXfcenWbnTKRyME">Rainbow 聊外企 · 29 课 × 双速朗读</p>
     <div class="controls" data-page-node-id="3gm4V0TY7A82jQa1shTPMD">
       <input class="search" id="search" placeholder="搜句子 / 中文…" data-page-node-id="1sivMNmNxSA7E3qaGYrEKk">
-      <div class="speed-toggle" data-page-node-id="Ordoy0dTOZB8oML9PyuODT">
+      
+    </div>
+  </div>
+<div class="speed-toggle" data-page-node-id="Ordoy0dTOZB8oML9PyuODT">
         <button id="btnN" class="on" data-page-node-id="7POgq1GVZkL9hgeypgxEuj">常速</button>
         <button id="btnS" data-page-node-id="Kx9fG00ZMsl0O3BGKcNXCa">慢速</button>
       </div>
-    </div>
-  </div>
 <details class="dlfold">
   <summary><span class="dlt">电子版 PDF 下载</span><span class="dlchev">›</span></summary>
   <div class="dlcard"><p class="dldesc">购买后可下载本册 PDF，保存到本地随时查看。</p><div class="dlrow"><span class="dlname">夸克网盘</span><a class="dlbtn" href="https://pan.quark.cn/s/dc3a029cd8ac?pwd=gvpx" target="_blank" rel="noopener">立即下载</a><span class="dlcode">提取码 gvpx</span></div><div class="dlrow"><span class="dlname">百度网盘</span><a class="dlbtn bk" href="https://pan.baidu.com/s/1BLGfXhgWtzV1Dab0FD2EYA?pwd=syc6" target="_blank" rel="noopener">备用下载</a><span class="dlcode">提取码 syc6</span></div><p class="dltip">链接或提取码失效，请加微信 wyhhirainbow 补发。</p></div>

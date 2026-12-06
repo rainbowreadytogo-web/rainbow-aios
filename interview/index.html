@@ -24,6 +24,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
 header{position:sticky;top:0;z-index:50;padding:14px 16px 10px;background:rgba(253,248,245,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #f0e6dc;color:#3d2c23}
 header h1{margin:0 0 2px;font-size:18px;font-weight:700}
 header p{margin:0;color:#9c7d6d;font-size:12px;line-height:1.6}
+.search-top{margin-top:10px}
+.search-top .search{margin-top:0}
 .search{width:100%;box-sizing:border-box;margin-top:10px;padding:9px 12px;border:1px solid #ead9c9;border-radius:20px;background:#fff;font-size:14px;outline:none}
 
 /* 板块 tab */
@@ -259,6 +261,7 @@ footer{padding:16px 18px;font-size:12px;color:var(--muted);line-height:1.8;text-
   <h1 data-page-node-id="zjG8Lm83uIkYr6OVKiRCo6">外企面试英语 · STAR 40 题</h1>
   <p data-page-node-id="eapZbgR3GNNcKmjoCGFOUX">Rainbow 聊外企 · 40 道外企高频题 · 每题按 STAR 拆成 5 句 · 播放时逐词高亮</p>
 
+  <div class="search-top"><input class="search" id="search" placeholder="搜索题目或句子，如：离职、冲突、业绩"></div>
   <div class="entry-row" style="margin-top:12px;text-align:right">
     <a href="../learn/" style="display:inline-flex;align-items:center;min-height:44px;padding:12px 16px;background:#f9ede2;color:#a94e2e;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none">学习库总入口 ›</a>
   </div>
@@ -337,7 +340,6 @@ footer{padding:16px 18px;font-size:12px;color:var(--muted);line-height:1.8;text-
 <!-- v2.9：工具区收成一张白卡：上行=播放设置+搜索，下行=筛选+分组说明 -->
 <div class="toolbar">
 <div class="bar" data-page-node-id="XHpKSdGxeJq9JOvSlHpbus">
-  <div class="search-wrap"><input class="search" id="search" placeholder="搜索题目或句子，如：离职、冲突、业绩"></div>
 </div>
 <div class="findrow">
   <div class="filtrow" id="filt"></div>
