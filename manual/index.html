@@ -148,6 +148,19 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .dlbtn.bk{background:#fff;color:#c8623d;border:1px solid #c8623d}
 .dlcode{font-size:12px;color:#2a2a2a;background:#f5ece5;border:1px dashed #d8bfae;border-radius:6px;padding:3px 8px;letter-spacing:1px}
 .dlcard .dltip{margin:10px 0 0;font-size:11px;color:#9c7d6d;line-height:1.6}
+
+/* v3.1 · 电子版下载：点击展开/收起（默认收起，热区 48px） */
+.dlfold{margin:14px 16px 0}
+.dlfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  min-height:48px;padding:0 14px;background:rgba(255,255,255,.96);border:1px solid #ead9c9;
+  border-radius:14px;color:#c8623d;user-select:none;-webkit-tap-highlight-color:transparent}
+.dlfold summary::-webkit-details-marker{display:none}
+.dlfold .dlt{flex:1 1 auto;font-size:14px;font-weight:700}
+.dlfold .dlchev{flex:0 0 auto;font-size:19px;color:#c8623d;line-height:1;transition:transform .18s}
+.dlfold[open] .dlchev{transform:rotate(90deg)}
+.dlfold[open] summary{border-radius:14px 14px 0 0;border-bottom-color:transparent}
+.dlfold .dlcard{margin:0;border-radius:0 0 14px 14px;border-top:0}
+.dlfold summary:focus-visible{outline:2px solid #c8623d;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -165,7 +178,6 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </div>
 
 <div id="app" style="display:none">
-<div class="dlcard"><h3>电子版 PDF 下载</h3><p class="dldesc">购买后可下载本册 PDF，保存到本地随时查看。</p><div class="dlrow"><span class="dlname">夸克网盘</span><a class="dlbtn" href="https://pan.quark.cn/s/cbeb20307988?pwd=ubjH" target="_blank" rel="noopener">立即下载</a><span class="dlcode">提取码 ubjH</span></div><div class="dlrow"><span class="dlname">百度网盘</span><a class="dlbtn bk" href="https://pan.baidu.com/s/1AuVNICROZQzzO6FtqfQDIA?pwd=381s" target="_blank" rel="noopener">备用下载</a><span class="dlcode">提取码 381s</span></div><p class="dltip">链接或提取码失效，请加微信 wyhhirainbow 补发。</p></div>
   <div class="topbar">
     <h1>外企生存手册</h1>
     <p class="sub">Rainbow 聊外企 · 550 句 + 100 短语动词 · 双速朗读</p>
@@ -177,6 +189,11 @@ body{padding-bottom:env(safe-area-inset-bottom)}
       </div>
     </div>
   </div>
+<details class="dlfold">
+  <summary><span class="dlt">电子版 PDF 下载</span><span class="dlchev">›</span></summary>
+  <div class="dlcard"><p class="dldesc">购买后可下载本册 PDF，保存到本地随时查看。</p><div class="dlrow"><span class="dlname">夸克网盘</span><a class="dlbtn" href="https://pan.quark.cn/s/cbeb20307988?pwd=ubjH" target="_blank" rel="noopener">立即下载</a><span class="dlcode">提取码 ubjH</span></div><div class="dlrow"><span class="dlname">百度网盘</span><a class="dlbtn bk" href="https://pan.baidu.com/s/1AuVNICROZQzzO6FtqfQDIA?pwd=381s" target="_blank" rel="noopener">备用下载</a><span class="dlcode">提取码 381s</span></div><p class="dltip">链接或提取码失效，请加微信 wyhhirainbow 补发。</p></div>
+</details>
+
 
   
 
