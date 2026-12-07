@@ -150,12 +150,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 /* 联系我客服气泡：解锁后显示，点击展开双码面板 */
 @keyframes fpulse{0%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,.45)}70%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 14px rgba(169,78,46,0)}100%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,0)}}
-.fbtn{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:160;
+.fbtn{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:160;
   display:none;align-items:center;justify-content:center;width:52px;height:52px;border:none;border-radius:50%;
   background:#a94e2e;color:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);animation:fpulse 2.6s 3}
 .fbtn:active{opacity:.85}
 .fbtn.open{background:#8a3f24}
-.fpanel{position:fixed;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:160;
+.fpanel{position:fixed;right:16px;bottom:calc(144px + env(safe-area-inset-bottom,0px));z-index:160;
   width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #e6d6c6;border-radius:14px;
   box-shadow:0 6px 24px rgba(0,0,0,.16);padding:14px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
 .fpanel.open{opacity:1;visibility:visible;transform:none}
