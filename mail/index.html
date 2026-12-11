@@ -136,8 +136,6 @@ header p{margin:0;color:#9c7d6d;font-size:12px;line-height:1.6}
 /* 音频加载中（超过 0.8 秒还没出声）：柔和呼吸提示 */
 .pbtn.wait{animation:pbtnBreath 1.1s ease-in-out infinite}
 @keyframes pbtnBreath{0%,100%{opacity:1}50%{opacity:.5}}
-.pbtn.spd,.pbtn.slow{width:auto;min-width:62px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;min-height:44px}
-.pbtn.spd.sel,.pbtn.slow.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
 .copy{border:1px solid var(--line);background:#fff;color:var(--brand-d);border-radius:8px;
   padding:5px 10px;font-size:12px;cursor:pointer;min-height:32px;margin-top:8px}
 .copy:active{background:var(--brand-l)}
@@ -182,16 +180,21 @@ mark.qhl{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
   .mrow{row-gap:18px}
 }
 /* 桌面端 env() 为 0，等价于原有 56px，视觉无变化 */
-body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+
+.speed-toggle{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:150;display:none;gap:8px;width:max-content;max-width:calc(100vw - 24px);background:#fff;border:1px solid #ead9c9;border-radius:999px;box-shadow:0 8px 28px rgba(61,44,35,.18);padding:8px 14px}
+.speed-toggle.show{display:flex}
+.speed-toggle .sfbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;min-height:44px;font-size:13px;color:#9c7d6d;cursor:pointer;font-weight:600;white-space:nowrap}
+.speed-toggle .sfbtn.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
 
 /* 联系我客服气泡：解锁后显示，点击展开双码面板 */
 @keyframes fpulse{0%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,.45)}70%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 14px rgba(169,78,46,0)}100%{box-shadow:0 3px 12px rgba(0,0,0,.2),0 0 0 0 rgba(169,78,46,0)}}
-.fbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:160;
+.fbtn{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:160;
   display:none;align-items:center;justify-content:center;width:52px;height:52px;border:none;border-radius:50%;
   background:#a94e2e;color:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);animation:fpulse 2.6s 3}
 .fbtn:active{opacity:.85}
 .fbtn.open{background:#8a3f24}
-.fpanel{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:160;
+.fpanel{position:fixed;right:16px;bottom:calc(144px + env(safe-area-inset-bottom,0px));z-index:160;
   width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #e6d6c6;border-radius:14px;
   box-shadow:0 6px 24px rgba(0,0,0,.16);padding:14px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
 .fpanel.open{opacity:1;visibility:visible;transform:none}
@@ -230,6 +233,11 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
   <div><input class="search" id="search" placeholder="搜索场景或句子，如：跟进、道歉、拒绝"></div>
   <div class="entry-row"><a href="../learn/">学习库总入口 ›</a></div>
 </header>
+<div class="speed-toggle" id="mailSpeedFab" aria-label="播放速度选择">
+  <button class="sfbtn sel" id="mailSpdN" aria-pressed="true">常速</button>
+  <button class="sfbtn" id="mailSpdS" aria-pressed="false">慢速</button>
+</div>
+
 
 <!-- 拼装示例（可折叠，默认收起） -->
 <div class="assemble closed">
@@ -345,6 +353,19 @@ function h256(s){
   // ---- toast ----
   var toast=document.getElementById("toast"),tt=null;
   function say(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove("show");},1600); }
+  // ---- 语速（全局选择器）----
+  var mailSpd="n";
+  function setMailSpd(v){
+    mailSpd=v;
+    var n=document.getElementById("mailSpdN"),s=document.getElementById("mailSpdS");
+    if(n){n.classList.toggle("sel",v==="n");n.setAttribute("aria-pressed",v==="n");}
+    if(s){s.classList.toggle("sel",v==="s");s.setAttribute("aria-pressed",v==="s");}
+    say(v==="s"?"已切换为慢速，之后的播放均使用慢速":"已切换为常速，之后的播放均使用常速");
+  }
+  var msn=document.getElementById("mailSpdN"),mss=document.getElementById("mailSpdS");
+  if(msn) msn.addEventListener("click",function(){setMailSpd("n");});
+  if(mss) mss.addEventListener("click",function(){setMailSpd("s");});
+
 
   // ---- audio ----
   var curAudio=null, curBtn=null;
@@ -394,8 +415,7 @@ function h256(s){
       var part=parts[seqIdx++];
       var b=document.querySelector('[data-a="'+code+"_"+part+'"]');
       if(!b){ step(); return; }
-      var slow=b.parentNode.querySelector(".pbtn.slow");
-      var sp=(slow && slow.classList.contains("sel"))?"_s":"_n";
+      var sp=mailSpd==="s"?"_s":"_n";
       startAudio(b,"audio/"+code+"_"+part+sp+".mp3",0,step);
     };
     step();
@@ -451,8 +471,6 @@ function h256(s){
     return '<div class="blk blk-mail"><span class="blab">📄 完整邮件</span><span class="bnote">整封成品，采用更地道版本</span>'
       +'<div class="item"><div class="abtns">'
       +'<button class="pbtn" data-a="'+code+'_m" aria-label="播放整封（当前所选语速）">▶</button>'
-      +'<button class="pbtn spd sel" aria-label="选择常速" aria-pressed="true">常速</button>'
-      +'<button class="pbtn slow" aria-label="选择慢速" aria-pressed="false">慢速</button>'
       +'</div><div class="ibody"><div class="mailbody">'+markSlots(esc(m.en))+'</div>'
       +(m.cn?'<div class="mailcn">'+markSlots(esc(m.cn))+'</div>':'')
       +'<div class="copyrow"><button class="copy" data-copy="'+esc(m.en).replace(/\n/g,"&#10;")+'">复制整封</button></div>'
@@ -470,8 +488,6 @@ function h256(s){
     if(en && tier!=="NOAUDIO"){
       h+='<div class="item"><div class="abtns">'
         +'<button class="pbtn" data-a="'+scene+'_'+tier+'" aria-label="播放（当前所选语速）">▶</button>'
-        +'<button class="pbtn spd sel" aria-label="选择常速" aria-pressed="true">常速</button>'
-      +'<button class="pbtn slow" aria-label="选择慢速" aria-pressed="false">慢速</button>'
         +'</div><div class="ibody"><div class="en">'+esc(en)+'</div>'
         +(gloss?'<div class="gloss">'+esc(gloss)+'</div>':'')
         +''
@@ -514,24 +530,10 @@ function h256(s){
         first.concat(later).forEach(prefetch);
       }
     });
-    d.querySelectorAll(".pbtn.spd,.pbtn.slow").forEach(function(b){
-      b.addEventListener("click",function(e){
-        e.stopPropagation();
-        if(b.classList.contains("sel")) return; // 已选中不重复响应
-        var p=b.parentNode;
-        p.querySelectorAll(".pbtn.spd,.pbtn.slow").forEach(function(x){ x.classList.remove("sel"); x.setAttribute("aria-pressed","false"); });
-        b.classList.add("sel"); b.setAttribute("aria-pressed","true");
-        var base=p.querySelector(".pbtn[data-a]").dataset.a;
-        prefetch("audio/"+base+(b.classList.contains("slow")?"_s":"_n")+".mp3");
-        /* v1.18：切换语速不打断当前句——正在播的这句继续播完，下一句起用新语速 */
-        say(b.classList.contains("slow")?"已切换为慢速，之后的播放均使用慢速":"已切换为常速，之后的播放均使用常速");
-      });
-    });
     d.querySelectorAll(".pbtn[data-a]").forEach(function(b){
       b.addEventListener("click",function(e){
         e.stopPropagation();
-        var slow=b.parentNode.querySelector(".pbtn.slow");
-        var sp=(slow && slow.classList.contains("sel"))?"_s":"_n";
+        var sp=mailSpd==="s"?"_s":"_n";
         play(b,"audio/"+b.dataset.a+sp+".mp3");
       });
     });
@@ -669,6 +671,18 @@ function render(){
   <p class="fnote">扫码找到我 · 看笔记、买资料、答疑都可以</p>
 </div>
 
+
+<script>
+(function(){
+  var fab=document.getElementById("mailSpeedFab"),gate=document.getElementById("gate");
+  if(!fab||!gate) return;
+  function hidden(){return gate.classList.contains("hide")||gate.style.display==="none";}
+  function show(){fab.classList.add("show");}
+  if(hidden()) show();
+  var ob=new MutationObserver(function(){if(hidden()){show();ob.disconnect();}});
+  ob.observe(gate,{attributes:true,attributeFilter:["class","style"]});
+})();
+</script>
 
 <script>
 (function(){
