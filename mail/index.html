@@ -206,7 +206,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .fpanel .fqrcol span{display:block;font-size:11px;margin-top:2px}
 .fpanel .fqrcol .cid{white-space:nowrap;min-height:44px;display:flex;align-items:center;justify-content:center}
 .fpanel .fqrcol .chint{font-size:10.5px;color:#8a6a58;margin-top:0}
-.fpanel .fnote{font-size:11px;color:#8a6a58;text-align:center;margin-top:10px;line-height:1.6}
+.fpanel .fnote{font-size:11px;color:#8a6a58;text-align:center;margin:0 0 10px;line-height:1.6}
+.fpanel .fqrcol .qrdl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;margin-top:4px;border:1px solid #e6d6c6;border-radius:999px;background:#fff;color:#a94e2e;font-size:11px;font-weight:600;text-decoration:none}
+.fpanel .fqrcol .qrdl:active{background:#f9e6dc}
 @media(max-width:360px){ .fpanel{width:auto;left:16px;right:16px} }
 
 </style>
@@ -654,21 +656,23 @@ function render(){
   <svg viewBox="0 0 24 24" style="width:26px;height:26px" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 5.64 2 10.2c0 2.53 1.34 4.78 3.42 6.24-.13.9-.57 2.13-1.42 3.06 0 0 1.97-.12 3.71-1.03C9.24 19.7 10.58 20 12 20c5.52 0 10-3.64 10-9.8S17.52 2 12 2zm-3.5 11a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm7 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg>
 </div>
 <div class="fpanel" id="fpanel" aria-hidden="true">
+  <p class="fnote">扫码找到我 · 看笔记、买资料、答疑都可以</p>
   <div class="fqrrow">
     <div class="fqrcol">
       <img src="xhs-qr.png" alt="小红书二维码">
       <b>小红书</b>
       <span class="xhscopy cid" data-copy="rainbow_work" role="button" tabindex="0" aria-label="复制小红书号 rainbow_work">rainbow_work</span>
       <span class="chint">点我复制</span>
+      <a class="qrdl" href="xhs-qr.png" download="Rainbow小红书二维码.png" target="_blank" rel="noopener">保存图片</a>
     </div>
     <div class="fqrcol">
       <img src="wechat_qr.jpg" alt="微信二维码">
       <b>微信</b>
       <span class="wxcopy cid" data-copy="wyhhirainbow" role="button" tabindex="0" aria-label="复制微信号 wyhhirainbow">wyhhirainbow</span>
       <span class="chint">点我复制</span>
+      <a class="qrdl" href="wechat_qr.jpg" download="Rainbow微信二维码.jpg" target="_blank" rel="noopener">保存图片</a>
     </div>
   </div>
-  <p class="fnote">扫码找到我 · 看笔记、买资料、答疑都可以</p>
 </div>
 
 
