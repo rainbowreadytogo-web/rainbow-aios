@@ -239,6 +239,13 @@ mark.qhl{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
 .fpanel .fqrcol .qrdl:active{background:#f9e6dc}
 @media(max-width:360px){ .fpanel{width:auto;left:16px;right:16px} }
 
+/* 顶部统一：标题与学习库入口同行，搜索框独占下一行 */
+.product-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.product-title-row h1{flex:1 1 auto;min-width:0;margin:0;overflow-wrap:anywhere}
+.product-entry{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#f9ede2;color:#a94e2e;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap}
+.product-entry:active{background:#f0d9c9}
+.product-search{margin-top:10px}
+@media(max-width:480px){.product-entry{padding:10px 12px;font-size:12.5px}.product-title-row{gap:8px}}
 </style>
 </head>
 <body>
@@ -254,12 +261,12 @@ mark.qhl{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
 </div>
 
 <header>
-  <h1>外企管理英语 · 管理模型篇</h1>
-  <p>20 个模型 · 4 大模块 · 180 句 · 360 条音频</p>
-  <input class="search" id="q" placeholder="搜索场景或句子，如：汇报、反馈、决策">
-  <div class="hdr-row">
-    <div class="entry-row"><a href="../learn/">学习库总入口 ›</a></div>
+  <div class="product-title-row">
+    <h1>外企管理英语 · 管理模型篇</h1>
+    <a class="product-entry" href="../learn/">学习库总入口 ›</a>
   </div>
+  <p>20 个模型 · 4 大模块 · 180 句 · 360 条音频</p>
+  <input class="search product-search" id="q" placeholder="搜索场景或句子，如：汇报、反馈、决策">
 </header>
 <div class="speed-toggle" id="speedFab" aria-label="播放速度选择">
   <button class="sfbtn sel" id="spdN" aria-pressed="true">常速</button>

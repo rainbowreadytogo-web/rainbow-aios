@@ -185,6 +185,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .fpanel .fqrcol .qrdl:active{background:#f9e6dc}
 @media(max-width:360px){ .fpanel{width:auto;left:16px;right:16px} }
 
+/* 顶部统一：标题与学习库入口同行，搜索框独占下一行 */
+.product-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.product-title-row h1{flex:1 1 auto;min-width:0;margin:0;overflow-wrap:anywhere}
+.product-entry{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#f9ede2;color:#a94e2e;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap}
+.product-entry:active{background:#f0d9c9}
+.product-search{margin-top:10px}
+@media(max-width:480px){.product-entry{padding:10px 12px;font-size:12.5px}.product-title-row{gap:8px}}
 </style>
 </head>
 <body>
@@ -203,9 +210,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 <div id="app" style="display:none">
   <div class="topbar">
-    <h1>外企生存手册</h1>
+    <div class="product-title-row">
+      <h1>外企生存手册</h1>
+      <a class="product-entry learn-entry-btn" href="../learn/">学习库总入口 ›</a>
+    </div>
     <p class="sub">Rainbow 聊外企 · 550 句 + 100 短语动词 · 双速朗读</p>
-    <div class="controls">
+    <div class="controls product-search">
       <input class="search" id="search" placeholder="搜句子 / 中文 / 场景…">
       
     </div>

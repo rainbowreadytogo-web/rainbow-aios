@@ -279,17 +279,25 @@ footer{padding:16px 18px;font-size:12px;color:var(--muted);line-height:1.8;text-
 .fpanel .fqrcol .qrdl:active{background:#f9e6dc}
 @media(max-width:360px){ .fpanel{width:auto;left:16px;right:16px} }
 
+/* 顶部统一：标题与学习库入口同行，搜索框独占下一行 */
+.product-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.product-title-row h1{flex:1 1 auto;min-width:0;margin:0;overflow-wrap:anywhere}
+.product-entry{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#f9ede2;color:#a94e2e;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap}
+.product-entry:active{background:#f0d9c9}
+.product-search{margin-top:10px}
+@media(max-width:480px){.product-entry{padding:10px 12px;font-size:12.5px}.product-title-row{gap:8px}}
+
 </style>
 </head>
 <body data-page-node-id="NcPYkMb1L8msZKIHV4o4vd">
 <header data-page-node-id="HzFjdntsGZOwhPYvT7XrSC">
-  <h1 data-page-node-id="zjG8Lm83uIkYr6OVKiRCo6">外企面试英语 · STAR 40 题</h1>
+  <div class="product-title-row">
+    <h1 data-page-node-id="zjG8Lm83uIkYr6OVKiRCo6">外企面试英语 · STAR 40 题</h1>
+    <a class="product-entry" href="../learn/">学习库总入口 ›</a>
+  </div>
   <p data-page-node-id="eapZbgR3GNNcKmjoCGFOUX">Rainbow 聊外企 · 40 道外企高频题 · 每题按 STAR 拆成 5 句 · 播放时逐词高亮</p>
 
-  <div class="search-top"><input class="search" id="search" placeholder="搜索题目或句子，如：离职、冲突、业绩"></div>
-  <div class="entry-row" style="margin-top:12px;text-align:right">
-    <a href="../learn/" style="display:inline-flex;align-items:center;min-height:44px;padding:12px 16px;background:#f9ede2;color:#a94e2e;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none">学习库总入口 ›</a>
-  </div>
+  <div class="search-top product-search"><input class="search" id="search" placeholder="搜索题目或句子，如：离职、冲突、业绩"></div>
 </header>
 <details class="dlfold">
   <summary><span class="dlt">电子版 PDF 下载</span><span class="dlchev">›</span></summary>

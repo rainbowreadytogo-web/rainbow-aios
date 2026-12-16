@@ -173,6 +173,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .fpanel .fqrcol .qrdl:active{background:#f9e6dc}
 @media(max-width:360px){ .fpanel{width:auto;left:16px;right:16px} }
 
+/* 顶部统一：标题与学习库入口同行，搜索框独占下一行 */
+.product-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.product-title-row h1{flex:1 1 auto;min-width:0;margin:0;overflow-wrap:anywhere}
+.product-entry{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#f9ede2;color:#a94e2e;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none;line-height:1.2;white-space:nowrap}
+.product-entry:active{background:#f0d9c9}
+.product-search{margin-top:10px}
+@media(max-width:480px){.product-entry{padding:10px 12px;font-size:12.5px}.product-title-row{gap:8px}}
 </style>
 </head>
 <body data-page-node-id="H7xV3exPtI6xb9EavQxm6o">
@@ -191,9 +198,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 <div id="app" style="display:none" data-page-node-id="xeMxe3ZuD3lhzzsebGuj6d">
   <div class="topbar" data-page-node-id="5wf6I4gMVfl8KmGd39bVYB">
-    <h1 data-page-node-id="8wZQVztcIACQ5tbV9tWewV">外企老外挂嘴边的 300 句职场口语</h1>
+    <div class="product-title-row">
+      <h1 data-page-node-id="8wZQVztcIACQ5tbV9tWewV">外企老外挂嘴边的 300 句职场口语</h1>
+      <a class="product-entry learn-entry-btn" href="../learn/">学习库总入口 ›</a>
+    </div>
     <p class="sub" data-page-node-id="0kitioikXfcenWbnTKRyME">Rainbow 聊外企 · 29 课 × 双速朗读</p>
-    <div class="controls" data-page-node-id="3gm4V0TY7A82jQa1shTPMD">
+    <div class="controls product-search" data-page-node-id="3gm4V0TY7A82jQa1shTPMD">
       <input class="search" id="search" placeholder="搜句子 / 中文…" data-page-node-id="1sivMNmNxSA7E3qaGYrEKk">
       
     </div>
